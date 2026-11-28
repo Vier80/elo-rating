@@ -113,7 +113,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <p id="weights"></p>
     <p>Vela: ogni regata conta come un confronto con tutte le altre barche della classifica finale. Chi arriva davanti a una barca la "batte"; la variazione è la somma di vittorie meno attese su tutte le barche, divisa per il numero di avversari e moltiplicata per K × peso evento × 3. Nelle prime 3 regate di una barca il fattore è ×1,5. Escluse le barche mai partite.</p>
     <p>Tiro: ogni gara ISSF diventa una classifica (prima i finalisti nell'ordine della finale, poi gli altri secondo la qualificazione) e si calcola come la vela. Nelle prove a squadre miste la coppia conta come un'unica entità.</p>
-    <p>Pugilato: non c'è un agente risultati; uso i piazzamenti dei database Risultati A e B (1°, 2°, semifinale = 3°, quarti = 5°, ottavi = 9°), solo categoria senior, e calcolo come la vela. Gli incontri singoli non sono disponibili, quindi è il rating meno preciso dell'app.</p>
+    <p>Pugilato: incontri estratti dai PDF ufficiali dei tornei (file boxing_incontri.csv), calcolati come judo e lotta. Le categorie IBA e quelle olimpiche di Parigi 2024 sono ricondotte alla categoria World Boxing più vicina (es. IBA 63,5 kg → 65 kg). Esclusi walkover e bye.</p>
     <p>Tennis: qui l'ELO non è calcolato dall'app ma ripreso da Tennis Abstract (tennisabstract.com), primi 200 giocatori ATP e 200 WTA, con i rating per superficie. È su una scala diversa dagli altri sport. NOC indicato solo per i giocatori italiani.</p>
     <p>Incontri esclusi: walkover, gare a squadre della scherma, righe senza vincitore determinabile. Fonte: i database Notion Agente Badminton, Agente Scherma, Agente Judo, Agente Wrestling, Agente Tennis Tavolo, Agente Squash, Agente Vela e Agente Shooting.</p>
   </details>
@@ -122,7 +122,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 <script>
 {
 const SPORTS={badminton:"Badminton",judo:"Judo",wrestling:"Lotta",boxing:"Pugilato",scherma:"Scherma",squash:"Squash",tennis:"Tennis",tennistavolo:"Tennistavolo",shooting:"Tiro",vela:"Vela"};
-const EV=s=>s==="vela"||s==="shooting"||s==="boxing";
+const EV=s=>s==="vela"||s==="shooting";
 const VOC={vela:{ev:"regate",Ev:"Regate",ent:"barche"},shooting:{ev:"gare",Ev:"Gare",ent:"tiratori"},boxing:{ev:"tornei",Ev:"Tornei",ent:"pugili"}};
 const W={
   badminton:{"Mondiali":1.3,"Super 1000":1.2,"Super 750":1.15,"Super 500":1.05,"Super 300":1},
@@ -131,7 +131,7 @@ const W={
   wrestling:{"Olimpiadi":1.4,"Mondiali":1.3,"Campionati continentali":1.05,"Giochi continentali":1,"Ranking Series":1,"Altri tornei":.85},
   tennistavolo:{"Mondiali":1.3,"WTT Finals":1.25,"World Cup":1.2,"Smash":1.15,"Champions":1.1,"Star Contender":1,"Contender":.9},
   squash:{"Mondiali":1.3,"Tour Finals":1.2,"PSA World Tour":1},
-  boxing:{"Mondiali":1.3,"Finale di Coppa del Mondo":1.2,"Campionati continentali":1.05,"Coppa del Mondo":1,"Giochi continentali":1,"Altri tornei":.9},
+  boxing:{"Olimpiadi":1.4,"Mondiali":1.3,"Finale di Coppa del Mondo":1.2,"Campionati continentali":1.05,"Coppa del Mondo":1,"Giochi continentali":1,"Altri tornei":.9},
   shooting:{"Campionati del Mondo":1.3,"Finale di Coppa del Mondo":1.2,"Campionati continentali":1.05,"Coppa del Mondo":1,"Giochi continentali":1},
   vela:{"Olimpiadi":1.4,"Mondiali":1.3,"Sailing Grand Slam":1.1,"Europei":1.05,"Giochi continentali":1,"Altre regate":.9}};
 const VELA_F=3;

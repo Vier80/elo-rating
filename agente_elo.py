@@ -6,7 +6,7 @@ e rigenera index.html (l'app ELO Rating) a partire da template.html.
 Uso:  python agente_elo.py           -> aggiornamento completo (serve NOTION_TOKEN)
       python agente_elo.py --prova   -> legge Notion ma NON scrive index.html
 """
-import datetime, html.parser, json, os, re, sys, time, urllib.request, urllib.error
+import csv, datetime, html.parser, json, os, re, sys, time, urllib.request, urllib.error
 
 try:
     from zoneinfo import ZoneInfo
@@ -186,7 +186,7 @@ ROUND_ORDER = {
     "Tabellone da 64": 2, "Tabellone da 32": 3, "Tabellone da 16": 4, "Quarti di finale": 5, "Semifinale": 7,
     "Finale 3° posto": 8, "Finale": 9, "Qualif.": 1, "A | Round 1": 1, "B | Round 1": 1, "A | Round 2": 2,
     "B | Round 2": 2, "A | Round 3": 3, "B | Round 3": 3, "Round 2": 2, "Round 3": 3, "Round 4": 4, "Round 5": 5,
-    "1/16 Final": 2, "1/8 Final": 3, "1/4 Final": 5, "1/2 Final": 7, "Final 3-5": 8, "Final 3-4": 8, "Final 1-2": 9,
+    "Preliminaries": 2, "Semi": 7, "Quarter": 5, "1/16 Final": 2, "1/8 Final": 3, "1/4 Final": 5, "1/2 Final": 7, "Final 3-5": 8, "Final 3-4": 8, "Final 1-2": 9,
 }
 SCORE_PAIR = re.compile(r"(\d+)\s*-\s*(\d+)")
 WALKOVER = re.compile(r"\b(w/?o|walkover|walk over|forfeit|fusen|kiken|non present|dns|vfo)\b", re.I)
@@ -565,8 +565,14 @@ def main():
         rows = righe_incontri(sport, pages)
         out["sports"][sport] = (build_vela(rows) if sport == "vela" else build_shooting(rows) if sport == "shooting"
                                 else build_incontri(sport, rows))
-    print("Pugilato (Risultati A e B)…")
-    out["sports"]["boxing"] = build_boxing(righe_boxing())
+    if os.path.exists("boxing_incontri.csv"):
+        print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
+        with open("boxing_incontri.csv", encoding="utf-8") as f:
+            rows = [r for r in csv.reader(f, delimiter=";")][1:]
+        out["sports"]["boxing"] = build_incontri("boxing", [r for r in rows if len(r) == 14])
+    else:
+        print("Pugilato (piazzamenti da Risultati A e B)…")
+        out["sports"]["boxing"] = build_boxing(righe_boxing())
     print("Tennis Abstract…")
     aggiorna_tennis()
     out["sports"]["tennis"] = build_tennis()
