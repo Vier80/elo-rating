@@ -67,7 +67,7 @@ tr.ita td:nth-child(2){font-weight:600}
 .big div{font-size:13px;color:var(--mute)}.big b{display:block;font:800 30px "Barlow Condensed";color:var(--ink)}
 .big b.sp{color:var(--sp)}
 .fig{position:relative;height:200px;margin:8px 0 12px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.ml{list-style:none;margin:0;padding:0;font-size:14px}
+.ml{list-style:none;margin:0;padding:0;font-size:14px}.ml.all{max-height:560px;overflow-y:auto}.mlh{margin:6px 0 4px;font-size:16px}
 .ml li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 .ml .res{font:700 15px "Barlow Condensed";min-width:20px}
 .ml small{color:var(--mute);display:block}
@@ -295,9 +295,9 @@ function renderCard(){
     renderProb();return;
   }
   const A=d.athletes,[nm,noc]=A[s.a],rk=c.byPool[pool].filter(x=>x.n>=+$("minm").value).findIndex(x=>x.a===s.a)+1;
-  const last=EV(sport)?s.hist.slice(-10).reverse().map(([i,,dl,pos,N])=>{
+  const last=EV(sport)?s.hist.slice(window.__all?0:-10).reverse().map(([i,,dl,pos,N])=>{
     const e=d.events[i];
-    return `<li><span class="res">${pos}°</span><span>${esc(d.tournaments[e[2]][0])}<small>${esc(d.tournaments[e[2]][1])} · ${pos}° su ${N} ${VOC[sport].ent} · ${e[0].slice(8,10)}/${e[0].slice(5,7)}/${e[0].slice(2,4)}</small></span><span class="${dl>0?"up":"dn"} num">${dl>0?"+":""}${Math.round(dl)}</span></li>`}).join(""):s.hist.slice(-10).reverse().map(([i,,dl])=>{
+    return `<li><span class="res">${pos}°</span><span>${esc(d.tournaments[e[2]][0])}<small>${esc(d.tournaments[e[2]][1])} · ${pos}° su ${N} ${VOC[sport].ent} · ${e[0].slice(8,10)}/${e[0].slice(5,7)}/${e[0].slice(2,4)}</small></span><span class="${dl>0?"up":"dn"} num">${dl>0?"+":""}${Math.round(dl)}</span></li>`}).join(""):s.hist.slice(window.__all?0:-10).reverse().map(([i,,dl])=>{
     const m=d.matches[i],won=m[4]===s.a,o=A[won?m[5]:m[4]];
     return `<li><span class="res ${won?"up":"dn"}">${won?"V":"S"}</span><span>${esc(o[0])}<span class="noc">${esc(o[1])}</span><small>${esc(d.tournaments[m[2]][0])} · ${esc(d.rounds[m[3]])} · ${esc(m[6])}</small></span><span class="${dl>0?"up":"dn"} num">${dl>0?"+":""}${Math.round(dl)}</span></li>`}).join("");
   const opts=c.byPool[pool].filter(x=>x.a!==s.a&&x.n>=1).slice(0,300).map(x=>`<option value="${x.a}" ${x.a===cmp?"selected":""}>${esc(A[x.a][0])} (${esc(A[x.a][1])}) · ${Math.round(x.r)}</option>`).join("");
@@ -306,7 +306,10 @@ function renderCard(){
   <select id="vs" aria-label="Avversario" style="width:100%"><option value="">Scegli un avversario…</option>${opts}</select><div id="prob"></div></div>
   <div class="big"><div>ELO<b class="sp">${Math.round(s.r)}</b></div><div>Posizione<b>${rk?rk+"°":"–"}</b></div><div>Picco<b>${Math.round(s.peak)}</b></div>${EV(sport)?`<div>${VOC[sport].Ev}<b>${s.n}</b></div><div>Miglior piazz.<b>${s.best}°</b></div>`:`<div>V–S<b>${s.w}–${s.l}</b></div>`}</div>
   <div class="fig"><svg id="ch" role="img" aria-label="Andamento ELO"></svg></div>
-  <ul class="ml">${last}</ul>`;
+  <h3 class="mlh">${window.__all?"Tutti gli incontri":"Ultimi incontri"} <span class="noc">${Math.min(s.hist.length,window.__all?1e9:10)} di ${s.hist.length}</span></h3>
+  <ul class="ml${window.__all?" all":""}">${last}</ul>
+  ${s.hist.length>10?`<button class="more" id="allm">${window.__all?"Mostra solo gli ultimi 10":"Mostra tutti ("+s.hist.length+")"}</button>`:""}`;
+  if($("allm"))$("allm").onclick=()=>{window.__all=!window.__all;renderCard()};
   chart($("ch"),s.hist);
   $("vs").onchange=e=>{cmp=e.target.value===""?null:+e.target.value;renderProb()};
   renderProb();
@@ -335,7 +338,7 @@ function all(){renderTabs();renderTable();renderCard()}
 
 $("tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;sport=b.dataset.s;pool=firstPool(sport);if(EV(sport)&&+$("minm").value>3)$("minm").value="1";sel=cmp=null;shown=50;save();all()};
 $("pools").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;pool=+b.dataset.p;sel=cmp=null;shown=50;all()};
-$("tb").onclick=e=>{const r=e.target.closest("tr[data-a]");if(!r)return;sel=+r.dataset.a;cmp=null;renderTable();renderCard();if(innerWidth<900)$("card").scrollIntoView({behavior:"smooth"})};
+$("tb").onclick=e=>{const r=e.target.closest("tr[data-a]");if(!r)return;sel=+r.dataset.a;cmp=null;window.__all=false;renderTable();renderCard();if(innerWidth<900)$("card").scrollIntoView({behavior:"smooth"})};
 $("q").oninput=()=>{shown=50;renderTable()};
 $("ita").onchange=$("minm").onchange=()=>{save();shown=50;renderTable();renderCard()};
 $("more").onclick=()=>{shown+=100;renderTable()};
