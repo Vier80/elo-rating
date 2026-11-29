@@ -28,6 +28,7 @@ DB = {
     "tennistavolo": "41df48c9aad9819f90e9fed635bcf84a",
     "vela":         "41bf48c9aad98176aeb3d4c671fd9089",
     "shooting":     "425f48c9aad981e68f6efec177da0173",
+    "taekwondo":    "426f48c9aad9818c9dc6d6a5908e9938",
 }
 
 # Pugilato: nessun agente risultati, si usano i database "Risultati A" e "Risultati B" di OlympicHUB
@@ -167,6 +168,9 @@ def righe_incontri(sport, pages):
             r = [g("Data fine") or g("Data inizio"), g("Evento"), g("Tipo Evento"), g("Classe"), g("Barca"),
                  g("Timoniere"), g("Prodiere"), g("NOC"), g("ID WS 1"), g("ID WS 2"), g("Posizione"),
                  g("Barche in classifica"), g("Punti netti"), g("Note")]
+        elif sport == "taekwondo":  # vincitore sempre Player 1; ID WT presente solo in parte -> riconosco dal nome
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Categoria"), g("Turno"), g("Player 1"),
+                 g("Player 1"), g("NOC 1"), "", g("Player 2"), g("NOC 2"), "", f'{g("Decisione")} {g("Score")}'.strip()]
         elif sport == "shooting":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Fase"), g("Nome"),
                  g("Membri"), g("NOC"), g("ID ISSF"), g("Pos"), g("Punteggio"), g("Note"), g("ID ISSF membri")]
@@ -189,7 +193,7 @@ ROUND_ORDER = {
     "Preliminaries": 2, "Semi": 7, "Quarter": 5, "1/16 Final": 2, "1/8 Final": 3, "1/4 Final": 5, "1/2 Final": 7, "Final 3-5": 8, "Final 3-4": 8, "Final 1-2": 9,
 }
 SCORE_PAIR = re.compile(r"(\d+)\s*-\s*(\d+)")
-WALKOVER = re.compile(r"\b(w/?o|walkover|walk over|forfeit|fusen|kiken|non present|dns|vfo)\b", re.I)
+WALKOVER = re.compile(r"\b(w/?o|walkover|walk over|forfeit|fusen|kiken|non present|dns|vfo|wdr)\b", re.I)
 
 
 def winner_side(f):

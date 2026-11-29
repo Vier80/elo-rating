@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="128" viewBox="0 0 330 64" role="img" aria-label="VIERSTATICS powered by CLAUDE">
+  <!-- Firma VIERSTATICS · per sfondi chiari (crema #f9f7f2 o bianco) -->
+  <text x="0" y="34" textLength="250" lengthAdjust="spacingAndGlyphs"
+        font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-weight="700" font-size="32" fill="#4a2c17">VIERSTATICS</text>
+  <text x="250" y="57" text-anchor="end"
+        font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-style="italic" font-size="15" fill="#6e6e6e">powered by CLAUDE</text>
+  <g transform="translate(266 2)">
+    <rect width="60" height="60" rx="11" fill="#4a2c17"/>
+    <g stroke="#6b4b35" stroke-width="0.8">
+      <line x1="8" y1="16" x2="52" y2="16"/><line x1="8" y1="29.5" x2="52" y2="29.5"/><line x1="8" y1="43" x2="52" y2="43"/>
+    </g>
+    <line x1="13" y1="13" x2="30" y2="49" stroke="#f5841f" stroke-width="4.2" stroke-linecap="round"/>
+    <line x1="30" y1="49" x2="48" y2="9" stroke="#2b8cee" stroke-width="4.2" stroke-linecap="round"/>
+    <g fill="#f7f2ea" stroke="#4a2c17" stroke-width="0.8">
+      <circle cx="13" cy="13" r="3.4"/><circle cx="48" cy="9" r="3.4"/><circle cx="30" cy="49" r="3.4"/>
+    </g>
+  </g>
+</svg>
