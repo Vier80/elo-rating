@@ -222,7 +222,7 @@ def pool_label(sport, f):
     if sport == "judo":
         return f"{'M' if gender == 'Men' else 'F'} {pool}"
     if sport == "squash":
-        return "Maschile" if gender == "Men" else "Femminile"
+        return "Men" if gender == "Men" else "Women"
     return pool
 
 
