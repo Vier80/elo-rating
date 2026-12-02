@@ -29,6 +29,7 @@ DB = {
     "vela":         "41bf48c9aad98176aeb3d4c671fd9089",
     "shooting":     "425f48c9aad981e68f6efec177da0173",
     "taekwondo":    "426f48c9aad9818c9dc6d6a5908e9938",
+    "climbing":     "429f48c9aad981718482e8e0be44abd2",
 }
 
 # Pugilato: nessun agente risultati, si usano i database "Risultati A" e "Risultati B" di OlympicHUB
@@ -171,6 +172,9 @@ def righe_incontri(sport, pages):
         elif sport == "taekwondo":  # vincitore sempre Player 1; ID WT presente solo in parte -> riconosco dal nome
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Categoria"), g("Turno"), g("Player 1"),
                  g("Player 1"), g("NOC 1"), "", g("Player 2"), g("NOC 2"), "", f'{g("Decisione")} {g("Score")}'.strip()]
+        elif sport == "climbing":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Turno"), g("Player"),
+                 g("NOC"), g("ID WC"), g("Piazzamento"), g("Posizione turno"), "", "", ""]
         elif sport == "shooting":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Fase"), g("Nome"),
                  g("Membri"), g("NOC"), g("ID ISSF"), g("Pos"), g("Punteggio"), g("Note"), g("ID ISSF membri")]
@@ -456,6 +460,43 @@ def build_boxing(rows):
     return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
             "matches": [], "events": evl, "skipped": 0}
 
+def build_climbing(rows):
+    """Una gara = torneo + sesso + disciplina; classifica = piazzamento finale di ogni atleta.
+    Campi: 0 data, 1 torneo, 2 livello, 3 gender, 4 disciplina, 5 turno, 6 nome, 7 noc, 8 id, 9 piazzamento"""
+    comps, skipped = {}, 0
+    for f in rows:
+        if not f[0] or not f[9] or not (f[8] or f[6]):
+            skipped += 1
+            continue
+        c = comps.setdefault((f[1].strip(), f[3], f[4]), {"date": f[0][:10], "lvl": f[2].strip(), "res": {}})
+        c["date"] = max(c["date"], f[0][:10])
+        k = f[8] or f[6].upper()
+        pos = int(float(f[9]))
+        if k not in c["res"] or pos < c["res"][k][0]:
+            c["res"][k] = (pos, f[6].strip(), f[7].strip())
+    pools, tourns, ents, ent_list, pool_l, tourn_l, evl = {}, {}, {}, [], [], [], []
+    for (torneo, gender, disc), c in sorted(comps.items(), key=lambda x: x[1]["date"]):
+        if len(c["res"]) < 2:
+            continue
+        pk = f"{gender}'s {disc}"
+        if pk not in pools:
+            pools[pk] = len(pool_l)
+            pool_l.append(pk)
+        tk = (torneo, c["lvl"])
+        if tk not in tourns:
+            tourns[tk] = len(tourn_l)
+            tourn_l.append(list(tk))
+        res = []
+        for k, (pos, name, noc) in sorted(c["res"].items(), key=lambda x: x[1][0]):
+            if k not in ents:
+                ents[k] = len(ent_list)
+                ent_list.append([name, noc])
+            res.append([ents[k], pos])
+        evl.append([c["date"], pools[pk], tourns[tk], res])
+    print(f"  climbing: {len(evl)} gare, {len(ent_list)} atleti, scartati {skipped}")
+    return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
+            "matches": [], "events": evl, "skipped": skipped}
+
 # ---------------------------------------------------------------- tennis (Tennis Abstract)
 
 ITA_TENNIS = {"Jannik Sinner", "Lorenzo Musetti", "Flavio Cobolli", "Matteo Berrettini", "Luciano Darderi",
@@ -568,6 +609,7 @@ def main():
         print(f"  {sport}: {len(pages)} righe lette")
         rows = righe_incontri(sport, pages)
         out["sports"][sport] = (build_vela(rows) if sport == "vela" else build_shooting(rows) if sport == "shooting"
+                                else build_climbing(rows) if sport == "climbing"
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
