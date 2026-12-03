@@ -30,6 +30,8 @@ DB = {
     "shooting":     "425f48c9aad981e68f6efec177da0173",
     "taekwondo":    "426f48c9aad9818c9dc6d6a5908e9938",
     "climbing":     "429f48c9aad981718482e8e0be44abd2",
+    "pentathlon":   "42bf48c9aad981fea45dd79973e6aad4",
+    "archery":      "42af48c9aad981d397fff87ba2cf51f3",
 }
 
 # Pugilato: nessun agente risultati, si usano i database "Risultati A" e "Risultati B" di OlympicHUB
@@ -175,6 +177,19 @@ def righe_incontri(sport, pages):
         elif sport == "climbing":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Turno"), g("Player"),
                  g("NOC"), g("ID WC"), g("Piazzamento"), g("Posizione turno"), "", "", ""]
+        elif sport == "pentathlon":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Fase"), g("Gruppo"), g("Player"),
+                 g("NOC"), g("ID UIPM"), g("Posizione"), g("Totale"), "", "", ""]
+        elif sport == "archery":  # vincitore sempre Player 1; squadre riconosciute dalla nazione
+            dec = g("Decisione")
+            if dec in ("DNS", "DNF", "DSQ", "DQB") or not SCORE_PAIR.search(g("Score")):
+                continue
+            team = g("Tipo") != "Individuale"
+            id1 = "NOC-" + g("NOC 1") if team else g("ID WA 1")
+            id2 = "NOC-" + g("NOC 2") if team else g("ID WA 2")
+            sc = g("Score") + (" (S.O.)" if dec == "Shoot-off" else "")
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Categoria"), g("Turno"), g("Player 1"),
+                 g("Player 1"), g("NOC 1"), id1, g("Player 2"), g("NOC 2"), id2, sc]
         elif sport == "shooting":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Fase"), g("Nome"),
                  g("Membri"), g("NOC"), g("ID ISSF"), g("Pos"), g("Punteggio"), g("Note"), g("ID ISSF membri")]
@@ -497,6 +512,52 @@ def build_climbing(rows):
     return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
             "matches": [], "events": evl, "skipped": skipped}
 
+def build_pentathlon(rows):
+    """Una gara = torneo + sesso. Classifica: finalisti nell'ordine della finale, poi gli eliminati in
+    semifinale, poi quelli eliminati in qualificazione (a pari posizione nei rispettivi gruppi = pari merito).
+    Campi: 0 data, 1 torneo, 2 livello, 3 gender, 4 fase, 5 gruppo, 6 nome, 7 noc, 8 id, 9 posizione, 10 totale"""
+    FASI = ("Finale", "Semifinale", "Qualificazione")
+    comps, skipped = {}, 0
+    for f in rows:
+        if not f[0] or not f[9] or f[4] not in FASI or not (f[8] or f[6]):
+            skipped += 1
+            continue
+        c = comps.setdefault((f[1].strip(), f[3]), {"date": f[0][:10], "lvl": f[2].strip(), "ph": {x: {} for x in FASI}})
+        c["date"] = max(c["date"], f[0][:10])
+        k = f[8].strip() or f[6].strip().upper()
+        tot = float(f[10]) if f[10] not in ("", None) else 0.0
+        c["ph"][f[4]][k] = (int(float(f[9])), -tot, f[6].strip(), f[7].strip())
+    pools, tourns, ents, ent_list, pool_l, tourn_l, evl = {}, {}, {}, [], [], [], []
+    for (torneo, gender), c in sorted(comps.items(), key=lambda x: x[1]["date"]):
+        done, order, offset = set(), [], 0
+        for ph in FASI:
+            items = sorted(((k, v) for k, v in c["ph"][ph].items() if k not in done), key=lambda x: (x[1][0], x[1][1]))
+            for k, v in items:
+                rank = offset + 1 + sum(1 for _, w in items if w[0] < v[0])
+                order.append((k, rank, v[2], v[3]))
+                done.add(k)
+            offset += len(items)
+        if len(order) < 2:
+            continue
+        pk = gender
+        if pk not in pools:
+            pools[pk] = len(pool_l)
+            pool_l.append(pk)
+        tk = (torneo, c["lvl"])
+        if tk not in tourns:
+            tourns[tk] = len(tourn_l)
+            tourn_l.append(list(tk))
+        res = []
+        for k, rank, name, noc in order:
+            if k not in ents:
+                ents[k] = len(ent_list)
+                ent_list.append([name, noc])
+            res.append([ents[k], rank])
+        evl.append([c["date"], pools[pk], tourns[tk], res])
+    print(f"  pentathlon: {len(evl)} gare, {len(ent_list)} atleti, scartati {skipped}")
+    return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
+            "matches": [], "events": evl, "skipped": skipped}
+
 # ---------------------------------------------------------------- tennis (Tennis Abstract)
 
 ITA_TENNIS = {"Jannik Sinner", "Lorenzo Musetti", "Flavio Cobolli", "Matteo Berrettini", "Luciano Darderi",
@@ -610,6 +671,7 @@ def main():
         rows = righe_incontri(sport, pages)
         out["sports"][sport] = (build_vela(rows) if sport == "vela" else build_shooting(rows) if sport == "shooting"
                                 else build_climbing(rows) if sport == "climbing"
+                                else build_pentathlon(rows) if sport == "pentathlon"
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
