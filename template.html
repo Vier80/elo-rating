@@ -15,8 +15,7 @@
    PICTURE: live leaderboard + the selected athlete's rating curve.
    COLOUR and TYPE: one committed sport colour per tab (mint, steel, red, green) on white / deep night; Barlow Condensed numbers.
    LAYOUT: title + sport tabs, pool chips, leaderboard left, athlete card right; stacks under 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1417);--ink:light-dark(#10181c,#e8eef0);--mute:light-dark(#5c6a70,#93a3a9);--line:light-dark(#e3e8ea,#243035);--card:light-dark(#f5f7f8,#151e22);--sp:#c94a4a;--spl:light-dark(#fbe9e9,#3a1d1f);--up:light-dark(#1d7a4a,#5fd39a);--dn:light-dark(#b23a3a,#ff8a8a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f1ede3;--ink:#2b2a26;--mute:#6f6a5d;--line:#dbd3c1;--card:#e9e3d4;--paper:#f8f5ee;--sp:#c94a4a;--spl:light-dark(#fbe9e9,#3a1d1f);--up:light-dark(#1d7a4a,#5fd39a);--dn:light-dark(#b23a3a,#ff8a8a)}
 body[data-sport=badminton]{--sp:light-dark(#139a7a,#4fd1ad);--spl:light-dark(#e2f6f0,#123a31)}
 body[data-sport=scherma]{--sp:light-dark(#2f5d9e,#7fa8e6);--spl:light-dark(#e6edf8,#18273d)}
 body[data-sport=judo]{--sp:light-dark(#c94a4a,#f08a8a);--spl:light-dark(#fbe9e9,#3a1d1f)}
@@ -47,10 +46,10 @@ h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:800;lett
 .tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sp);outline-offset:2px}
 main{max-width:1240px;margin:auto;padding:18px max(4vw,16px) 48px}
 .chips{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.chiprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rowlab{font:700 16px "Barlow Condensed";color:var(--sp);width:96px}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;padding:8px 12px;min-height:40px;border-radius:20px;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Barlow,sans-serif;padding:8px 12px;min-height:40px;border-radius:20px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--sp);border-color:var(--sp);color:#fff}
 .tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px;font-size:15px}
-input[type=search],select{font:16px Barlow,sans-serif;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=search],select{font:16px Barlow,sans-serif;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 input[type=search]{flex:1 1 220px}
 label.t{display:flex;align-items:center;gap:6px;white-space:nowrap}
 input[type=range]{accent-color:var(--sp);width:110px}
@@ -66,7 +65,10 @@ tr.sel{background:var(--spl)!important}
 tr.ita td:nth-child(2){font-weight:600}
 .noc{font:600 12px Barlow,sans-serif;color:var(--mute);margin-left:6px}
 .up{color:var(--up)}.dn{color:var(--dn)}
-.more{margin:12px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Barlow;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.flag{width:20px;height:14px;object-fit:cover;vertical-align:-1px;margin-right:7px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.flag+.flag{margin-left:-4px}
+td.tr{padding:2px 6px;width:84px}.spark{display:block;width:80px;height:24px}.spark polyline{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+h2 .flag{width:30px;height:21px;vertical-align:0}
+.more{margin:12px 0;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Barlow;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
 .card{background:var(--card);border-radius:14px;padding:18px;position:sticky;top:12px}
 @media(max-width:900px){.card{position:static}}
 .card h2{margin:0;font-size:30px;line-height:1.05}
@@ -88,7 +90,7 @@ details{margin-top:28px;font-size:15px;border-top:1px solid var(--line);padding-
 summary{cursor:pointer;font-weight:600;min-height:32px}
 .note{font-size:13px;color:var(--mute);margin-top:6px}
 .scroll{overflow-x:auto}
-@media(max-width:600px){table{font-size:13px}.hide-s{display:none}.num{font-size:17px}}
+@media(max-width:600px){table{font-size:13px}td,th{padding-left:4px;padding-right:4px}td.tr{width:46px;padding:2px}.spark{width:44px}.flag{width:16px;height:11px;margin-right:5px}.hide-s{display:none}.num{font-size:17px}}
 </style>
 </head>
 <body data-sport="judo">
@@ -107,7 +109,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
   <div class="grid">
     <section aria-label="Classifica">
       <div class="scroll"><table>
-        <thead id="th"><tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s">Ultimo</th></tr></thead>
+        <thead id="th"><tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s">Ultimo</th></tr></thead>
         <tbody id="tb"></tbody>
       </table></div>
       <button class="more" id="more" hidden>Mostra altri</button>
@@ -137,6 +139,14 @@ const SPORTS={archery:"Archery",badminton:"Badminton",boxing:"Boxing",scherma:"F
 const ARMA={Fioretto:"Foil",Spada:"Épée",Sciabola:"Sabre"};
 const SHOOT={"Carabina 10m":"10m Air Rifle","Carabina 50m 3 posizioni":"50m Rifle 3 Positions","Pistola 10m":"10m Air Pistol","Pistola 25m automatica":"25m Rapid Fire Pistol","Pistola 25m":"25m Pistol","Trap":"Trap","Skeet":"Skeet"};
 const GEN={M:"Men's",F:"Women's",X:"Mixed"};
+const ISO={"AFG":"af","ALB":"al","ALG":"dz","AND":"ad","ANG":"ao","ANT":"ag","ARG":"ar","ARM":"am","ARU":"aw","ASA":"as","AUS":"au","AUT":"at","AZE":"az","BAH":"bs","BAN":"bd","BAR":"bb","BDI":"bi","BEL":"be","BEN":"bj","BER":"bm","BHU":"bt","BIH":"ba","BLR":"by","BOL":"bo","BOT":"bw","BRA":"br","BRN":"bh","BUL":"bg","BUR":"bf","CAF":"cf","CAM":"kh","CAN":"ca","CAY":"ky","CGO":"cg","CHA":"td","CHI":"cl","CHN":"cn","CIV":"ci","CMR":"cm","COD":"cd","COL":"co","COM":"km","CPV":"cv","CRC":"cr","CRO":"hr","CUB":"cu","CUW":"cw","CYP":"cy","CZE":"cz","DEN":"dk","DJI":"dj","DMA":"dm","DOM":"do","ECU":"ec","EGY":"eg","ENG":"gb-eng","ESA":"sv","ESP":"es","EST":"ee","ETH":"et","FIJ":"fj","FIN":"fi","FRA":"fr","FRO":"fo","GAB":"ga","GAM":"gm","GBR":"gb","GBS":"gw","GEO":"ge","GER":"de","GGY":"gg","GHA":"gh","GIB":"gi","GLP":"gp","GRE":"gr","GUA":"gt","GUI":"gn","GUM":"gu","GUY":"gy","HAI":"ht","HKG":"hk","HON":"hn","HUN":"hu","INA":"id","IND":"in","IRI":"ir","IRL":"ie","IRQ":"iq","ISL":"is","ISR":"il","ISV":"vi","ITA":"it","IVB":"vg","JAM":"jm","JEY":"je","JOR":"jo","JPN":"jp","KAZ":"kz","KEN":"ke","KGZ":"kg","KIR":"ki","KOR":"kr","KOS":"xk","KSA":"sa","KUW":"kw","LAO":"la","LAT":"lv","LBA":"ly","LBN":"lb","LCA":"lc","LES":"ls","LIE":"li","LTU":"lt","LUX":"lu","MAC":"mo","MAD":"mg","MAR":"ma","MAS":"my","MAW":"mw","MDA":"md","MDV":"mv","MEX":"mx","MGL":"mn","MKD":"mk","MLI":"ml","MLT":"mt","MNE":"me","MON":"mc","MOZ":"mz","MRI":"mu","MTN":"mr","MTQ":"mq","MYA":"mm","NAM":"na","NCA":"ni","NCL":"nc","NED":"nl","NEP":"np","NGR":"ng","NIG":"ne","NIR":"gb-nir","NIU":"nu","NOR":"no","NRU":"nr","NZL":"nz","OMA":"om","PAK":"pk","PAN":"pa","PAR":"py","PER":"pe","PHI":"ph","PLE":"ps","PNG":"pg","POL":"pl","POR":"pt","PRK":"kp","PUR":"pr","PYF":"pf","QAT":"qa","ROU":"ro","RSA":"za","RUS":"ru","RWA":"rw","SAM":"ws","SCO":"gb-sct","SEN":"sn","SEY":"sc","SGP":"sg","SLE":"sl","SLO":"si","SMR":"sm","SOL":"sb","SRB":"rs","SRI":"lk","STP":"st","SUD":"sd","SUI":"ch","SUR":"sr","SVK":"sk","SWE":"se","SWZ":"sz","SXM":"sx","SYR":"sy","TAN":"tz","TGA":"to","THA":"th","TJK":"tj","TKM":"tm","TLS":"tl","TOG":"tg","TPE":"tw","TTO":"tt","TUN":"tn","TUR":"tr","TUV":"tv","UAE":"ae","UGA":"ug","UKR":"ua","URU":"uy","USA":"us","UZB":"uz","VAN":"vu","VEN":"ve","VIE":"vn","WAL":"gb-wls","YEM":"ye","ZAM":"zm","ZIM":"zw"};
+const flag=noc=>String(noc||"").split("/").map(c=>ISO[c.trim()]).filter(Boolean).map(i=>`<img class="flag" src="https://flagcdn.com/w40/${i}.png" alt="" loading="lazy" onerror="this.remove()">`).join("");
+function spark(h){
+  const v=[1500,...h.map(x=>x[1])].slice(-40);if(v.length<3)return"";
+  const mn=Math.min(...v),mx=Math.max(...v),sp=mx-mn||1,W=80,H=24;
+  const pts=v.map((y,i)=>(i*(W-4)/(v.length-1)+2).toFixed(1)+","+(H-3-(y-mn)/sp*(H-6)).toFixed(1));
+  const c=v[v.length-1]>=v[0]?"var(--up)":"var(--dn)",[lx,ly]=pts[pts.length-1].split(",");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts.join(" ")}" stroke="${c}"/><circle cx="${lx}" cy="${ly}" r="2" fill="${c}"/></svg>`}
 function fullPool(sp,n){
   if(sp==="scherma"){const [w,g]=n.split(" ");return `${GEN[g]||""} ${ARMA[w]||w}`.trim()}
   if(sp==="judo")return n.replace(/^M /,"Men ").replace(/^F /,"Women ");
@@ -242,7 +252,7 @@ function renderTabs(){
   $("pools").innerHTML=poolRows(sport).map(r=>`<div class="chiprow">${head(r)}${r.map(chip).join("")}</div>`).join("")||'<span class="empty">Nessun dato caricato per questo sport.</span>';
   document.body.dataset.sport=sport;
   const T=sport==="tennis";
-  $("th").innerHTML=T?'<tr><th class="r">#</th><th>Giocatore</th><th class="r">ELO</th><th class="r">Cemento</th><th class="r">Terra</th><th class="r">Erba</th><th class="r hide-s">Picco</th><th class="r hide-s">Rank '+esc(fullPool(sport,d.pools[pool]))+'</th></tr>':'<tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s">Ultimo</th></tr>';
+  $("th").innerHTML=T?'<tr><th class="r">#</th><th>Giocatore</th><th class="r">ELO</th><th class="r">Cemento</th><th class="r">Terra</th><th class="r">Erba</th><th class="r hide-s">Picco</th><th class="r hide-s">Rank '+esc(fullPool(sport,d.pools[pool]))+'</th></tr>':'<tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s">Ultimo</th></tr>';
   $("lmin").hidden=T;
   if(T){$("meta").textContent=`ELO di Tennis Abstract · ${d.players.length} giocatori · ATP al ${d.updated.ATP||"–"}, WTA al ${d.updated.WTA||"–"}`;return}
   const V=EV(sport),vo=VOC[sport]||{},n=V?d.events.length:d.matches.length;
@@ -286,14 +296,14 @@ function list(){
 
 function renderTable(){
   const L=list(),A=DATA.sports[sport].athletes;
-  if(!L.length){$("tb").innerHTML=`<tr><td colspan="7" class="empty">Nessun atleta con questi filtri.</td></tr>`;$("more").hidden=true;return}
+  if(!L.length){$("tb").innerHTML=`<tr><td colspan="8" class="empty">Nessun atleta con questi filtri.</td></tr>`;$("more").hidden=true;return}
   const f=v=>v==null?"–":Math.round(v);
   if(sport==="tennis"){$("tb").innerHTML=L.slice(0,shown).map(s=>{const [nm,noc]=A[s.a];
-    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num">${f(s.r)}</td><td class="r">${f(s.surf.h)}</td><td class="r">${f(s.surf.c)}</td><td class="r">${f(s.surf.e)}</td><td class="r hide-s">${f(s.peak)} <span class="noc">${esc(s.pm)}</span></td><td class="r hide-s">${s.tr??"–"}</td></tr>`}).join("");
+    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num">${f(s.r)}</td><td class="r">${f(s.surf.h)}</td><td class="r">${f(s.surf.c)}</td><td class="r">${f(s.surf.e)}</td><td class="r hide-s">${f(s.peak)} <span class="noc">${esc(s.pm)}</span></td><td class="r hide-s">${s.tr??"–"}</td></tr>`}).join("");
     $("more").hidden=L.length<=shown;return}
   $("tb").innerHTML=L.slice(0,shown).map(s=>{
     const [nm,noc]=A[s.a],dl=Math.round(s.r-s.old);
-    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num">${Math.round(s.r)}</td><td class="r hide-s">${Math.round(s.peak)}</td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
+    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num">${Math.round(s.r)}</td><td class="tr">${spark(s.hist)}</td><td class="r hide-s">${Math.round(s.peak)}</td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
   $("more").hidden=L.length<=shown;
 }
 
@@ -322,7 +332,7 @@ function renderCard(){
   if(sport==="tennis"){
     const A=d.athletes,[nm,noc]=A[s.a],f=v=>v==null?"–":Math.round(v),rk=c.byPool[pool].indexOf(s)+1;
     const opts=c.byPool[pool].filter(x=>x.a!==s.a).map(x=>`<option value="${x.a}" ${x.a===cmp?"selected":""}>${esc(A[x.a][0])} · ${f(x.r)}</option>`).join("");
-    $("card").innerHTML=`<h2>${esc(nm)}</h2><div class="note">${esc(fullPool(sport,d.pools[pool]))}${noc?" · "+esc(noc):""}${s.age?" · "+String(s.age).replace(".",",")+" anni":""}</div>
+    $("card").innerHTML=`<h2>${flag(noc)}${esc(nm)}</h2><div class="note">${esc(fullPool(sport,d.pools[pool]))}${noc?" · "+esc(noc):""}${s.age?" · "+String(s.age).replace(".",",")+" anni":""}</div>
     <div class="h2h"><h3>Testa a testa: probabilità di vittoria</h3>
     <select id="vs" aria-label="Avversario" style="width:100%"><option value="">Scegli un avversario…</option>${opts}</select>
     <select id="surf" aria-label="Superficie" style="width:100%;margin-top:8px">${Object.entries(SURF).map(([k,v])=>`<option value="${k}" ${k===(window.__surf||"g")?"selected":""}>${v}</option>`).join("")}</select><div id="prob"></div></div>
@@ -340,7 +350,7 @@ function renderCard(){
     const m=d.matches[i],won=m[4]===s.a,o=A[won?m[5]:m[4]];
     return `<li><span class="res ${won?"up":"dn"}">${won?"V":"S"}</span><span>${esc(o[0])}<span class="noc">${esc(o[1])}</span><small>${esc(d.tournaments[m[2]][0])} · ${esc(d.rounds[m[3]])} · ${esc(m[6])}</small></span><span class="${dl>0?"up":"dn"} num">${dl>0?"+":""}${Math.round(dl)}</span></li>`}).join("");
   const opts=c.byPool[pool].filter(x=>x.a!==s.a&&x.n>=1).slice(0,300).map(x=>`<option value="${x.a}" ${x.a===cmp?"selected":""}>${esc(A[x.a][0])} (${esc(A[x.a][1])}) · ${Math.round(x.r)}</option>`).join("");
-  $("card").innerHTML=`<h2>${esc(nm)}</h2><div class="note">${esc(noc)} · ${esc(fullPool(sport,d.pools[pool]))}</div>
+  $("card").innerHTML=`<h2>${flag(noc)}${esc(nm)}</h2><div class="note">${esc(noc)} · ${esc(fullPool(sport,d.pools[pool]))}</div>
   <div class="h2h"><h3>Testa a testa: probabilità di vittoria</h3>
   <select id="vs" aria-label="Avversario" style="width:100%"><option value="">Scegli un avversario…</option>${opts}</select><div id="prob"></div></div>
   <div class="big"><div>ELO<b class="sp">${Math.round(s.r)}</b></div><div>Posizione<b>${rk?rk+"°":"–"}</b></div><div>Picco<b>${Math.round(s.peak)}</b></div>${EV(sport)?`<div>${VOC[sport].Ev}<b>${s.n}</b></div><div>Miglior piazz.<b>${s.best}°</b></div>`:`<div>V–S<b>${s.w}–${s.l}</b></div>`}</div>
