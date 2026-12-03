@@ -244,7 +244,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-03-09;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 60kg;;WON Un Gyong;WON Un Gyong;PRK;;RIOS Krisandy;VEN;;WP 5:0
 2025-03-09;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's +80kg;;TALIPOVA Yeldana;Oltinoy Sotimboeva;UZB;;TALIPOVA Yeldana;KAZ;;WP 1:4
 2025-03-10;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;ZHONG XUEYUN;ZHONG XUEYUN;CHN;;LOPEZ DEL ARBOL Marta;ESP;;WP
-2025-03-10;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;IULIIA CHUMGALAKOVA;IBRAIMOVSKA SUADA;MKD;;IULIIA CHUMGALAKOVA;RUS;;RSC
+2025-03-10;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;CHUMGALAKOVA Iuliia;IBRAIMOVSKA SUADA;MKD;;CHUMGALAKOVA Iuliia;RUS;;RSC
 2025-03-10;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 54kg;;PAEK JIN HYANG;PAEK JIN HYANG;PRK;;AZIZA YOKUBOVA;UZB;;WP
 2025-03-10;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 54kg;;VO Thi Kim Anh;ZHAO Xuan;CHN;;VO Thi Kim Anh;VIE;;WP 0:5
 2025-03-10;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 54kg;;ZEYNAB RAHIMOVA;SYCHEVA EKATERINA;ARM;;ZEYNAB RAHIMOVA;AZE;;WP
@@ -322,13 +322,13 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-03-11;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;MOLDAZHANOVA ALBINA;ZHOU PAN;CHN;;MOLDAZHANOVA ALBINA;RUS;;RSC
 2025-03-11;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;TOUTIRE Mounia;TOUTIRE Mounia;MAR;;RODRIGUEZ FRANCO MARIA GUA;MEX;;WP 5:0
 2025-03-11;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;KHAMIDOVA Navbakhor;WALSH Grainne Mary;IRL;;KHAMIDOVA Navbakhor;UZB;;WP 0:4
-2025-03-11;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;SALTANAT MEDENOVA;SALTANAT MEDENOVA;RUS;;NENA VEROITI DOLLY;PYF;;RSC
+2025-03-11;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;MEDENOVA Saltanat;MEDENOVA Saltanat;RUS;;NENA VEROITI DOLLY;PYF;;RSC
 2025-03-11;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;LARTI Hasnae;HAJROVIC ELMA;SRB;;LARTI Hasnae;MAR;;RSC
-2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;FARZONA FOZILOVA;FARZONA FOZILOVA;UZB;;ZHONG XUEYUN;CHN;;WP 5:0
-2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;IULIIA CHUMGALAKOVA;NGO NGOC LINH CHI;VIE;;IULIIA CHUMGALAKOVA;RUS;;WP 0:5
+2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;FOZILOVA Farzona;FOZILOVA Farzona;UZB;;ZHONG XUEYUN;CHN;;WP 5:0
+2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;CHUMGALAKOVA Iuliia;NGO NGOC LINH CHI;VIE;;CHUMGALAKOVA Iuliia;RUS;;WP 0:5
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;CHEDDAR RABAB;GOMEZ GALICIA INGRID ALEXA;MEX;;CHEDDAR RABAB;MAR;;WP
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 57kg;;IBRAGIMOVA Karina;IBRAGIMOVA Karina;KAZ;;ARBOLEDA MENDOZA Valeria;COL;;WP 5:0
-2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 57kg;;CAI Yan;LIUDMILA VORONTSOVA;RUS;;CAI Yan;CHN;;WP 1:4
+2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 57kg;;CAI Yan;VORONTSOVA Liudmila;RUS;;CAI Yan;CHN;;WP 1:4
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 57kg;;Punrawee Ruenros;Punrawee Ruenros;THA;;KU HYANG SUK;PRK;;WP 5:0
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 57kg;;SAMADOVA Mijgona;CHEGE PAULINE WANDIA;KEN;;SAMADOVA Mijgona;TJK;;RSC
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 75kg;;Aziza Zokirova;VEBER ALINA;BLR;;Aziza Zokirova;UZB;;WP 0:5
@@ -349,7 +349,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;JOVANOVIC DRAGANA;JOVANOVIC DRAGANA;SRB;;OTIENO LENCER AKINYI;KEN;;RSC
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;POPTOLEVA Venelina;PATIÑO JUAREZ ESMERALDA JAZ;MEX;;POPTOLEVA Venelina;BUL;;WP
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;CALISKAN Sema;SCOTT KAYE FRANCES;AUS;;CALISKAN Sema;TUR;;WP 0:5
-2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;GAPESHINA ELENA;HOLMSTROM ZABRINA;SWE;;GAPESHINA ELENA;RUS;;WP 0:5
+2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;GAPESHINA Elena;HOLMSTROM ZABRINA;SWE;;GAPESHINA Elena;RUS;;WP 0:5
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;HOANG Ngoc Mai;HOANG Ngoc Mai;VIE;;Genesis Alexandra Palma Mijares;VEN;;WP 4:1
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;KAZAKOVA Feruza;KAZAKOVA Feruza;UZB;;HAMZA STELA ROXANA;ROU;;WP 5:0
 2025-03-12;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;EL AZAMI EL HASSANI IMANE;GUTIERREZ SALMERON NOELIA;ESP;;EL AZAMI EL HASSANI IMANE;MAR;;WP 0:5
@@ -379,19 +379,19 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 60kg;;JEDINAKOVA Miroslava;JEDINAKOVA Miroslava;SVK;;OZER Gizem;TUR;;WP 4:1
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;MOLDAZHANOVA ALBINA;KIZATOVA ZHASMIN;KAZ;;MOLDAZHANOVA ALBINA;RUS;;RSC
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;KHAMIDOVA Navbakhor;TOUTIRE Mounia;MAR;;KHAMIDOVA Navbakhor;UZB;;WP 0:5
-2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;SALTANAT MEDENOVA;CIMPOERU MARIA GHEORGHITA;ROU;;SALTANAT MEDENOVA;RUS;;RSC
+2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;MEDENOVA Saltanat;CIMPOERU MARIA GHEORGHITA;ROU;;MEDENOVA Saltanat;RUS;;RSC
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;LARTI Hasnae;LARTI Hasnae;MAR;;KEBIKAVA VICTORIYA;BLR;;RSC
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's +80kg;;TALIPOVA Yeldana;MILJKOVIC SARA;SRB;;TALIPOVA Yeldana;KAZ;;WP
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's +80kg;;DARIA SAZONOVA;NENA ZAMORA;PYF;;DARIA SAZONOVA;MDA;;RSC
-2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;FARZONA FOZILOVA;FARZONA FOZILOVA;UZB;;ISMAYILOVA ANAKHANIM;AZE;;WP 5:0
-2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;IULIIA CHUMGALAKOVA;IULIIA CHUMGALAKOVA;RUS;;CHEDDAR RABAB;MAR;;WP 5:0
+2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;FOZILOVA Farzona;FOZILOVA Farzona;UZB;;ISMAYILOVA ANAKHANIM;AZE;;WP 5:0
+2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;CHUMGALAKOVA Iuliia;CHUMGALAKOVA Iuliia;RUS;;CHEDDAR RABAB;MAR;;WP 5:0
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;CAKIROGLU BUSENAZ;CAKIROGLU BUSENAZ;TUR;;CHINABAT ARINZUL;AIN;;RSC
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;JOVANOVIC DRAGANA;JOVANOVIC DRAGANA;SRB;;POPTOLEVA Venelina;BUL;;WP 5:0
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 57kg;;CAI Yan;IBRAGIMOVA Karina;KAZ;;CAI Yan;CHN;;WP 1:4
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 57kg;;Punrawee Ruenros;Punrawee Ruenros;THA;;SAMADOVA Mijgona;TJK;;WP 4:1
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;Thananya Somnuek;Thananya Somnuek;THA;;HERNANDEZ GONZALEZ MIRIAM;MEX;;RSC
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;HA Thi Linh;HA Thi Linh;VIE;;SOROKINA JEKATERINA;LAT;;WP 4:1
-2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;GAPESHINA ELENA;CALISKAN Sema;TUR;;GAPESHINA ELENA;RUS;;WP 0:5
+2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;GAPESHINA Elena;CALISKAN Sema;TUR;;GAPESHINA Elena;RUS;;WP 0:5
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;ARYNA DANILCHYK;HOANG Ngoc Mai;VIE;;ARYNA DANILCHYK;BLR;;WP 1:4
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 75kg;;O'ROURKE Aoife;O'ROURKE Aoife;IRL;;Aziza Zokirova;UZB;;WP 4:1
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 75kg;;GAJIC Nikolina;Nadezhda Ryabets;KAZ;;GAJIC Nikolina;SRB;;WP 1:4
@@ -407,7 +407,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;BOGDANOVA Natalya;MILENA MATOVIC;SRB;;BOGDANOVA Natalya;KAZ;;WP
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 75kg;;SHAMONOVA ANASTASIIA;SHAMONOVA ANASTASIIA;RUS;;AMALIA MARIA NITA;ROU;;WP 5:0
 2025-03-13;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 75kg;;WANG Lina;MBATA Patricia;NGR;;WANG Lina;CHN;;WP 0:5
-2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;IULIIA CHUMGALAKOVA;FARZONA FOZILOVA;UZB;;IULIIA CHUMGALAKOVA;RUS;;WP 0:5
+2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;CHUMGALAKOVA Iuliia;FOZILOVA Farzona;UZB;;CHUMGALAKOVA Iuliia;RUS;;WP 0:5
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;HU MEIYI;HU MEIYI;CHN;;Sabina Bobokulova;UZB;;WP 4:0
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;CAKIROGLU BUSENAZ;CAKIROGLU BUSENAZ;TUR;;JOVANOVIC DRAGANA;SRB;;RSC
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 54kg;;BERTAL Widad;BERTAL Widad;MAR;;CIRKOVIC Sara;SRB;;WP
@@ -415,7 +415,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 60kg;;GRAFEYEVA Viktoriya;SHADRINA Natalia;SRB;;GRAFEYEVA Viktoriya;KAZ;;WP 1:4
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;Thananya Somnuek;Thananya Somnuek;THA;;HA Thi Linh;VIE;;WP 5:0
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;SURMENELI Busenaz;SURMENELI Busenaz;TUR;;LUKAJIC Anastasija;SRB;;WP 5:0
-2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;GAPESHINA ELENA;GAPESHINA ELENA;RUS;;ARYNA DANILCHYK;BLR;;WP 5:0
+2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;GAPESHINA Elena;GAPESHINA Elena;RUS;;ARYNA DANILCHYK;BLR;;WP 5:0
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 75kg;;O'ROURKE Aoife;O'ROURKE Aoife;IRL;;GAJIC Nikolina;SRB;;WP 5:0
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;ISILDAR Busra;XIAOMENG WANG;CHN;;ISILDAR Busra;TUR;;WP 1:4
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's +80kg;;ZHAN Yilian;GUNERI Elif;TUR;;ZHAN Yilian;CHN;;WP 0:5
@@ -429,9 +429,9 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;KHAMIDOVA Navbakhor;MOLDAZHANOVA ALBINA;RUS;;KHAMIDOVA Navbakhor;UZB;;WP
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;O'ROURKE Lisa Edel;O'ROURKE Lisa Edel;IRL;;BOGDANOVA Natalya;KAZ;;WP
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 75kg;;SHAMONOVA ANASTASIIA;SHAMONOVA ANASTASIIA;RUS;;WANG Lina;CHN;;WP 4:1
-2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;SALTANAT MEDENOVA;SALTANAT MEDENOVA;RUS;;LARTI Hasnae;MAR;;WP 5:0
+2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;MEDENOVA Saltanat;MEDENOVA Saltanat;RUS;;LARTI Hasnae;MAR;;WP 5:0
 2025-03-14;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's +80kg;;TALIPOVA Yeldana;TALIPOVA Yeldana;KAZ;;DARIA SAZONOVA;MDA;;WP 5:0
-2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;KYZAIBAY Nazym;IULIIA CHUMGALAKOVA;RUS;;KYZAIBAY Nazym;KAZ;;WP 0:5
+2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 48kg;;KYZAIBAY Nazym;CHUMGALAKOVA Iuliia;RUS;;KYZAIBAY Nazym;KAZ;;WP 0:5
 2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;BALKIBEKOVA Alua;HU MEIYI;CHN;;BALKIBEKOVA Alua;KAZ;;WP 0:5
 2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 51kg;;PANG Chol Mi;CAKIROGLU BUSENAZ;TUR;;PANG Chol Mi;PRK;;WP 0:5
 2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 54kg;;BERTAL Widad;BERTAL Widad;MAR;;AKBAS Hatice;TUR;;WP
@@ -439,9 +439,9 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 60kg;;ASATRIAN NUNE;GRAFEYEVA Viktoriya;KAZ;;ASATRIAN NUNE;RUS;;WP 0:5
 2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;ABIKEYEVA Aida;Thananya Somnuek;THA;;ABIKEYEVA Aida;KAZ;;WP 0:5
 2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 65kg;;SURMENELI Busenaz;SURMENELI Busenaz;TUR;;KHAMIDOVA Navbakhor;UZB;;WP 5:0
-2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;GAPESHINA ELENA;GAPESHINA ELENA;RUS;;O'ROURKE Lisa Edel;IRL;;WP 5:0
+2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 70kg;;GAPESHINA Elena;GAPESHINA Elena;RUS;;O'ROURKE Lisa Edel;IRL;;WP 5:0
 2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 75kg;;SHAMONOVA ANASTASIIA;O'ROURKE Aoife;IRL;;SHAMONOVA ANASTASIIA;RUS;;WP 0:5
-2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;SALTANAT MEDENOVA;ISILDAR Busra;TUR;;SALTANAT MEDENOVA;RUS;;WP 1:4
+2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's 80kg;;MEDENOVA Saltanat;ISILDAR Busra;TUR;;MEDENOVA Saltanat;RUS;;WP 1:4
 2025-03-16;Mondiali IBA femminili Niš 2025;Mondiali;Women;Women's +80kg;;ZHAN Yilian;ZHAN Yilian;CHN;;TALIPOVA Yeldana;KAZ;;WP 4:1
 2025-09-04;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 48kg;;SZELECZKI Lilla;LAM Hoi Ming Sandy;HKG;;SZELECZKI Lilla;HUN;;WP 5:0
 2025-09-04;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 75kg;;ISILDAR Busra;TOBOREK Oliwia;POL;;ISILDAR Busra;TUR;;WP 5:0
@@ -538,7 +538,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-09-05;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 57kg;;Enkhjargal Munguntsetseg;RAMADAN Julie;AUS;;Enkhjargal Munguntsetseg;MGL;;WP 4:1
 2025-09-05;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 57kg;;FERNANDEZ ROMERO Jenifer;SZUCS Szabina;HUN;;FERNANDEZ ROMERO Jenifer;ESP;;WP 4:1
 2025-09-05;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 57kg;;WEERHEIM Gabriella Maria;MIKAYILOVA Aynur;AZE;;WEERHEIM Gabriella Maria;NED;;WP 5:0
-2025-09-05;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 57kg;;ALCALA Omailyn;AL-AHMADIEH Marie-Bathoul;CAN;;ALCALA Omailyn;VEN;;WP 5:0
+2025-09-05;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 57kg;;ALCALA Omailyn;AL AHMADIEH Marie;CAN;;ALCALA Omailyn;VEN;;WP 5:0
 2025-09-05;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 57kg;;WALSH Michaela;WALSH Michaela;IRL;;ASHOUR Hadeel;KSA;;RSC
 2025-09-05;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 50kg;;SZAKA Istvan;SZAKA Istvan;HUN;;MUKHAMMADIIEV Siiovush;UKR;;WP 5:0
 2025-09-05;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 50kg;;GUMUS Samet;GUMUS Samet;TUR;;KHODZHIEV Anvarzhan;KGZ;;WP 4:1
@@ -630,7 +630,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-09-06;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;LUIZ GABRIEL;LUIZ GABRIEL;BRA;;ORDONEZ Ramon;USA;;WP 5:0
 2025-09-06;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;AL CHABTUN Mahmoud;DINOVIC Tomislav;MNE;;AL CHABTUN Mahmoud;NED;;WP 3:2
 2025-09-06;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;KOVACS Kruzito;KOVACS Kruzito;HUN;;LUIS VINET;CUB;;WP 3:2
-2025-09-06;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;PAWEŁ BRACH;AGUERO Johan;DOM;;PAWEŁ BRACH;POL;;WP 5:0
+2025-09-06;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;BRACH Paweł;AGUERO Johan;DOM;;BRACH Paweł;POL;;WP 5:0
 2025-09-06;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;ROSENOV Radoslav;GASIMZADA Mahammadali;AZE;;ROSENOV Radoslav;BUL;;WP 4:1
 2025-09-06;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;ABDURAIMOV Aider;ABDURAIMOV Aider;UKR;;Donghwan JANG;KOR;;WP 3:2
 2025-09-06;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;HEWITT William;AKRAA Mustafa;SYR;;HEWITT William;ENG;;WP 5:0
@@ -748,7 +748,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-09-08;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 65kg;;KROWKA Kinga;RAINEY Caitlin;SCO;;KROWKA Kinga;POL;;WP 5:0
 2025-09-08;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 65kg;;CHEN Nien-chin;ANNA JENNI;SUI;;CHEN Nien-chin;TPE;;WP 5:0
 2025-09-08;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;LUIZ GABRIEL;LUIZ GABRIEL;BRA;;AL CHABTUN Mahmoud;NED;;WP 5:0
-2025-09-08;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;PAWEŁ BRACH;KOVACS Kruzito;HUN;;PAWEŁ BRACH;POL;;WP 5:0
+2025-09-08;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;BRACH Paweł;KOVACS Kruzito;HUN;;BRACH Paweł;POL;;WP 5:0
 2025-09-08;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;ABDURAIMOV Aider;UKR;;WP 5:0
 2025-09-08;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;HEWITT William;HEWITT William;ENG;;SEIITBEK UULU Munarbek;KGZ;;WP 3:2
 2025-09-08;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 75kg;;Fazliddin Erkinboev;Fazliddin Erkinboev;UZB;;OSMANLI Sultan;TUR;;WP 5:0
@@ -880,7 +880,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2025-09-10;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 65kg;;CHEN Nien-chin;KROWKA Kinga;POL;;CHEN Nien-chin;TPE;;WP 4:1
 2025-09-10;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 80kg;;ASQUITH Emily;GUNERI Elif;TUR;;ASQUITH Emily;ENG;;WP 5:0
 2025-09-10;Mondiali World Boxing Liverpool 2025;Mondiali;Women;Women's 80kg;;POOJA RANI Pooja Rani;KOTERSKA Emilia;POL;;POOJA RANI Pooja Rani;IND;;WP 3:2
-2025-09-10;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;LUIZ GABRIEL;LUIZ GABRIEL;BRA;;PAWEŁ BRACH;POL;;WP 5:0
+2025-09-10;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;LUIZ GABRIEL;LUIZ GABRIEL;BRA;;BRACH Paweł;POL;;WP 5:0
 2025-09-10;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 60kg;;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;HEWITT William;ENG;;WP 5:0
 2025-09-10;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 65kg;;GURULI Lasha;GURULI Lasha;GEO;;JAMWAL Abhinash;IND;;WP 4:1
 2025-09-10;Mondiali World Boxing Liverpool 2025;Mondiali;Men;Men's 65kg;;MUYDINKHUJAEV Asadkhuja;Yertugan Zeinulinov;KAZ;;MUYDINKHUJAEV Asadkhuja;UZB;;WP 5:0
@@ -1366,7 +1366,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-03-31;Campionati asiatici 2026;Campionati continentali;Women;Women's 60kg;;Priya;Priya;IND;;Rimma Volossenko;KAZ;;WP 5:0
 2026-03-31;Campionati asiatici 2026;Campionati continentali;Men;Men's 55kg;;Shakhzod Muzafarov;MAHDI ALMASHALEH;JOR;;Shakhzod Muzafarov;UZB;;WP 0:5
 2026-03-31;Campionati asiatici 2026;Campionati continentali;Men;Men's 55kg;;MEYLIS SHADURDYYEV;Nursultan Asanakunov;KGZ;;MEYLIS SHADURDYYEV;TKM;;WP 1:4
-2026-03-31;Campionati asiatici 2026;Campionati continentali;Men;Men's 55kg;;Bilguunsaikhan Kharkhuu;AARON JUDE BADO;PHI;;Bilguunsaikhan Kharkhuu;MGL;;WP 0:5
+2026-03-31;Campionati asiatici 2026;Campionati continentali;Men;Men's 55kg;;Bilguunsaikhan Kharkhuu;BADO Aaron Jude;PHI;;Bilguunsaikhan Kharkhuu;MGL;;WP 0:5
 2026-03-31;Campionati asiatici 2026;Campionati continentali;Men;Men's 55kg;;Rui YAMAGUCHI;Rui YAMAGUCHI;JPN;;Jadumani Singh Mandengbam;IND;;WP 3:2
 2026-03-31;Campionati asiatici 2026;Campionati continentali;Men;Men's 55kg;;FAZYLOV Anushervon;Sehyeong JO;KOR;;FAZYLOV Anushervon;TJK;;WP 2:3
 2026-03-31;Campionati asiatici 2026;Campionati continentali;Men;Men's 55kg;;PENG Chia-feng;PENG Chia-feng;TPE;;Clayden Teo Han Shern;SGP;;WP 5:0
@@ -1555,15 +1555,15 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;DIAS MOLZHIGITOV;Kai TORIYABE;JPN;;DIAS MOLZHIGITOV;KAZ;;RSC (R2 01:31)
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;Diego Andres Pereyra Mejia;Diego Andres Pereyra Mejia;VEN;;TYRIC TRAPP;USA;;WP 5:0
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 75kg;;GEMINI Melissa;CABRERA Ailen;URU;;GEMINI Melissa;ITA;;WP 1:3
-2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 75kg;;YASHU ZHU;YASHU ZHU;CHN;;PENNEY Viktoria Madelyne;CAN;;WP 4:1
-2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;FARUKH TOKHTASSUNOV;FARUKH TOKHTASSUNOV;KAZ;;JON MC CONNELL;IRL;;WP 3:2
-2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;NABI ISGANDAROV;NABI ISGANDAROV;AZE;;EKINCI Necat;TUR;;WP 3:2
+2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 75kg;;ZHU Yashu;ZHU Yashu;CHN;;PENNEY Viktoria Madelyne;CAN;;WP 4:1
+2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;TOKHTASSUNOV Farukh;TOKHTASSUNOV Farukh;KAZ;;JON MC CONNELL;IRL;;WP 3:2
+2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;ISGANDAROV Nabi;ISGANDAROV Nabi;AZE;;EKINCI Necat;TUR;;WP 3:2
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;HARUTYUNYAN Ararat;HARUTYUNYAN Ararat;ARM;;ROMDHANI Zakaria;TUN;;WP 3:2
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;REIS Kaian;SOQUESSA Kelvin;CZE;;REIS Kaian;BRA;;WP 1:4
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;BRANDON AMAYA;BRANDON AMAYA;ARG;;WENDELL STANLEY;NZL;;WP 5:0
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;ARSEN CHABYAN;MARCELO ABELLA;URU;;ARSEN CHABYAN;AUT;;WP 0:5
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;MALANGA Gianluigi;MALANGA Gianluigi;ITA;;CEBOTARI Vasile;MDA;;WP 3:2
-2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;JOSH OFORI;COY BERNAL Pablo;ESP;;JOSH OFORI;CAN;;ABD (R3 02:00)
+2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;OFORI Josh;COY BERNAL Pablo;ESP;;OFORI Josh;CAN;;ABD (R3 02:00)
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;OSMANLI Sultan;LUCKY AIMUFUA;AUT;;OSMANLI Sultan;TUR;;WP 2:3
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;NAHUEL ROLDAN;NAHUEL ROLDAN;ARG;;HADJIT NOA;BEL;;WP 3:2
 2026-04-20;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;FLORIN IONITA;FLORIN IONITA;ROU;;HAGAG Ahmed;AUT;;RSC-I (R3 01:57)
@@ -1607,7 +1607,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-21;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;ZOKIROV Jakhongir;ZOKIROV Jakhongir;UZB;;FLORIN IONITA;ROU;;WP 5:0
 2026-04-21;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;ILYAS Mucahit;Nikita Putilov;GER;;ILYAS Mucahit;TUR;;WP 2:3
 2026-04-21;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;SHIHA Omar;SHIHA Omar;NOR;;ADIM ADEL IZQAYRAH;LBA;;RSC (R2 00:28)
-2026-04-21;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;ABDULLAYEV Mahammad;ABDULLAYEV Mahammad;AZE;;JAKUB DOMURAD;POL;;WP 5:0
+2026-04-21;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;ABDULLAYEV Mahammad;ABDULLAYEV Mahammad;AZE;;DOMURAD Jakub;POL;;WP 5:0
 2026-04-21;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 65kg;;SOTO TORRES Mariana;SOTO TORRES Mariana;ESP;;CRINUTA ANDRA NICOLETA SEBE;ROU;;WP 4:1
 2026-04-21;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 65kg;;HERNANDEZ Darianne;HERNANDEZ Darianne;MEX;;SHUOYU ZHAO;CHN;;WP 4:1
 2026-04-21;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 65kg;;ANNA JENNI;Youly Joselis Mena Leon;VEN;;ANNA JENNI;SUI;;WP 0:5
@@ -1627,13 +1627,13 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;WIKTORIA BEATA ROGALIŃSKA;WIKTORIA BEATA ROGALIŃSKA;POL;;KYZAIBAY Nazym;KAZ;;WP 4:1
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;LEHANE Jennifer;MAESTRE Diana;VEN;;LEHANE Jennifer;IRL;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;LUIZ GABRIEL;LUIZ GABRIEL;BRA;;LUCAS FERNANDEZ;URU;;WP 5:0
-2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;HAMRAOUI Lounes;PAWEŁ BRACH;POL;;HAMRAOUI Lounes;FRA;;WP 0:5
+2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;HAMRAOUI Lounes;BRACH Paweł;POL;;HAMRAOUI Lounes;FRA;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;Shunsuke KITAMOTO;Shunsuke KITAMOTO;JPN;;ANDREI VALENTIN GAVAE;ROU;;WP 5:0
-2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;FARUKH TOKHTASSUNOV;SEWON OKAZAWA;JPN;;FARUKH TOKHTASSUNOV;KAZ;;WP 2:3
+2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;TOKHTASSUNOV Farukh;SEWON OKAZAWA;JPN;;TOKHTASSUNOV Farukh;KAZ;;WP 2:3
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;RICARDO CUELLO RICARDO;RICARDO CUELLO RICARDO;DOM;;HARUTYUNYAN Ararat;ARM;;WP 3:2
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;DURKACZ Damian;NISHONOV Ikhtiiar;KGZ;;DURKACZ Damian;POL;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;ARSEN CHABYAN;ARSEN CHABYAN;AUT;;SCOTT Kevin;SWE;;KO (R1 01:47)
-2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;YUNMAN GAN;ZEYNAB RAHIMOVA;AZE;;YUNMAN GAN;CHN;;WP 0:5
+2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;GAN Yunman;ZEYNAB RAHIMOVA;AZE;;GAN Yunman;CHN;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;SCARLETT DELGADO;SCARLETT DELGADO;CAN;;Ariadna Jeanette Gil Alonso;MEX;;WP 5:0
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;BERTAL Widad;BERTAL Widad;MAR;;LAKOTAR Hanna;HUN;;WP 5:0
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;CIRKOVIC Sara;CIRKOVIC Sara;SRB;;TATI DE JESUS;BRA;;WP 5:0
@@ -1641,12 +1641,12 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;JIABAO YUAN;JIABAO YUAN;CHN;;HEWITT William;ENG;;WP 4:1
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;AL-AHMADIEH Keoma;BALDASSI Michele;ITA;;AL-AHMADIEH Keoma;CAN;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;SEIITBEK UULU Munarbek;BAZEYAN Artur;ARM;;SEIITBEK UULU Munarbek;KGZ;;WP 0:5
-2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;NABI ISGANDAROV;MURODJON ASHURALIEV;TJK;;NABI ISGANDAROV;AZE;;WP 0:5
+2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;ISGANDAROV Nabi;MURODJON ASHURALIEV;TJK;;ISGANDAROV Nabi;AZE;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;REIS Kaian;LISANDRO TEJADA;VEN;;REIS Kaian;BRA;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;PATRICK HEWITT;BRANDON AMAYA;ARG;;PATRICK HEWITT;ENG;;WP 1:4
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;TRAORE Makan;MALANGA Gianluigi;ITA;;TRAORE Makan;FRA;;WP 2:3
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;REBECA SANTOS;REBECA SANTOS;BRA;;OZER Gizem;TUR;;WP 3:2
-2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;YU TIAN;NICOLI Rebecca;ITA;;YU TIAN;CHN;;WP 0:5
+2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;TIAN Yu;NICOLI Rebecca;ITA;;TIAN Yu;CHN;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;GRAFEYEVA Viktoriya;GRAFEYEVA Viktoriya;KAZ;;EMILI RZAYEVA;AZE;;RSC (R2 01:31)
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;SADIKU Donjeta;WILSON Jordan;NZL;;SADIKU Donjeta;KOS;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;SURMENELI Busenaz;BOGDANOVA Natalya;KAZ;;SURMENELI Busenaz;TUR;;WP 0:4
@@ -1657,12 +1657,12 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 50kg;;SABIT Daniyal;SZAKA Istvan;HUN;;SABIT Daniyal;KAZ;;WP 2:3
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 50kg;;KHODZHIEV Anvarzhan;KHODZHIEV Anvarzhan;KGZ;;Daichi IWAI;JPN;;WP 3:2
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;VEOCIC Gabrijel;VEOCIC Gabrijel;CRO;;GERLANDO TUMMINELLO;ITA;;WP 5:0
-2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;JOSH OFORI;CHOLOV William;BUL;;JOSH OFORI;CAN;;RSC (R3 01:50)
+2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;OFORI Josh;CHOLOV William;BUL;;OFORI Josh;CAN;;RSC (R3 01:50)
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;SHITTU Oladimeji;SHITTU Oladimeji;ENG;;OSMANLI Sultan;TUR;;WP 3:2
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;NAHUEL ROLDAN;RAMOIL KURBONOV;TJK;;NAHUEL ROLDAN;ARG;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;RIOS Krisandy;ZIDANI Amina;FRA;;RIOS Krisandy;VEN;;WP 0:5
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;KULUHOVA Kristina;KULUHOVA Kristina;SRB;;Ayaka TAGUCHI;JPN;;WP 5:0
-2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;AL-AHMADIEH Marie-Bathoul;ALISHA CROCKETT;USA;;AL-AHMADIEH Marie-Bathoul;CAN;;WP 1:4
+2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;AL AHMADIEH Marie;ALISHA CROCKETT;USA;;AL AHMADIEH Marie;CAN;;WP 1:4
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;RYGIELSKA Aneta;Katherine Jessica Bera Cabral;DOM;;RYGIELSKA Aneta;POL;;WP 2:3
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;YANG Liu;LAHMIDI Saida;MAR;;YANG Liu;CHN;;WP 0:4
 2026-04-22;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;LEONIE MÜLLER;MARTINEZ MAS Dunia;ESP;;LEONIE MÜLLER;GER;;WP 0:5
@@ -1698,16 +1698,16 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 65kg;;CAMPBELL Connor;CAMPBELL Connor;NZL;;LIVAZA Omar;KGZ;;WP 4:1
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 65kg;;PARASCHIV Alexandru;MARCUS LUTHER;USA;;PARASCHIV Alexandru;MDA;;WP 2:3
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 65kg;;Shion NISHIYAMA;Miguel Ángel Encarnacion;DOM;;Shion NISHIYAMA;JPN;;WP 0:5
-2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;FARZONA FOZILOVA;FARZONA FOZILOVA;UZB;;WISSAL FAKHIR;MAR;;WP 4:1
+2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;FOZILOVA Farzona;FOZILOVA Farzona;UZB;;WISSAL FAKHIR;MAR;;WP 4:1
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;HERRERA Fatima;HERRERA Fatima;MEX;;Yuka SADAMATSU;JPN;;RSC (R1 02:35)
-2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;YUNMAN GAN;PEREZ Yoseline;USA;;YUNMAN GAN;CHN;;WP 1:4
+2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;GAN Yunman;PEREZ Yoseline;USA;;GAN Yunman;CHN;;WP 1:4
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;BERTAL Widad;WIKTORIA BEATA ROGALIŃSKA;POL;;BERTAL Widad;MAR;;WP 0:3
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 65kg;;ABIKEYEVA Aida;ABIKEYEVA Aida;KAZ;;VIKTORIE JÍLKOVÁ;CZE;;WP 5:0
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 65kg;;DERIEUW Oshin;DERIEUW Oshin;BEL;;SOTO TORRES Mariana;ESP;;WP 5:0
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 65kg;;HICKEY Sacha;HICKEY Sacha;ENG;;HERNANDEZ Darianne;MEX;;WP 5:0
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 65kg;;BEATRIZ GOMES;BEATRIZ GOMES;BRA;;Mai KITO;JPN;;WP 4:1
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 75kg;;ISILDAR Busra;ISILDAR Busra;TUR;;YRIZA Maryelis;VEN;;WP 4:1
-2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 75kg;;HOFSTAD Sunniva;HOFSTAD Sunniva;NOR;;YASHU ZHU;CHN;;WP 5:0
+2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 75kg;;HOFSTAD Sunniva;HOFSTAD Sunniva;NOR;;ZHU Yashu;CHN;;WP 5:0
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 90kg;;FILHO Isaias;FILHO Isaias;BRA;;MANASYAN Narek;ARM;;WP 5:0
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 90kg;;YASAR Emrah;YASAR Emrah;TUR;;ANDREI ZAPLITNII;MDA;;WP 5:0
 2026-04-23;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;LOPEZ DEL ARBOL Marta;NYOUSHA NAKHJIRI;CAN;;LOPEZ DEL ARBOL Marta;ESP;;WP 2:3
@@ -1724,20 +1724,20 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 57kg;;VLADISLAVA Kukhta;VLADISLAVA Kukhta;HUN;;Riko YAMADA;JPN;;WP 5:0
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 57kg;;ALCALA Omailyn;ALCALA Omailyn;VEN;;TORRES Guadalupe;MEX;;WP 5:0
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;REBECA SANTOS;REBECA SANTOS;BRA;;RIOS Krisandy;VEN;;WP 5:0
-2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;GRAFEYEVA Viktoriya;GRAFEYEVA Viktoriya;KAZ;;AL-AHMADIEH Marie-Bathoul;CAN;;WP 5:0
+2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;GRAFEYEVA Viktoriya;GRAFEYEVA Viktoriya;KAZ;;AL AHMADIEH Marie;CAN;;WP 5:0
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;YANG Liu;SURMENELI Busenaz;TUR;;YANG Liu;CHN;;WP 2:3
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;WINKLER Isabella;REID Chantelle;ENG;;WINKLER Isabella;USA;;WP 1:4
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 55kg;;LOZANO SERRANO Rafael;LOZANO SERRANO Rafael;ESP;;ALI EL SARI;GER;;WP 5:0
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 55kg;;Rui YAMAGUCHI;Rui YAMAGUCHI;JPN;;DIXON Jye;AUS;;WP 4:0
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;LUIZ GABRIEL;LUIZ GABRIEL;BRA;;CINAR Mehmethan;TUR;;WP 3:1
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;AL-AHMADIEH Keoma;Shunsuke KITAMOTO;JPN;;AL-AHMADIEH Keoma;CAN;;WP 0:5
-2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;NABI ISGANDAROV;FARUKH TOKHTASSUNOV;KAZ;;NABI ISGANDAROV;AZE;;WP 2:3
+2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;ISGANDAROV Nabi;TOKHTASSUNOV Farukh;KAZ;;ISGANDAROV Nabi;AZE;;WP 2:3
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;DURKACZ Damian;DURKACZ Damian;POL;;PATRICK HEWITT;ENG;;WP 5:0
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 85kg;;KAUE BELINI;FRESNEDA RICARDO Adrian;ESP;;KAUE BELINI;BRA;;WP 0:5
-2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 85kg;;SULTANBEK AIBARULY;CARUSO Paolo;ITA;;SULTANBEK AIBARULY;KAZ;;WP 1:4
+2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 85kg;;AIBARULY Sultanbek;CARUSO Paolo;ITA;;AIBARULY Sultanbek;KAZ;;WP 1:4
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 57kg;;WU Shih Yi;MENDOZA Alyssa;USA;;WU Shih Yi;TPE;;WP 2:3
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 57kg;;DELFINA ARANCIBIA;DELFINA ARANCIBIA;ARG;;JUCI CERQUEIRA;BRA;;WP 4:1
-2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;YU TIAN;YU TIAN;CHN;;KULUHOVA Kristina;SRB;;WP 5:0
+2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;TIAN Yu;TIAN Yu;CHN;;KULUHOVA Kristina;SRB;;WP 5:0
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;RYGIELSKA Aneta;SADIKU Donjeta;KOS;;RYGIELSKA Aneta;POL;;WP 2:3
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;MARCINKOWSKA Barbara;MARCINKOWSKA Barbara;POL;;LEONIE MÜLLER;GER;;WP 4:1
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;PERGOLITI Lekeisha;Citlalli Vanessa Ortiz;MEX;;PERGOLITI Lekeisha;AUS;;WP 0:5
@@ -1771,25 +1771,25 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 65kg;;LABRIE Gabriel;LABRIE Gabriel;CAN;;CAMPBELL Connor;NZL;;WP 3:2
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 65kg;;Shion NISHIYAMA;IBARRECHE CONDE Oier;ESP;;Shion NISHIYAMA;JPN;;WP 2:3
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 75kg;;JAFAROV Saidjamshid;SANZHAR-ALI BEGALIYEV;KAZ;;JAFAROV Saidjamshid;AZE;;WP 1:4
-2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;JOSH OFORI;JOSH OFORI;CAN;;Noel Pacheco;DOM;;WP 3:2
+2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;OFORI Josh;OFORI Josh;CAN;;Noel Pacheco;DOM;;WP 3:2
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;PEREIRA Wanderley;NAHUEL ROLDAN;ARG;;PEREIRA Wanderley;BRA;;WP 0:5
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;CHALOYAN Davit;ILYAS Mucahit;TUR;;CHALOYAN Davit;ARM;;WP 0:5
 2026-04-24;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;ABDULLAYEV Mahammad;ABDULLAYEV Mahammad;AZE;;PRATLJACIC Luka;CRO;;WP 5:0
-2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;FARZONA FOZILOVA;FARZONA FOZILOVA;UZB;;LOPEZ DEL ARBOL Marta;ESP;;WP 5:0
-2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;YUNMAN GAN;YUNMAN GAN;CHN;;MACKIE Lauren;ENG;;WP 4:1
-2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;REBECA SANTOS;REBECA SANTOS;BRA;;YU TIAN;CHN;;WP 5:0
+2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;FOZILOVA Farzona;FOZILOVA Farzona;UZB;;LOPEZ DEL ARBOL Marta;ESP;;WP 5:0
+2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;GAN Yunman;GAN Yunman;CHN;;MACKIE Lauren;ENG;;WP 4:1
+2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;REBECA SANTOS;REBECA SANTOS;BRA;;TIAN Yu;CHN;;WP 5:0
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;YANG Liu;YANG Liu;CHN;;MARCINKOWSKA Barbara;POL;;WP 5:0
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 80kg;;KOTERSKA Emilia;KOTERSKA Emilia;POL;;ZHIBEK ZHARASKYZY;KAZ;;WP 5:0
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 55kg;;ZHANG Jiamao;Rui YAMAGUCHI;JPN;;ZHANG Jiamao;CHN;;WP 1:4
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;SALIM ELLIS BEY;AL-AHMADIEH Keoma;CAN;;SALIM ELLIS BEY;USA;;WP 0:5
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;DURKACZ Damian;DURKACZ Damian;POL;;TRAORE Makan;FRA;;WP 5:0
-2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 85kg;;SULTANBEK AIBARULY;VALERIJ WALTER;GER;;SULTANBEK AIBARULY;KAZ;;WP 0:5
+2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 85kg;;AIBARULY Sultanbek;VALERIJ WALTER;GER;;AIBARULY Sultanbek;KAZ;;WP 0:5
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;HERRERA Fatima;HERRERA Fatima;MEX;;FLORES Tatiana;ARG;;WP 4:1
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;CIRKOVIC Sara;BERTAL Widad;MAR;;CIRKOVIC Sara;SRB;;WP 0:3
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;GRAFEYEVA Viktoriya;GRAFEYEVA Viktoriya;KAZ;;RYGIELSKA Aneta;POL;;WP 5:0
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 70kg;;PERGOLITI Lekeisha;WINKLER Isabella;USA;;PERGOLITI Lekeisha;AUS;;WP 1:4
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 55kg;;LOZANO SERRANO Rafael;LOZANO SERRANO Rafael;ESP;;YASEN RADEV;BUL;;WP 4:1
-2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;REIS Kaian;NABI ISGANDAROV;AZE;;REIS Kaian;BRA;;WP 0:5
+2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;REIS Kaian;ISGANDAROV Nabi;AZE;;REIS Kaian;BRA;;WP 0:5
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 85kg;;KAUE BELINI;FARES DEROICHE;AUT;;KAUE BELINI;BRA;;WP 1:4
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 90kg;;FILHO Isaias;FILHO Isaias;BRA;;DEAN NWOKEDI CHIME;ITA;;WP 4:1
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 51kg;;ROMANE MOULAI;NOELLE HARO;USA;;ROMANE MOULAI;FRA;;WP 0:5
@@ -1799,7 +1799,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 50kg;;BENSAYAR Issam;MOLINA SALVADOR Martin;ESP;;BENSAYAR Issam;MAR;;WP 0:5
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 65kg;;YURI FALCÃO;YURI FALCÃO;BRA;;LABRIE Gabriel;CAN;;WP 5:0
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 75kg;;THAUAN SILVA;THAUAN SILVA;BRA;;MATEUSZ URBAN;POL;;WP 5:0
-2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;VEOCIC Gabrijel;VEOCIC Gabrijel;CRO;;JOSH OFORI;CAN;;WP 3:2
+2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;VEOCIC Gabrijel;VEOCIC Gabrijel;CRO;;OFORI Josh;CAN;;WP 3:2
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;CHALOYAN Davit;ZOKIROV Jakhongir;UZB;;CHALOYAN Davit;ARM;;WP 2:3
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 51kg;;QI Xinyu;QI Xinyu;CHN;;BALKIBEKOVA Alua;KAZ;;WP 3:2
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 57kg;;ALCALA Omailyn;ALCALA Omailyn;VEN;;DELFINA ARANCIBIA;ARG;;WP 5:0
@@ -1809,8 +1809,8 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 65kg;;Shion NISHIYAMA;PARASCHIV Alexandru;MDA;;Shion NISHIYAMA;JPN;;WP 0:4
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 75kg;;JAFAROV Saidjamshid;GUIDI RONTANI Gabriele;ITA;;JAFAROV Saidjamshid;AZE;;WP 0:5
 2026-04-25;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;ABDULLAYEV Mahammad;SHIHA Omar;NOR;;ABDULLAYEV Mahammad;AZE;;WP 0:5
-2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;FARZONA FOZILOVA;FARZONA FOZILOVA;UZB;;HERRERA Fatima;MEX;;WP 4:1
-2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;YUNMAN GAN;YUNMAN GAN;CHN;;CIRKOVIC Sara;SRB;;WP 3:2
+2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 48kg;;FOZILOVA Farzona;FOZILOVA Farzona;UZB;;HERRERA Fatima;MEX;;WP 4:1
+2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 54kg;;GAN Yunman;GAN Yunman;CHN;;CIRKOVIC Sara;SRB;;WP 3:2
 2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 60kg;;LUIZ GABRIEL;LUIZ GABRIEL;BRA;;SALIM ELLIS BEY;USA;;WP 5:0
 2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 60kg;;GRAFEYEVA Viktoriya;REBECA SANTOS;BRA;;GRAFEYEVA Viktoriya;KAZ;;WP 1:4
 2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 70kg;;DURKACZ Damian;REIS Kaian;BRA;;DURKACZ Damian;POL;;WP 0:5
@@ -1825,8 +1825,8 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 65kg;;KHAMIDOVA Navbakhor;ABIKEYEVA Aida;KAZ;;KHAMIDOVA Navbakhor;UZB;;WP 0:5
 2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 80kg;;PEREIRA Wanderley;VEOCIC Gabrijel;CRO;;PEREIRA Wanderley;BRA;;WP 0:5
 2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's 75kg;;HOFSTAD Sunniva;BARBARA SANTOS;BRA;;HOFSTAD Sunniva;NOR;;WP 0:5
-2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 85kg;;SULTANBEK AIBARULY;KAUE BELINI;BRA;;SULTANBEK AIBARULY;KAZ;;WP 1:4
-2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's +80kg;;VALERIYA AXENOVA;ZSOFIA SZIRA;HUN;;VALERIYA AXENOVA;KAZ;;WP 0:5
+2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's 85kg;;AIBARULY Sultanbek;KAUE BELINI;BRA;;AIBARULY Sultanbek;KAZ;;WP 1:4
+2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Women;Women's +80kg;;AXENOVA Valeriya;ZSOFIA SZIRA;HUN;;AXENOVA Valeriya;KAZ;;WP 0:5
 2026-04-26;World Boxing Cup Foz do Iguaçu 2026;Coppa del Mondo;Men;Men's +90kg;;ABDULLAYEV Mahammad;CHALOYAN Davit;ARM;;ABDULLAYEV Mahammad;AZE;;WP 2:3
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;SOLORZANO Wilson;KA CHUN LOK;HKG;;SOLORZANO Wilson;VEN;;RSC (R2 01:07)
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;SALIM ELLIS BEY;ANMOL;IND;;SALIM ELLIS BEY;USA;;WP 2:3
@@ -1860,17 +1860,17 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 75kg;;KACZMARSKA Agata;HELENA ENGELS;GER;;KACZMARSKA Agata;POL;;WP 0:5
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;MARTINEZ BERNAD Frank;MARTINEZ BERNAD Frank;ESP;;GHASEM HAMZEH;IRI;;WP 5:0
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 50kg;;KHODZHIEV Anvarzhan;HIU KIN TANG;HKG;;KHODZHIEV Anvarzhan;KGZ;;RSC (R1 02:36)
-2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 50kg;;MAMEDOV Subhan;RISHI SINGH;IND;;MAMEDOV Subhan;AZE;;WP 0:5
+2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 50kg;;MAMEDOV Subhan;SINGH Rishi;IND;;MAMEDOV Subhan;AZE;;WP 0:5
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;Aibek Oralbay;Aibek Oralbay;KAZ;;NNAJAI WRIGHT;USA;;WP 5:0
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;JOEL RAMOS;JOEL RAMOS;BRA;;ALEXANDER SHAW;AUS;;WP 5:0
-2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;SHIHA Omar;SHIHA Omar;NOR;;SAWAN GILL;IND;;WP 5:0
+2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;SHIHA Omar;SHIHA Omar;NOR;;GILL Sawan;IND;;WP 5:0
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;Arman Makhanov;Arman Makhanov;UZB;;KIRIL GEORGIEV;BUL;;WP 5:0
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's +80kg;;Dina Islambekova;Dina Islambekova;KAZ;;CLIONA DARCY;IRL;;RSC (R2 03:02)
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;Deepak;NURMUHAMMEDOV Bayramdurdy;TKM;;Deepak;IND;;WP 0:5
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 50kg;;HUIYANG TANG;HUIYANG TANG;CHN;;IZAZ Omer;AUS;;WP 5:0
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 50kg;;ESHISH Huthaifa;ALAKHVERDOVI Sakhil;GEO;;ESHISH Huthaifa;JOR;;WP 0:5
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;MATTHEW WILLIAMS;MATTHEW WILLIAMS;ENG;;YSLAMOV Dovlet;TKM;;WP 3:2
-2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;JAKUB DOMURAD;JAKUB DOMURAD;POL;;Taeung JU;KOR;;WP 5:0
+2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;DOMURAD Jakub;DOMURAD Jakub;POL;;Taeung JU;KOR;;WP 5:0
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;Nikita Putilov;ESMAEILI VANDAEI Amir;IRI;;Nikita Putilov;GER;;WP 2:3
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;BAYIKEWUZI Danabieke;KOSHALIEV Myrzakir;KGZ;;BAYIKEWUZI Danabieke;CHN;;WP 1:4
 2026-06-15;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's +80kg;;WOJCIK Elzbieta;WOJCIK Elzbieta;POL;;Alfiya Pathan;IND;;WP 5:0
@@ -1922,7 +1922,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-16;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 90kg;;KHABIBULLAEV Turabek;KHABIBULLAEV Turabek;UZB;;Nurbek Oralbay;KAZ;;WP 3:2
 2026-06-16;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 90kg;;OKOH Isaac;OKOH Isaac;ENG;;ELWIN BELEZIKA;SWE;;WP 5:0
 2026-06-16;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 70kg;;VIVIANE PEREIRA;RAYHONA KURBONBOEVA;UZB;;VIVIANE PEREIRA;BRA;;WP 0:5
-2026-06-16;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 70kg;;RICHOL Maelys;RICHOL Maelys;FRA;;GITIMONI GOGOI;IND;;WP 5:0
+2026-06-16;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 70kg;;RICHOL Maelys;RICHOL Maelys;FRA;;GOGOI Gitimoni;IND;;WP 5:0
 2026-06-16;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 48kg;;JYOTI;Nomundari Enkh-Amgalan;MGL;;JYOTI;IND;;RSC (R2 02:56)
 2026-06-16;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 75kg;;KACZMARSKA Agata;GREENTREE Emma-Sue;AUS;;KACZMARSKA Agata;POL;;WP 1:4
 2026-06-16;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 75kg;;Aziza Zokirova;Aziza Zokirova;UZB;;Suyeon SEONG;KOR;;WP 3:2
@@ -1939,10 +1939,10 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;EASHASH Zeyad;EASHASH Zeyad;JOR;;MARTINEZ BERNAD Frank;ESP;;WP 4:1
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;BOLTAEV Shavkatjon;BOLTAEV Shavkatjon;UZB;;Joonsu KIM;KOR;;WP 3:2
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;TRAORE Makan;TRAORE Makan;FRA;;RANDI BOTIKALI;GER;;WP 5:0
-2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;NABI ISGANDAROV;NABI ISGANDAROV;AZE;;Velvan Tan;SGP;;WP 5:0
+2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;ISGANDAROV Nabi;ISGANDAROV Nabi;AZE;;Velvan Tan;SGP;;WP 5:0
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 60kg;;Namuun Monkhor;Namuun Monkhor;MGL;;MAHI LAMA;IND;;WP 5:0
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 60kg;;TURDIBEKOVA Sitora;Ayaka TAGUCHI;JPN;;TURDIBEKOVA Sitora;UZB;;WP 2:3
-2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 60kg;;Yeonji OH;AL-AHMADIEH Marie-Bathoul;CAN;;Yeonji OH;KOR;;WP 2:3
+2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 60kg;;Yeonji OH;AL AHMADIEH Marie;CAN;;Yeonji OH;KOR;;WP 2:3
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;SALIM ELLIS BEY;TEMIRZHANOV Serik;KAZ;;SALIM ELLIS BEY;USA;;WP 0:5
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;Shunsuke KITAMOTO;CHEN Xinlin;CHN;;Shunsuke KITAMOTO;JPN;;WP 1:4
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;HEWITT William;MUHANOV Dovlet;TKM;;HEWITT William;ENG;;WP 2:3
@@ -1961,7 +1961,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;UMMATALIEV Javokhir;UMMATALIEV Javokhir;UZB;;Sabirzhan Akkalykov;KAZ;;WP 3:2
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;SEVEHON Marlon;SEVEHON Marlon;AUS;;YKLYMOV Abdyrahman;TKM;;WP 5:0
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;SHITTU Oladimeji;SHITTU Oladimeji;ENG;;QAIS ALIZADA;AFG;;WP 5:0
-2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;JOSH OFORI;JOSH OFORI;CAN;;Diego Andres Pereyra Mejia;VEN;;WP 5:0
+2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;OFORI Josh;OFORI Josh;CAN;;Diego Andres Pereyra Mejia;VEN;;WP 5:0
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 65kg;;LI Shu;LI Shu;CHN;;JULE WOCHE;GER;;WP 5:0
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 65kg;;KROWKA Kinga;KROWKA Kinga;POL;;ANNA JENNI;SUI;;WP 3:2
 2026-06-17;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 65kg;;HERNANDEZ Darianne;HERNANDEZ Darianne;MEX;;NAGHSH Sarina;IRI;;WP 5:0
@@ -2018,7 +2018,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;Shunsuke KITAMOTO;JPN;;WP 5:0
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;HEWITT William;SEIITBEK UULU Munarbek;KGZ;;HEWITT William;ENG;;WP 2:3
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;ZHUSSUPOV Ablaikhan;BOLTAEV Shavkatjon;UZB;;ZHUSSUPOV Ablaikhan;KAZ;;WP 0:5
-2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;Deepak;NABI ISGANDAROV;AZE;;Deepak;IND;;WP 0:5
+2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;Deepak;ISGANDAROV Nabi;AZE;;Deepak;IND;;WP 0:5
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 75kg;;MATEUSZ URBAN;NATROSHVILI Giorgi;GEO;;MATEUSZ URBAN;POL;;WP 0:5
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 75kg;;JAFAROV Saidjamshid;NOURANI Mohammad;IRI;;JAFAROV Saidjamshid;AZE;;RSC-I (R2 01:25)
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 51kg;;Minakshi;BALKIBEKOVA Alua;KAZ;;Minakshi;IND;;WP 0:5
@@ -2030,7 +2030,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 65kg;;MARCUS LUTHER;MARCUS LUTHER;USA;;MOHAMED SIALA;GER;;WP 5:0
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 65kg;;PARASCHIV Alexandru;mirzokhid imamnazarov;KGZ;;PARASCHIV Alexandru;MDA;;WP 2:3
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;UMMATALIEV Javokhir;UMMATALIEV Javokhir;UZB;;IASHAISH Hussein;JOR;;WP 3:0
-2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;PEREIRA Wanderley;JOSH OFORI;CAN;;PEREIRA Wanderley;BRA;;WP 1:4
+2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;PEREIRA Wanderley;OFORI Josh;CAN;;PEREIRA Wanderley;BRA;;WP 1:4
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;Aibek Oralbay;Aibek Oralbay;KAZ;;MATTHEW WILLIAMS;ENG;;WP 5:0
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;Nikita Putilov;SHIHA Omar;NOR;;Nikita Putilov;GER;;WP 0:5
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 51kg;;FUERTES FERNANDEZ Laura;FUERTES FERNANDEZ Laura;ESP;;VASSALLO Martina;ITA;;WP 5:0
@@ -2043,9 +2043,9 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 65kg;;GRAU Hugo;GRAU Hugo;FRA;;BARTŁOMIEJ ROŚKOWICZ;POL;;WP 5:0
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;ALLAHVERDIYEV Murad;SEVEHON Marlon;AUS;;ALLAHVERDIYEV Murad;AZE;;WP 0:5
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;Minseong KIM;SHITTU Oladimeji;ENG;;Minseong KIM;KOR;;WP 2:3
-2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;JOEL RAMOS;JOEL RAMOS;BRA;;JAKUB DOMURAD;POL;;WP 5:0
+2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;JOEL RAMOS;JOEL RAMOS;BRA;;DOMURAD Jakub;POL;;WP 5:0
 2026-06-19;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;Arman Makhanov;Arman Makhanov;UZB;;BAYIKEWUZI Danabieke;CHN;;WP 3:2
-2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 48kg;;FARZONA FOZILOVA;FARZONA FOZILOVA;UZB;;KRYSZTOFORSKA Angelika;POL;;WP 5:0
+2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 48kg;;FOZILOVA Farzona;FOZILOVA Farzona;UZB;;KRYSZTOFORSKA Angelika;POL;;WP 5:0
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 54kg;;CHARAABI Sirine;LKHADIRI Wassila;FRA;;CHARAABI Sirine;ITA;;WP 1:4
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 60kg;;LIN Yu-ting;LIN Yu-ting;TPE;;YANG Chengyu;CHN;;WP 4:1
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;KHALOKOV Abdumalik;KHALOKOV Abdumalik;UZB;;ROSENOV Radoslav;BUL;;WP 4:1
@@ -2061,7 +2061,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;LUIZ GABRIEL;HEWITT William;ENG;;LUIZ GABRIEL;BRA;;WP 0:5
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 70kg;;RICHOL Maelys;RICHOL Maelys;FRA;;REID Chantelle;ENG;;WP 4:1
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 70kg;;Deepak;TRAORE Makan;FRA;;Deepak;IND;;WP 0:5
-2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 80kg;;MICHEL Davina;MICHEL Davina;FRA;;VALERIYA AXENOVA;KAZ;;WP 5:0
+2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 80kg;;MICHEL Davina;MICHEL Davina;FRA;;AXENOVA Valeriya;KAZ;;WP 5:0
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's +80kg;;ZHAN Yilian;WOJCIK Elzbieta;POL;;ZHAN Yilian;CHN;;WP 2:3
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 85kg;;CARUSO Paolo;ISROILOV Akmaljon;UZB;;CARUSO Paolo;ITA;;WP 2:3
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 90kg;;OKOH Isaac;OKOH Isaac;ENG;;ALFONSO DOMINGUEZ Loren Berto;AZE;;WP 5:0
@@ -2084,7 +2084,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 75kg;;JAFAROV Saidjamshid;GUIDI RONTANI Gabriele;ITA;;JAFAROV Saidjamshid;AZE;;WP 1:4
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 80kg;;PEREIRA Wanderley;Minseong KIM;KOR;;PEREIRA Wanderley;BRA;;WP 0:5
 2026-06-20;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's +90kg;;Nikita Putilov;Nikita Putilov;GER;;Arman Makhanov;UZB;;WP 5:0
-2026-06-21;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 48kg;;JYOTI;FARZONA FOZILOVA;UZB;;JYOTI;IND;;WP 0:5
+2026-06-21;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 48kg;;JYOTI;FOZILOVA Farzona;UZB;;JYOTI;IND;;WP 0:5
 2026-06-21;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 54kg;;KYZAIBAY Nazym;CHARAABI Sirine;ITA;;KYZAIBAY Nazym;KAZ;;WP 1:4
 2026-06-21;World Boxing Cup Guiyang 2026;Coppa del Mondo;Women;Women's 60kg;;GRAFEYEVA Viktoriya;LIN Yu-ting;TPE;;GRAFEYEVA Viktoriya;KAZ;;WP 2:3
 2026-06-21;World Boxing Cup Guiyang 2026;Coppa del Mondo;Men;Men's 60kg;;KHALOKOV Abdumalik;KHALOKOV Abdumalik;UZB;;LUIZ GABRIEL;BRA;;WP 5:0
@@ -2131,7 +2131,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-07-25;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;JAN Zalaan;NGWIRA Happy;MAW;;JAN Zalaan;ANT;;RSC
 2026-07-25;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;MICOCK Jade;MICOCK Jade;SEY;;DICKS Lio;SOL;;WP 5:0
 2026-07-25;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;TONGA Josh;THOMAS Jeremiah;TTO;;TONGA Josh;TGA;;WP 5:0
-2026-07-25;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;JOSH OFORI;JOSH OFORI;CAN;;SUDAMMA Sithija;SRI;;RSC
+2026-07-25;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;OFORI Josh;OFORI Josh;CAN;;SUDAMMA Sithija;SRI;;RSC
 2026-07-25;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 60kg;Preliminaries;NGULUBE Albert;KEMIS Ibrahim;UGA;;NGULUBE Albert;ZAM;;WP 5:0
 2026-07-25;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 60kg;Preliminaries;ULLAH Qudrat;ULLAH Qudrat;PAK;;DAVULE Jone;FIJ;;WP 5:0
 2026-07-25;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 60kg;Preliminaries;JAYANTHA Ravindu;MAKANA Max;SOL;;JAYANTHA Ravindu;SRI;;WP 5:0
@@ -2178,7 +2178,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-07-27;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;ANKUSH Ankush;ANKUSH Ankush;IND;;JAN Zalaan;ANT;;WP 5:0
 2026-07-27;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;MICOCK Jade;MICOCK Jade;SEY;;QUINN Eoghan;NIR;;WP 4:1
 2026-07-27;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;PAPPOE Desmond;PAPPOE Desmond;GHA;;TONGA Josh;TGA;;WP 3:2
-2026-07-27;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;JOSH OFORI;JOSH OFORI;CAN;;SARATIBAU Aminiasi;FIJ;;RSC
+2026-07-27;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Preliminaries;OFORI Josh;OFORI Josh;CAN;;SARATIBAU Aminiasi;FIJ;;RSC
 2026-07-27;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 51kg;Preliminaries;SAKSHI Sakshi;MODUKANELE Lethabo;BOT;;SAKSHI Sakshi;IND;;WP 5:0
 2026-07-27;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 51kg;Preliminaries;WHITE Ruby;WHITE Ruby;ENG;;MATHIBA Thandolwethu Truelove;RSA;;WP 5:0
 2026-07-27;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 51kg;Preliminaries;RANASINGHE ARACHCHIGE Nadeeka Pushpakumari;NEELY Brooke;SCO;;RANASINGHE ARACHCHIGE Nadeeka Pushpakumari;SRI;;WP 3:2
@@ -2197,7 +2197,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-07-28;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 54kg;Quarter;MACKIE Lauren;MACKIE Lauren;ENG;;JONES Helen;WAL;;WP 5:0
 2026-07-28;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 54kg;Quarter;SCARLETT DELGADO;SCARLETT DELGADO;CAN;;HALL Greer;NZL;;WP 5:0
 2026-07-28;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 60kg;Quarter;ZAHRA Fatima;WILSON Jordan;NZL;;ZAHRA Fatima;PAK;;WP 5:0
-2026-07-28;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 60kg;Quarter;AL-AHMADIEH Marie-Bathoul;OTIENO Rosemarion;KEN;;AL-AHMADIEH Marie-Bathoul;CAN;;WP 4:1
+2026-07-28;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 60kg;Quarter;AL AHMADIEH Marie;OTIENO Rosemarion;KEN;;AL AHMADIEH Marie;CAN;;WP 4:1
 2026-07-28;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 65kg;Quarter;ROCK Kaci;ROCK Kaci;NIR;;TE RUKI PASENE Karen;NIU;;WP 5:0
 2026-07-28;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 65kg;Quarter;RAINEY Caitlin;LOGA Flora;PNG;;RAINEY Caitlin;SCO;;RSC
 2026-07-28;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 55kg;Quarter;MOHAMMED Amadu;MOHAMMED Amadu;GHA;;TROWBRIDGE Ellis;ENG;;WP 4:1
@@ -2251,7 +2251,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 65kg;Semi;HICKEY Sacha;HICKEY Sacha;ENG;;BRYSON Eve Elizabeth;AUS;;WP 5:0
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 65kg;Semi;CASSAR Jacob;KHOAHLI Pooana;LES;;CASSAR Jacob;AUS;;WP 5:0
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 65kg;Semi;MUGHALZAI Patris;MUGHALZAI Patris;ENG;;KATEMA Emmanuel;ZAM;;WP 4:1
-2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Semi;ANKUSH Ankush;ANKUSH Ankush;IND;;JOSH OFORI;CAN;;WP 5:0
+2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Semi;ANKUSH Ankush;ANKUSH Ankush;IND;;OFORI Josh;CAN;;WP 5:0
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 80kg;Semi;SHITTU Oladimeji;SHITTU Oladimeji;ENG;;TRAINOR Paul;AUS;;WP 5:0
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 57kg;Semi;WALSH Michaela;DAUNAKAMAKAMA Jasmine;FIJ;;WALSH Michaela;NIR;;WP 5:0
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 57kg;Semi;JAISMINE Jaismine;JAISMINE Jaismine;IND;;MASELELA Rapelang;LES;;RSC
@@ -2265,7 +2265,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 90kg;Semi;OKOH Isaac;OKOH Isaac;ENG;;McNULTY Robert;SCO;;WP 5:0
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 51kg;Semi;SAKSHI Sakshi;WALL Amber-Jane;CAN;;SAKSHI Sakshi;IND;;WP 5:0
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 51kg;Semi;WHITE Ruby;WHITE Ruby;ENG;;ARAES Mischa Monique;NAM;;RSC
-2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 60kg;Semi;AL-AHMADIEH Marie-Bathoul;ZAHRA Fatima;PAK;;AL-AHMADIEH Marie-Bathoul;CAN;;RSC
+2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 60kg;Semi;AL AHMADIEH Marie;ZAHRA Fatima;PAK;;AL AHMADIEH Marie;CAN;;RSC
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 60kg;Semi;PRIYA Priya;PRIYA Priya;IND;;KINGS-WHEATLEY Lucy;ENG;;WP 5:0
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 75kg;Semi;GREENTREE Emma-Sue;GREENTREE Emma-Sue;AUS;;SMITH Mary Kate;ENG;;WP 3:2
 2026-07-31;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 75kg;Semi;Lovlina Borgohain;Lovlina Borgohain;IND;;TAAFAKI Tarona Khanum Badi Pasoni;TUV;;WP 5:0
@@ -2298,7 +2298,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-08-01;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 70kg;Final;McCONNELL Jon;HOLLEY-SOTOMI Orlando;WAL;;McCONNELL Jon;NIR;;WP 4:1
 2026-08-01;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 90kg;Final;OKOH Isaac;WILLIAMS Connor;WAL;;OKOH Isaac;ENG;;WP 5:0
 2026-08-01;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 51kg;Final;SAKSHI Sakshi;SAKSHI Sakshi;IND;;WHITE Ruby;ENG;;WP 5:0
-2026-08-01;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 60kg;Final;PRIYA Priya;AL-AHMADIEH Marie-Bathoul;CAN;;PRIYA Priya;IND;;WP 4:1
+2026-08-01;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 60kg;Final;PRIYA Priya;AL AHMADIEH Marie;CAN;;PRIYA Priya;IND;;WP 4:1
 2026-08-01;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 70kg;Final;Arundhati Choudhary;Arundhati Choudhary;IND;;REID Chantelle;ENG;;WP 5:0
 2026-08-01;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Women;Women's 75kg;Final;GREENTREE Emma-Sue;GREENTREE Emma-Sue;AUS;;Lovlina Borgohain;IND;;WP 4:1
 2026-08-01;Giochi del Commonwealth Glasgow 2026;Giochi continentali;Men;Men's 60kg;Final;SACHIN Sachin;SACHIN Sachin;IND;;NDEVELO Tryagain Morning;NAM;;WP 3:2
@@ -2549,7 +2549,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;MAKSYM ZYMENKO;MAKSYM ZYMENKO;UKR;;SALOTSKIKH Dzianis;BLR;;WP 5:0
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;BENNAMA Billal;GOR AYVAZYAN;GEO;;BENNAMA Billal;FRA;;WP 0:5
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;SEMIH GUMUS;SEMIH GUMUS;TUR;;SANTOS DOS REIS Armenio Andre;POR;;WP 5:0
-2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;ABDUL BURTON;ABDUL BURTON;ENG;;OMID AHMADISAFA;XXB;;WP 5:0
+2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;BURTON Abdul;BURTON Abdul;ENG;;OMID AHMADISAFA;XXB;;WP 5:0
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Preliminaries;RAMAZAN DADAEV;RAMAZAN DADAEV;RUS;;DEAN NWOKEDI CHIME;ITA;;WP 4:0
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Preliminaries;MANASYAN Narek;MANASYAN Narek;ARM;;LEVENTE KISS;HUN;;WP 5:0
 2026-09-17;Europei Sofia 2026;Campionati continentali;Women;Women's 65kg;Preliminaries;CRINUTA ANDRA NICOLETA SEBE;BERFIN KABAK;TUR;;CRINUTA ANDRA NICOLETA SEBE;ROU;;WP 0:4
@@ -2573,7 +2573,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;DZIDA Filip;DZIDA Filip;SRB;;CEBOTARI Vasile;MDA;;WP 4:1
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;SOQUESSA Kelvin;SOQUESSA Kelvin;CZE;;HORNEL AYITEVI;BEL;;WP 5:0
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;VAUCHOK Vadzim;VAUCHOK Vadzim;BLR;;RANDI BOTIKALI;GER;;WP 4:1
-2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;NABI ISGANDAROV;NABI ISGANDAROV;AZE;;ROGANOVIC Milos;MNE;;WP 4:1
+2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;ISGANDAROV Nabi;ISGANDAROV Nabi;AZE;;ROGANOVIC Milos;MNE;;WP 4:1
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;KALMAN HANKO;DANIEL ADRIAN GRIGORIE;ROU;;KALMAN HANKO;HUN;;WP 2:3
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;GUIDI RONTANI Gabriele;GUIDI RONTANI Gabriele;ITA;;TOMER BENNY;ISR;;WP 5:0
 2026-09-17;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;JON MC CONNELL;EKINCI Necat;TUR;;JON MC CONNELL;IRL;;WP 0:5
@@ -2672,10 +2672,10 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;ROGOZIN Viacheslav;LOZANO SERRANO Rafael;ESP;;ROGOZIN Viacheslav;RUS;;WP 0:5
 2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;BENNAMA Billal;NAGAPETJAN Artur Alikovic;SRB;;BENNAMA Billal;FRA;;WP 0:5
 2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;SEMIH GUMUS;ALI EL SARI;GER;;SEMIH GUMUS;TUR;;WP 0:4
-2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;ABDUL BURTON;ADRIAN PREDA;ROU;;ABDUL BURTON;ENG;;WP 0:5
+2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Preliminaries;BURTON Abdul;ADRIAN PREDA;ROU;;BURTON Abdul;ENG;;WP 0:5
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Preliminaries;SZELECZKI Lilla;DURIKOVA Nicole;SVK;;SZELECZKI Lilla;HUN;;WP 0:5
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Preliminaries;NURSELEN YALGETTEKIN;LAURA MYLLYMAKI;FIN;;NURSELEN YALGETTEKIN;TUR;;WP 0:5
-2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Preliminaries;IULIIA CHUMGALAKOVA;IULIIA CHUMGALAKOVA;RUS;;NINO CHITADZE;GEO;;WP 5:0
+2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Preliminaries;CHUMGALAKOVA Iuliia;CHUMGALAKOVA Iuliia;RUS;;NINO CHITADZE;GEO;;WP 5:0
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;PETROVA Stanimira;PETROVA Stanimira;BUL;;LOVASOVA Bibiana;SVK;;WP 5:0
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;GLYNN Elise;TESTA Irma;ITA;;GLYNN Elise;ENG;;WP 1:4
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Preliminaries;ALMA GARCIA ADAME;ALMA GARCIA ADAME;ESP;;REKA HOFFMANN;HUN;;WP 5:0
@@ -2689,14 +2689,14 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Preliminaries;IRYNA VINAHRADAVA;IRYNA VINAHRADAVA;BLR;;ATHINA AVRAMIDOU;GRE;;RSC (R2 02:07)
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Preliminaries;LOPEZ DEL ARBOL Marta;LOPEZ DEL ARBOL Marta;ESP;;HEGHINE PETROSYAN;ARM;;WP 5:0
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Preliminaries;CHIARA MOSETTI;SHANNON SWEENEY;IRL;;CHIARA MOSETTI;ITA;;WP 1:4
-2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;LIUDMILA VORONTSOVA;LIUDMILA VORONTSOVA;RUS;;JELENA ZEKIC;SRB;;WP 5:0
+2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;VORONTSOVA Liudmila;VORONTSOVA Liudmila;RUS;;JELENA ZEKIC;SRB;;WP 5:0
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Preliminaries;KACZMARSKA Agata;KACZMARSKA Agata;POL;;MICHEL Davina;FRA;;WP 5:0
-2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Preliminaries;SALTANAT MEDENOVA;SALTANAT MEDENOVA;RUS;;SMITH Mary Kate;ENG;;WP 4:1
+2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Preliminaries;MEDENOVA Saltanat;MEDENOVA Saltanat;RUS;;SMITH Mary Kate;ENG;;WP 4:1
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Preliminaries;HELENA ENGELS;HELENA ENGELS;GER;;RAISA PISKUN;UKR;;WP 3:0
 2026-09-19;Europei Sofia 2026;Campionati continentali;Women;Women's 80kg;Preliminaries;ANASTASIIA DEMURCHIAN;TATIA BUKIA;GEO;;ANASTASIIA DEMURCHIAN;RUS;;RSC (R2 02:29)
 2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;TRAORE Makan;TRAORE Makan;FRA;;MYLONAS Zacharias;GRE;;WP 5:0
 2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;KOLDENKOV Sergei;SOQUESSA Kelvin;CZE;;KOLDENKOV Sergei;RUS;;RSC (R1 02:46)
-2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;NABI ISGANDAROV;NABI ISGANDAROV;AZE;;FABIJAN TOMKIC;CRO;;RSC (R2 02:24)
+2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;ISGANDAROV Nabi;ISGANDAROV Nabi;AZE;;FABIJAN TOMKIC;CRO;;RSC (R2 02:24)
 2026-09-19;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Preliminaries;GUIDI RONTANI Gabriele;GUIDI RONTANI Gabriele;ITA;;BLAGOVEST NEDELCHEV;BUL;;WP 4:1
 2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's 54kg;Preliminaries;CHARAABI Sirine;CHARAABI Sirine;ITA;;SOFIA RESENDE;POR;;WP 5:0
 2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's 54kg;Preliminaries;CAKIROGLU Buse Naz;ZEYNAB RAHIMOVA;AZE;;CAKIROGLU Buse Naz;TUR;;RSC (R2 01:43)
@@ -2716,7 +2716,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's 54kg;Preliminaries;PIHLA Kaivo oja;PIHLA Kaivo oja;FIN;;WIKTORIA BEATA ROGALIŃSKA;POL;;WP 5:0
 2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Preliminaries;EVELYN IGHARO;EVELYN IGHARO;IRL;;ARYNA DANILCHYK;BLR;;WP 5:0
 2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Preliminaries;LUNA BEELOO;LUNA BEELOO;NED;;CHERNOKOLENKO Anastasiia;UKR;;WP 4:0
-2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Preliminaries;NADEZHDA GOLUBEVA;CHIARA SARAIELLO;ITA;;NADEZHDA GOLUBEVA;RUS;;WP 0:5
+2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Preliminaries;GOLUBEVA Nadezhda;CHIARA SARAIELLO;ITA;;GOLUBEVA Nadezhda;RUS;;WP 0:5
 2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Preliminaries;LEONIE MÜLLER;TRIEBELOVA Jessica;SVK;;LEONIE MÜLLER;GER;;WP 0:5
 2026-09-20;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Preliminaries;MARLEY Jack;ARYAN SAED PANAH;XXB;;MARLEY Jack;IRL;;WP 2:3
 2026-09-20;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Preliminaries;ANDREI ZAPLITNII;KOSTOVSKI Ilcho;MKD;;ANDREI ZAPLITNII;MDA;;WP 0:5
@@ -2734,7 +2734,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-20;Europei Sofia 2026;Campionati continentali;Men;Men's +90kg;Preliminaries;MOHAMED WALID BOURKHA;PRATLJACIC Luka;CRO;;MOHAMED WALID BOURKHA;BEL;;RSC (R3 01:37)
 2026-09-20;Europei Sofia 2026;Campionati continentali;Men;Men's +90kg;Preliminaries;SHIHA Omar;SHIHA Omar;NOR;;SMIAHLIKAU Uladzislau;BLR;;WP 5:0
 2026-09-20;Europei Sofia 2026;Campionati continentali;Men;Men's +90kg;Preliminaries;NIKOLOZ BEGADZE;NIKOLOZ BEGADZE;GEO;;JAZEVICIUS Jonas;LTU;;RSC (R2 02:48)
-2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's +80kg;Quarter;KSENIIA OLIFIRENKO;KSENIIA OLIFIRENKO;RUS;;DARIA SAZONOVA;MDA;;WP 5:0
+2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's +80kg;Quarter;OLIFIRENKO Kseniia;OLIFIRENKO Kseniia;RUS;;DARIA SAZONOVA;MDA;;WP 5:0
 2026-09-20;Europei Sofia 2026;Campionati continentali;Women;Women's +80kg;Quarter;HAVVANUR KETHUDA;HAVVANUR KETHUDA;TUR;;LOVCHYNSKA Mariia;UKR;;RSC (R2 02:51)
 2026-09-20;Europei Sofia 2026;Campionati continentali;Men;Men's 50kg;Preliminaries;GARBOYAN Rudolf;LEANDRO ALMEIDA;POR;;GARBOYAN Rudolf;ARM;;WP 2:3
 2026-09-20;Europei Sofia 2026;Campionati continentali;Men;Men's 50kg;Preliminaries;MAMEDOV Subhan;MAMEDOV Subhan;AZE;;EMANUEL KOCO;ALB;;WP 5:0
@@ -2762,7 +2762,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-21;Europei Sofia 2026;Campionati continentali;Women;Women's 60kg;Preliminaries;SADIKU Donjeta;ALINA PUSHKAR;RUS;;SADIKU Donjeta;KOS;;WP 0:5
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Preliminaries;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;ANDREI VALENTIN GAVAE;ROU;;WP 5:0
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Preliminaries;MARIN HERNANDEZ Ewart Andres;AL CHABTUN Mahmoud;NED;;MARIN HERNANDEZ Ewart Andres;ESP;;WP 0:5
-2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Preliminaries;PAWEŁ BRACH;PAWEŁ BRACH;POL;;BRIL Denis;GER;;WP 5:0
+2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Preliminaries;BRACH Paweł;BRACH Paweł;POL;;BRIL Denis;GER;;WP 5:0
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Preliminaries;BAZEYAN Artur;CANONICO Giuseppe;ITA;;BAZEYAN Artur;ARM;;WP 0:5
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Preliminaries;LUKA MATCHUTADZE;CESAR Yojerlin;FRA;;LUKA MATCHUTADZE;GEO;;WP 1:3
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Preliminaries;CHOLOV William;CHOLOV William;BUL;;DANIEL FLORIAN;CZE;;WP 4:1
@@ -2782,10 +2782,10 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Preliminaries;CHEERAV ASHALAEV;CHEERAV ASHALAEV;RUS;;VEOCIC Gabrijel;CRO;;WP 5:0
 2026-09-21;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;PETROVA Stanimira;SZEREMETA Julia;POL;;PETROVA Stanimira;BUL;;WP 1:4
 2026-09-21;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;ZIDANI Amina;ZIDANI Amina;FRA;;VERONIKA PYLYPENKO;UKR;;WP 5:0
-2026-09-21;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;LIUDMILA VORONTSOVA;WEERHEIM Gabriella Maria;NED;;LIUDMILA VORONTSOVA;RUS;;WP 0:5
+2026-09-21;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;VORONTSOVA Liudmila;WEERHEIM Gabriella Maria;NED;;VORONTSOVA Liudmila;RUS;;WP 0:5
 2026-09-21;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Preliminaries;LACRAMIOARA PERIJOC;LACRAMIOARA PERIJOC;ROU;;CACIC Nikolina;CRO;;WP 5:0
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Quarter;TRAORE Makan;TRAORE Makan;FRA;;MARK LOMAKIN;UKR;;WP 3:2
-2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Quarter;NABI ISGANDAROV;NABI ISGANDAROV;AZE;;KALMAN HANKO;HUN;;WP 5:0
+2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Quarter;ISGANDAROV Nabi;ISGANDAROV Nabi;AZE;;KALMAN HANKO;HUN;;WP 5:0
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 75kg;Preliminaries;KIWAN Rami;KIWAN Rami;BUL;;IDRISS AHMED F KHLIFI;BEL;;WP 5:0
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 75kg;Preliminaries;MUTSOLGOV Ismail;MUTSOLGOV Ismail;RUS;;ALMIR MEMIC;SRB;;WP 5:0
 2026-09-21;Europei Sofia 2026;Campionati continentali;Men;Men's 75kg;Preliminaries;MAKIN Callum;MAKIN Callum;ENG;;MARIAN ALEXANDRU BULEU;ROU;;WP 5:0
@@ -2822,7 +2822,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 65kg;Quarter;AZALIIA AMINEVA;BERAM Sara;CRO;;AZALIIA AMINEVA;RUS;;WP 0:5
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 65kg;Quarter;HAMORI Luca;HAMORI Luca;HUN;;BEATRISE ROZENTALE;LAT;;WP 5:0
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Quarter;REID Chantelle;REID Chantelle;ENG;;EVELYN IGHARO;IRL;;WP 5:0
-2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Quarter;NADEZHDA GOLUBEVA;MARCINKOWSKA Barbara;POL;;NADEZHDA GOLUBEVA;RUS;;RSC (R2 00:53)
+2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Quarter;GOLUBEVA Nadezhda;MARCINKOWSKA Barbara;POL;;GOLUBEVA Nadezhda;RUS;;RSC (R2 00:53)
 2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Quarter;ROGOZIN Viacheslav;ROGOZIN Viacheslav;RUS;;PAWLIK Nikolas;POL;;WP 5:0
 2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Quarter;SEMIH GUMUS;SEMIH GUMUS;TUR;;BAJOKU Bashkim;KOS;;WP 5:0
 2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Quarter;REYES PLA Enmanuel;REYES PLA Enmanuel;ESP;;ROSELIN BACHEVSKI;BUL;;WP 5:0
@@ -2834,11 +2834,11 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Quarter;MILENA MATOVIC;MILENA MATOVIC;SRB;;LUNA BEELOO;NED;;WP 4:1
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Quarter;SURMENELI Busenaz;SURMENELI Busenaz;TUR;;LEONIE MÜLLER;GER;;WP 5:0
 2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Quarter;AMIN MAMMADZADA;BENNAMA Billal;FRA;;AMIN MAMMADZADA;AZE;;WP 2:3
-2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Quarter;ABDUL BURTON;ABDUL BURTON;ENG;;IBANEZ DIAZ Javier;BUL;;WP 3:2
+2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Quarter;BURTON Abdul;BURTON Abdul;ENG;;IBANEZ DIAZ Javier;BUL;;WP 3:2
 2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Quarter;KUSHITASHVILI Georgii;KUSHITASHVILI Georgii;GEO;;MARLEY Jack;IRL;;WP 4:1
 2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Quarter;KEVIN LEBOWSKI;KEVIN LEBOWSKI;GER;;OKOH Isaac;ENG;;WP 3:0
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Quarter;OKHOTA Hanna;OKHOTA Hanna;UKR;;SZELECZKI Lilla;HUN;;WP 5:0
-2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Quarter;IULIIA CHUMGALAKOVA;LOPEZ DEL ARBOL Marta;ESP;;IULIIA CHUMGALAKOVA;RUS;;WP 1:4
+2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Quarter;CHUMGALAKOVA Iuliia;LOPEZ DEL ARBOL Marta;ESP;;CHUMGALAKOVA Iuliia;RUS;;WP 1:4
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Quarter;AOIFE OROURKE;AOIFE OROURKE;IRL;;KACZMARSKA Agata;POL;;WP 3:2
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 80kg;Quarter;LISA OROURKE;ASQUITH Emily;ENG;;LISA OROURKE;IRL;;WP 0:5
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 80kg;Quarter;ANASTASIIA DEMURCHIAN;SOFIA SØRENSEN;NOR;;ANASTASIIA DEMURCHIAN;RUS;;WP 0:5
@@ -2850,7 +2850,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-22;Europei Sofia 2026;Campionati continentali;Men;Men's +90kg;Quarter;ABDULLAYEV Mahammad;SHIHA Omar;NOR;;ABDULLAYEV Mahammad;AZE;;WP 2:3
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Quarter;NURSELEN YALGETTEKIN;IRYNA VINAHRADAVA;BLR;;NURSELEN YALGETTEKIN;TUR;;WP 0:5
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Quarter;KRYSZTOFORSKA Angelika;CHIARA MOSETTI;ITA;;KRYSZTOFORSKA Angelika;POL;;WP 0:5
-2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Quarter;SALTANAT MEDENOVA;ALMA GARCIA ADAME;ESP;;SALTANAT MEDENOVA;RUS;;RSC (R2 01:00)
+2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Quarter;MEDENOVA Saltanat;ALMA GARCIA ADAME;ESP;;MEDENOVA Saltanat;RUS;;RSC (R2 01:00)
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Quarter;ISILDAR Busra;HELENA ENGELS;GER;;ISILDAR Busra;TUR;;WP 0:5
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 80kg;Quarter;LUTSAK Iryna;LUTSAK Iryna;UKR;;MEHMED Aleyna;BUL;;WP 5:0
 2026-09-22;Europei Sofia 2026;Campionati continentali;Women;Women's 80kg;Quarter;STELLA BLAZKOVA;STELLA BLAZKOVA;CZE;;KOTERSKA Emilia;POL;;WP 3:2
@@ -2887,7 +2887,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 65kg;Semi;AZALIIA AMINEVA;AZALIIA AMINEVA;RUS;;ELIDA KOCHARYAN;ARM;;WP 5:0
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Semi;REID Chantelle;REID Chantelle;ENG;;MILENA MATOVIC;SRB;;WP 3:2
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Quarter;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;SHUMKOV Vsevolod;RUS;;WP 3:2
-2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Quarter;ABDURAIMOV Aider;PAWEŁ BRACH;POL;;ABDURAIMOV Aider;UKR;;WP 0:5
+2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Quarter;ABDURAIMOV Aider;BRACH Paweł;POL;;ABDURAIMOV Aider;UKR;;WP 0:5
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Quarter;ILLIUSHA Pavlo;LUKA MATCHUTADZE;GEO;;ILLIUSHA Pavlo;UKR;;RSC (R2 02:56)
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Quarter;SHITTU Oladimeji;SHITTU Oladimeji;ENG;;LUCKY AIMUFUA;AUT;;WP 5:0
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Semi;REYES PLA Enmanuel;REYES PLA Enmanuel;ESP;;KUSHITASHVILI Georgii;GEO;;WP 3:2
@@ -2897,7 +2897,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 60kg;Quarter;GROSY Sthelyne;GROSY Sthelyne;FRA;;AMY BROADHURST;ENG;;WP 4:1
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 60kg;Quarter;SADIKU Donjeta;SADIKU Donjeta;KOS;;VAN DER TOORN Maud;NED;;WP 5:0
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 65kg;Semi;HAMORI Luca;HAMORI Luca;HUN;;KROWKA Kinga;POL;;WP 4:1
-2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Semi;SURMENELI Busenaz;NADEZHDA GOLUBEVA;RUS;;SURMENELI Busenaz;TUR;;WP 2:3
+2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Semi;SURMENELI Busenaz;GOLUBEVA Nadezhda;RUS;;SURMENELI Busenaz;TUR;;WP 2:3
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Quarter;MARIN HERNANDEZ Ewart Andres;MARIN HERNANDEZ Ewart Andres;ESP;;GALLAGHER Jude;IRL;;WP 3:2
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Quarter;RUSTEMOVSKI Alen;BAZEYAN Artur;ARM;;RUSTEMOVSKI Alen;MKD;;WP 1:4
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Quarter;SIMIC Rastko;CHOLOV William;BUL;;SIMIC Rastko;SRB;;WP 0:5
@@ -2905,10 +2905,10 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Semi;YASAR Emrah;YASAR Emrah;TUR;;KEVIN LEBOWSKI;GER;;WP 5:0
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Semi;OKHOTA Hanna;OKHOTA Hanna;UKR;;NURSELEN YALGETTEKIN;TUR;;WP 4:1
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Quarter;WALSH Michaela;PETROVA Stanimira;BUL;;WALSH Michaela;IRL;;WP 0:5
-2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Quarter;LIUDMILA VORONTSOVA;LIUDMILA VORONTSOVA;RUS;;MARYNA MULIARCHYK;BLR;;WP 4:1
-2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Semi;AOIFE OROURKE;AOIFE OROURKE;IRL;;SALTANAT MEDENOVA;RUS;;WP 4:1
+2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Quarter;VORONTSOVA Liudmila;VORONTSOVA Liudmila;RUS;;MARYNA MULIARCHYK;BLR;;WP 4:1
+2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Semi;AOIFE OROURKE;AOIFE OROURKE;IRL;;MEDENOVA Saltanat;RUS;;WP 4:1
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 80kg;Semi;LISA OROURKE;LISA OROURKE;IRL;;LUTSAK Iryna;UKR;;WP 5:0
-2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's +80kg;Semi;KSENIIA OLIFIRENKO;ZSOFIA SZIRA;HUN;;KSENIIA OLIFIRENKO;RUS;;WP 0:5
+2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's +80kg;Semi;OLIFIRENKO Kseniia;ZSOFIA SZIRA;HUN;;OLIFIRENKO Kseniia;RUS;;WP 0:5
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 50kg;Semi;BATLAEV Bair;BATLAEV Bair;RUS;;GARBOYAN Rudolf;ARM;;WP 5:0
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 65kg;Semi;GRAU Hugo;GRAU Hugo;FRA;;UMAR Ismail;FIN;;WP 4:1
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Semi;KOLDENKOV Sergei;TRAORE Makan;FRA;;KOLDENKOV Sergei;RUS;;WP 0:4
@@ -2916,7 +2916,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 75kg;Quarter;MAKIN Callum;MAKIN Callum;ENG;;MARAT MIKAELYAN;ARM;;WP 3:2
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 85kg;Semi;JUNIOR TADAH;FARES DEROICHE;AUT;;JUNIOR TADAH;FRA;;WP 1:4
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's +90kg;Semi;SUROV David;SUROV David;RUS;;HAGAG Ahmed;AUT;;WP 5:0
-2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Semi;IULIIA CHUMGALAKOVA;IULIIA CHUMGALAKOVA;RUS;;KRYSZTOFORSKA Angelika;POL;;WP 5:0
+2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Semi;CHUMGALAKOVA Iuliia;CHUMGALAKOVA Iuliia;RUS;;KRYSZTOFORSKA Angelika;POL;;WP 5:0
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Quarter;VLADISLAVA Kukhta;ZIDANI Amina;FRA;;VLADISLAVA Kukhta;HUN;;WP 0:5
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Quarter;YILDIZ KAHRAMAN Esra;LACRAMIOARA PERIJOC;ROU;;YILDIZ KAHRAMAN Esra;TUR;;WP 0:5
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Semi;ISILDAR Busra;HOFSTAD Sunniva;NOR;;ISILDAR Busra;TUR;;WP 2:3
@@ -2924,7 +2924,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-23;Europei Sofia 2026;Campionati continentali;Women;Women's +80kg;Semi;HAVVANUR KETHUDA;WOJCIK Elzbieta;POL;;HAVVANUR KETHUDA;TUR;;RSC (R2 03:00)
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 50kg;Semi;MAMEDOV Subhan;MAMEDOV Subhan;AZE;;GUMUS Samet;TUR;;WP 3:2
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 65kg;Semi;ALIIEV Elvin;ALIIEV Elvin;UKR;;PARASCHIV Alexandru;MDA;;WP 5:0
-2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Semi;NABI ISGANDAROV;NABI ISGANDAROV;AZE;;JON MC CONNELL;IRL;;WP 4:1
+2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Semi;ISGANDAROV Nabi;ISGANDAROV Nabi;AZE;;JON MC CONNELL;IRL;;WP 4:1
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 75kg;Quarter;MUTSOLGOV Ismail;MUTSOLGOV Ismail;RUS;;AKILOV Pylyp;HUN;;WP 4:1
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 75kg;Quarter;JAFAROV Saidjamshid;SCOTT Kevin;SWE;;JAFAROV Saidjamshid;AZE;;WP 0:5
 2026-09-23;Europei Sofia 2026;Campionati continentali;Men;Men's 85kg;Semi;DMITRII KARMANOV;ANTONIO GRABIC;CRO;;DMITRII KARMANOV;RUS;;WP 0:5
@@ -2955,16 +2955,16 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's 60kg;Semi;GROSY Sthelyne;OZER Gizem;TUR;;GROSY Sthelyne;FRA;;WP 2:3
 2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's 60kg;Semi;KULUHOVA Kristina;KULUHOVA Kristina;SRB;;SADIKU Donjeta;KOS;;WP 4:1
 2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Semi;ROGOZIN Viacheslav;ROGOZIN Viacheslav;RUS;;AMIN MAMMADZADA;AZE;;KO (R1 02:02)
-2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Semi;ABDUL BURTON;SEMIH GUMUS;TUR;;ABDUL BURTON;ENG;;WP 1:4
+2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Semi;BURTON Abdul;SEMIH GUMUS;TUR;;BURTON Abdul;ENG;;WP 1:4
 2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Semi;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;MARIN HERNANDEZ Ewart Andres;ESP;;WP 4:1
 2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Semi;ABDURAIMOV Aider;ABDURAIMOV Aider;UKR;;RUSTEMOVSKI Alen;MKD;;WP 4:1
 2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Semi;SIMIC Rastko;ILLIUSHA Pavlo;UKR;;SIMIC Rastko;SRB;;WP 0:4
 2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Semi;CHEERAV ASHALAEV;SHITTU Oladimeji;ENG;;CHEERAV ASHALAEV;RUS;;WP 1:4
-2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Final;IULIIA CHUMGALAKOVA;OKHOTA Hanna;UKR;;IULIIA CHUMGALAKOVA;RUS;;WP 0:5
+2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's 48kg;Final;CHUMGALAKOVA Iuliia;OKHOTA Hanna;UKR;;CHUMGALAKOVA Iuliia;RUS;;WP 0:5
 2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Semi;VLADISLAVA Kukhta;WALSH Michaela;IRL;;VLADISLAVA Kukhta;HUN;;WP 1:4
-2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Semi;LIUDMILA VORONTSOVA;LIUDMILA VORONTSOVA;RUS;;YILDIZ KAHRAMAN Esra;TUR;;WP 3:2
+2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Semi;VORONTSOVA Liudmila;VORONTSOVA Liudmila;RUS;;YILDIZ KAHRAMAN Esra;TUR;;WP 3:2
 2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's 80kg;Final;LISA OROURKE;LISA OROURKE;IRL;;ANASTASIIA DEMURCHIAN;RUS;;WP 4:1
-2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's +80kg;Final;HAVVANUR KETHUDA;KSENIIA OLIFIRENKO;RUS;;HAVVANUR KETHUDA;TUR;;WP 2:3
+2026-09-24;Europei Sofia 2026;Campionati continentali;Women;Women's +80kg;Final;HAVVANUR KETHUDA;OLIFIRENKO Kseniia;RUS;;HAVVANUR KETHUDA;TUR;;WP 2:3
 2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 50kg;Final;MAMEDOV Subhan;BATLAEV Bair;RUS;;MAMEDOV Subhan;AZE;;WP 1:4
 2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 65kg;Final;ALIIEV Elvin;GRAU Hugo;FRA;;ALIIEV Elvin;UKR;;RSC-I (R1 02:32)
 2026-09-24;Europei Sofia 2026;Campionati continentali;Men;Men's 75kg;Semi;MUTSOLGOV Ismail;KIWAN Rami;BUL;;MUTSOLGOV Ismail;RUS;;WP 1:4
@@ -2990,14 +2990,14 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-09-25;Giochi asiatici Aichi-Nagoya 2026;Giochi continentali;Men;Men's +90kg;Round of 16;ESMAEILI VANDAEI Amir;ESMAEILI VANDAEI Amir;IRI;;Taeung JU;KOR;;RSC
 2026-09-25;Europei Sofia 2026;Campionati continentali;Women;Women's 51kg;Final;AKBAS Hatice;FUERTES FERNANDEZ Laura;ESP;;AKBAS Hatice;TUR;;WP 0:5
 2026-09-25;Europei Sofia 2026;Campionati continentali;Women;Women's 54kg;Final;CIRKOVIC Sara;CIRKOVIC Sara;SRB;;PIHLA Kaivo oja;FIN;;WP 3:2
-2026-09-25;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Final;VLADISLAVA Kukhta;VLADISLAVA Kukhta;HUN;;LIUDMILA VORONTSOVA;RUS;;WP 5:0
+2026-09-25;Europei Sofia 2026;Campionati continentali;Women;Women's 57kg;Final;VLADISLAVA Kukhta;VLADISLAVA Kukhta;HUN;;VORONTSOVA Liudmila;RUS;;WP 5:0
 2026-09-25;Europei Sofia 2026;Campionati continentali;Women;Women's 60kg;Final;KULUHOVA Kristina;GROSY Sthelyne;FRA;;KULUHOVA Kristina;SRB;;WP 1:4
 2026-09-25;Europei Sofia 2026;Campionati continentali;Women;Women's 65kg;Final;AZALIIA AMINEVA;AZALIIA AMINEVA;RUS;;HAMORI Luca;HUN;;WP 5:0
 2026-09-25;Europei Sofia 2026;Campionati continentali;Women;Women's 70kg;Final;SURMENELI Busenaz;REID Chantelle;ENG;;SURMENELI Busenaz;TUR;;WP 0:5
 2026-09-25;Europei Sofia 2026;Campionati continentali;Women;Women's 75kg;Final;AOIFE OROURKE;AOIFE OROURKE;IRL;;ISILDAR Busra;TUR;;WP 5:0
-2026-09-25;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Final;ROGOZIN Viacheslav;ROGOZIN Viacheslav;RUS;;ABDUL BURTON;ENG;;WP 5:0
+2026-09-25;Europei Sofia 2026;Campionati continentali;Men;Men's 55kg;Final;ROGOZIN Viacheslav;ROGOZIN Viacheslav;RUS;;BURTON Abdul;ENG;;WP 5:0
 2026-09-25;Europei Sofia 2026;Campionati continentali;Men;Men's 60kg;Final;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;ABDURAIMOV Aider;UKR;;WP 5:0
-2026-09-25;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Final;KOLDENKOV Sergei;KOLDENKOV Sergei;RUS;;NABI ISGANDAROV;AZE;;WP 5:0
+2026-09-25;Europei Sofia 2026;Campionati continentali;Men;Men's 70kg;Final;KOLDENKOV Sergei;KOLDENKOV Sergei;RUS;;ISGANDAROV Nabi;AZE;;WP 5:0
 2026-09-25;Europei Sofia 2026;Campionati continentali;Men;Men's 75kg;Final;JAFAROV Saidjamshid;MUTSOLGOV Ismail;RUS;;JAFAROV Saidjamshid;AZE;;WP 0:5
 2026-09-25;Europei Sofia 2026;Campionati continentali;Men;Men's 80kg;Final;CHEERAV ASHALAEV;SIMIC Rastko;SRB;;CHEERAV ASHALAEV;RUS;;WP 0:5
 2026-09-25;Europei Sofia 2026;Campionati continentali;Men;Men's 90kg;Final;YASAR Emrah;REYES PLA Enmanuel;ESP;;YASAR Emrah;TUR;;WP 0:5
@@ -3121,7 +3121,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-10-18;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Preliminaries;ABEL MINA;ABEL MINA;ECU;;Jorge Mario Ochoa Gramajo;GUA;;WP 5:0
 2026-10-18;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Preliminaries;ELIEZER BRITO;ELIEZER BRITO;PUR;;BRANDON FERNANDEZ;MEX;;WP 3:2
 2026-10-19;Campionati panamericani 2026;Campionati continentali;Women;Women's 60kg;Quarter;REBECA SANTOS;REBECA SANTOS;BRA;;HERNANDEZ Paula;MEX;;WP 5:0
-2026-10-19;Campionati panamericani 2026;Campionati continentali;Women;Women's 60kg;Quarter;GONZALEZ Jajaira;AL-AHMADIEH Marie-Bathoul;CAN;;GONZALEZ Jajaira;USA;;WP 2:3
+2026-10-19;Campionati panamericani 2026;Campionati continentali;Women;Women's 60kg;Quarter;GONZALEZ Jajaira;AL AHMADIEH Marie;CAN;;GONZALEZ Jajaira;USA;;WP 2:3
 2026-10-19;Campionati panamericani 2026;Campionati continentali;Women;Women's 60kg;Quarter;Tianna Guy;MELANI GIRADO;CUB;;Tianna Guy;TTO;;WP 0:5
 2026-10-19;Campionati panamericani 2026;Campionati continentali;Women;Women's 60kg;Quarter;CAMILA CAMILO;Katherine Jessica Bera Cabral;DOM;;CAMILA CAMILO;COL;;WP 0:5
 2026-10-19;Campionati panamericani 2026;Campionati continentali;Men;Men's 60kg;Preliminaries;LUIZ GABRIEL;LUIZ GABRIEL;BRA;;JOAQUIN GARCIA;URU;;WP 5:0
@@ -3168,7 +3168,7 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-10-20;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Quarter;PEREIRA Wanderley;PEREIRA Wanderley;BRA;;Diego Andres Pereyra Mejia;VEN;;WP 3:2
 2026-10-20;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Quarter;Noel Pacheco;Wilberth Jose Vega Rocha;NCA;;Noel Pacheco;DOM;;WP 0:5
 2026-10-20;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Quarter;ABEL MINA;JORGE CUELLAR;CUB;;ABEL MINA;ECU;;WP 0:5
-2026-10-20;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Quarter;JOSH OFORI;ELIEZER BRITO;PUR;;JOSH OFORI;CAN;;WP 0:5
+2026-10-20;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Quarter;OFORI Josh;ELIEZER BRITO;PUR;;OFORI Josh;CAN;;WP 0:5
 2026-10-21;Campionati panamericani 2026;Campionati continentali;Women;Women's 51kg;Quarter;NOELLE HARO;NOELLE HARO;USA;;DULCE DIAZ;GUA;;WP 5:0
 2026-10-21;Campionati panamericani 2026;Campionati continentali;Women;Women's 51kg;Quarter;AMPARAN Valeria;FLORES Tatiana;ARG;;AMPARAN Valeria;MEX;;WP 0:5
 2026-10-21;Campionati panamericani 2026;Campionati continentali;Women;Women's 51kg;Quarter;CARDOZO Irismar;MCKENZIE WRIGHT;CAN;;CARDOZO Irismar;VEN;;KO (R3 01:56)
@@ -3251,5 +3251,114 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-10-24;Campionati panamericani 2026;Campionati continentali;Women;Women's +80kg;Final;KIONA GREENE;KEMARA STUART;BAR;;KIONA GREENE;CAN;;RSC (R2 02:39)
 2026-10-24;Campionati panamericani 2026;Campionati continentali;Men;Men's 55kg;Final;LORENZO PATRICIO;MICHAEL DOUGLAS;BRA;;LORENZO PATRICIO;USA;;WP 0:5
 2026-10-24;Campionati panamericani 2026;Campionati continentali;Men;Men's 65kg;Final;YURI FALCÃO;YURI FALCÃO;BRA;;LABRIE Gabriel;CAN;;WP 5:0
-2026-10-24;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Final;Noel Pacheco;Noel Pacheco;DOM;;JOSH OFORI;CAN;;WP 3:2
+2026-10-24;Campionati panamericani 2026;Campionati continentali;Men;Men's 80kg;Final;Noel Pacheco;Noel Pacheco;DOM;;OFORI Josh;CAN;;WP 3:2
 2026-10-24;Campionati panamericani 2026;Campionati continentali;Men;Men's +90kg;Final;GILBERT KABAMBA;GILBERT KABAMBA;USA;;Juan Pablo Patiño;COL;;WP 5:0
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 50kg;Quarter;MNATSAKANIAN Volodia;BARICUATRO Jay Bryan;PHI;;MNATSAKANIAN Volodia;RUS;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 65kg;Quarter;UMAR Ismail;mirzokhid imamnazarov;KGZ;;UMAR Ismail;FIN;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 80kg;Quarter;ONER Seilkhan;ONER Seilkhan;KAZ;;OROZBEKOV Almaz;KGZ;;WP 5:0
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 85kg;Quarter;JUGNOO Jugnoo;JUGNOO Jugnoo;IND;;CARUSO Paolo;ITA;;RSC-I R3 00:37
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's +90kg;Quarter;KOSHALIEV Myrzakir;YSLAMOV Dovlet;TKM;;KOSHALIEV Myrzakir;KGZ;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 51kg;Quarter;QI Xinyu;QI Xinyu;CHN;;KUCZEWSKA Natalia;POL;;WP 5:0
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 57kg;Quarter;Khumorabonu Mamajonova;VORONTSOVA Liudmila;RUS;;Khumorabonu Mamajonova;UZB;;WP 1:4
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 75kg;Quarter;GAPESHINA Elena;GAPESHINA Elena;RUS;;NALIBAY Shugyla;KAZ;;RSC R2 02:47
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 80kg;Quarter;NAINA Naina;NAINA Naina;IND;;AXENOVA Valeriya;KAZ;;WP 3:2
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 50kg;Quarter;MELIKUZIEV Shodiyorjon;SABIT Daniyal;KAZ;;MELIKUZIEV Shodiyorjon;UZB;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 65kg;Quarter;SHUMOV Maksim;IBARRECHE CONDE Oier;ESP;;SHUMOV Maksim;RUS;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 80kg;Quarter;MALSA Malsawmtluanga;MALSA Malsawmtluanga;IND;;SHAVLAEV Beshto;RUS;;WP 3:2
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 85kg;Quarter;ABDULLAEV Norbek;ZANILOV Idar;RUS;;ABDULLAEV Norbek;UZB;;WP 2:3
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's +90kg;Quarter;CHALOYAN Davit;GILL Sawan;IND;;CHALOYAN Davit;ARM;;WP 1:4
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 51kg;Quarter;MINAKSHI Minakshi;VASSALLO Martina;ITA;;MINAKSHI Minakshi;IND;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 57kg;Quarter;SHADRINA Natalia;PRACHI Prachi;IND;;SHADRINA Natalia;SRB;;WP 0:4
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 75kg;Quarter;GEMINI Melissa;ZHU Yashu;CHN;;GEMINI Melissa;ITA;;WP 1:4
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 50kg;Quarter;SINGH Rishi;SINGH Rishi;IND;;GARBOYAN Rudolf;ARM;;WP 5:0
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 65kg;Quarter;Bunjong Sinsiri;Abdurakhmon Makhmudjonov;UZB;;Bunjong Sinsiri;THA;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 80kg;Quarter;SHITTU Oladimeji;OFORI Josh;CAN;;SHITTU Oladimeji;ENG;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's +90kg;Quarter;ABDULLAYEV Mahammad;DOMURAD Jakub;POL;;ABDULLAYEV Mahammad;AZE;;WP 0:4
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 51kg;Quarter;KAZAKOVA Feruza;Yuna NISHINAKA;JPN;;KAZAKOVA Feruza;UZB;;WP 0:5
+2026-11-28;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 57kg;Quarter;IBRAGIMOVA Karina;IBRAGIMOVA Karina;KAZ;;WU Shih Yi;TPE;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 55kg;Quarter;AVETIAN Iurii;Rui YAMAGUCHI;JPN;;AVETIAN Iurii;RUS;;WP 0:5
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 60kg;Quarter;Shunsuke KITAMOTO;Shunsuke KITAMOTO;JPN;;ANMOL Anmol;IND;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 70kg;Quarter;ISGANDAROV Nabi;ISGANDAROV Nabi;AZE;;SOQUESSA Kelvin;CZE;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 75kg;Quarter;SERGEEV Sergei;SERGEEV Sergei;RUS;;KONSBEKOV Aman;KAZ;;WP 3:1
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 90kg;Quarter;ISROILOV Akmaljon;ISROILOV Akmaljon;UZB;;LAWSON Lachlan;AUS;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 48kg;Quarter;JYOTI Jyoti;JYOTI Jyoti;IND;;Thipsatcha Yodwaree;THA;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 65kg;Quarter;DERIEUW Oshin;HICKEY Sacha;ENG;;DERIEUW Oshin;BEL;;WP 1:4
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 70kg;Quarter;LEONIE MÜLLER;PERGOLITI Lekeisha;AUS;;LEONIE MÜLLER;GER;;WP 0:5
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 55kg;Quarter;ZHANG Jiamao;NIKHIL Nikhil;IND;;ZHANG Jiamao;CHN;;RSC-I R1 02:03
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 60kg;Quarter;AL-AHMADIEH Keoma;HEWITT William;ENG;;AL-AHMADIEH Keoma;CAN;;WP 2:3
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 70kg;Quarter;Abdulloh Madaminov;NURMUHAMMEDOV Bayram;TKM;;Abdulloh Madaminov;UZB;;WP 0:5
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 48kg;Quarter;FOZILOVA Farzona;FOZILOVA Farzona;UZB;;KRYSZTOFORSKA Angelika;POL;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 65kg;Quarter;SANEH Saneh;SANEH Saneh;IND;;Porntip Buapa;THA;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 70kg;Quarter;TRIEBELOVA Jessica;GOGOI Gitimoni;IND;;TRIEBELOVA Jessica;SVK;;WP 0:5
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 55kg;Quarter;Asilbek Jalilov;Asilbek Jalilov;UZB;;BURTON Abdul;ENG;;WP 4:1
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 60kg;Quarter;BRACH Paweł;Sakda Ruamtham;THA;;BRACH Paweł;POL;;RSC R1 01:05
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 70kg;Quarter;DURKACZ Damian;DURKACZ Damian;POL;;GUIDI RONTANI Gabriele;ITA;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 70kg;Quarter;YANG Liu;Bakyt Seidish;KAZ;;YANG Liu;CHN;;WP 0:5
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 55kg;Quarter;LOZANO SERRANO Rafael;BADO Aaron Jude;PHI;;LOZANO SERRANO Rafael;ESP;;WP 0:5
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 60kg;Quarter;OLIMOV Samandar;OLIMOV Samandar;UZB;;SEIITBEK UULU Munarbek;KGZ;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 70kg;Quarter;TOKHTASSUNOV Farukh;TOKHTASSUNOV Farukh;KAZ;;NISHONOV Ikhtiiar;KGZ;;WP 5:0
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 57kg;Semi;Punrawee Ruenros;Punrawee Ruenros;THA;;Khumorabonu Mamajonova;UZB;;WP 4:1
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 70kg;Quarter;GOLUBEVA Nadezhda;GOLUBEVA Nadezhda;RUS;;Aziza Zokirova;UZB;;WP 3:2
+2026-11-29;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 57kg;Semi;IBRAGIMOVA Karina;SHADRINA Natalia;SRB;;IBRAGIMOVA Karina;KAZ;;WP 1:4
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 54kg;Quarter;GAN Yunman;HUANG Hsiao-wen;TPE;;GAN Yunman;CHN;;WP 1:4
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 60kg;Quarter;LIN Yu-ting;LIN Yu-ting;TPE;;RIOS Krisandy;VEN;;RSC R3 02:57
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 75kg;Semi;SERGEEV Sergei;AKASH Akash;IND;;SERGEEV Sergei;RUS;;WP 0:5
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 60kg;Quarter;TIAN Yu;BETIST Josefien;SLE;;TIAN Yu;CHN;;WP 0:5
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 75kg;Semi;ALLABERGANOV Safarmurod;ALLABERGANOV Safarmurod;UZB;;TAAFAKI Pasoni Badi;TUV;;RSC-I R2 02:04
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 85kg;Semi;FRESNEDA RICARDO Adrian;FRESNEDA RICARDO Adrian;ESP;;JUGNOO Jugnoo;IND;;WP 5:0
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 54kg;Quarter;Natnicha Chongprongklang;Natnicha Chongprongklang;THA;;MACKIE Lauren;ENG;;WP 5:0
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 60kg;Quarter;RYGIELSKA Aneta;RYGIELSKA Aneta;POL;;AL AHMADIEH Marie;CAN;;WP 5:0
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 75kg;Semi;HOFSTAD Sunniva;HOFSTAD Sunniva;NOR;;GAPESHINA Elena;RUS;;WP 5:0
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 50kg;Semi;MNATSAKANIAN Volodia;MOLINA SALVADOR Martin;ESP;;MNATSAKANIAN Volodia;RUS;;WP 0:5
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 65kg;Semi;UMAR Ismail;Shion NISHIYAMA;JPN;;UMAR Ismail;FIN;;WP 1:3
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 80kg;Semi;UMMATALIEV Javokhir;UMMATALIEV Javokhir;UZB;;ONER Seilkhan;KAZ;;WP 5:0
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 85kg;Semi;ABDULLAEV Norbek;ABDULLAEV Norbek;UZB;;AIBARULY Sultanbek;KAZ;;WP 5:0
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 51kg;Semi;QI Xinyu;FUERTES FERNANDEZ Laura;ESP;;QI Xinyu;CHN;;WP 1:4
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 54kg;Quarter;CHARAABI Sirine;CHARAABI Sirine;ITA;;CIRKOVIC Sara;SRB;;WP 4:1
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 60kg;Quarter;TURDIBEKOVA Sitora;TURDIBEKOVA Sitora;UZB;;KULUHOVA Kristina;SRB;;WP 4:0
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 75kg;Semi;GEMINI Melissa;GEMINI Melissa;ITA;;THOKCHOM Sanamacha Chanu;IND;;WP 5:0
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 50kg;Semi;MELIKUZIEV Shodiyorjon;MELIKUZIEV Shodiyorjon;UZB;;SINGH Rishi;IND;;WP 4:1
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 65kg;Semi;Bunjong Sinsiri;SHUMOV Maksim;RUS;;Bunjong Sinsiri;THA;;WP 0:5
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 80kg;Semi;SHITTU Oladimeji;MALSA Malsawmtluanga;IND;;SHITTU Oladimeji;ENG;;WP 0:5
+2026-11-30;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 51kg;Semi;KAZAKOVA Feruza;MINAKSHI Minakshi;IND;;KAZAKOVA Feruza;UZB;;WP 0:5
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's +80kg;Semi;Alfiya Pathan;Dina Islambekova;KAZ;;Alfiya Pathan;IND;;WP 0:5
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 90kg;Semi;ISROILOV Akmaljon;OKOH Isaac;ENG;;ISROILOV Akmaljon;UZB;;WP 2:3
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 80kg;Semi;KOTERSKA Emilia;KOTERSKA Emilia;POL;;NAINA Naina;IND;;WP 5:0
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 90kg;Semi;TULEMISSOV Daulet;TULEMISSOV Daulet;KAZ;;Harsh Choudhary;IND;;WP 5:0
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 48kg;Semi;JYOTI Jyoti;HERRERA Fatima;MEX;;JYOTI Jyoti;IND;;WP 0:5
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 65kg;Semi;KHAMIDOVA Navbakhor;KHAMIDOVA Navbakhor;UZB;;DERIEUW Oshin;BEL;;RSC R2 02:05
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 80kg;Semi;MEDENOVA Saltanat;MEDENOVA Saltanat;RUS;;Rukhshona Parpieva;UZB;;WP 5:0
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's +90kg;Semi;ZOKIROV Jakhongir;ZOKIROV Jakhongir;UZB;;KOSHALIEV Myrzakir;KGZ;;WP 3:2
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 48kg;Semi;FOZILOVA Farzona;FOZILOVA Farzona;UZB;;CHUMGALAKOVA Iuliia;RUS;;WP 4:1
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 65kg;Semi;SANEH Saneh;SANEH Saneh;IND;;KROWKA Kinga;POL;;WP 3:2
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 55kg;Semi;ZHANG Jiamao;AVETIAN Iurii;RUS;;ZHANG Jiamao;CHN;;WP 0:5
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 60kg;Semi;Shunsuke KITAMOTO;Shunsuke KITAMOTO;JPN;;AL-AHMADIEH Keoma;CAN;;WP 3:2
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 70kg;Semi;Abdulloh Madaminov;ISGANDAROV Nabi;AZE;;Abdulloh Madaminov;UZB;;WP 0:5
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's +90kg;Semi;CHALOYAN Davit;CHALOYAN Davit;ARM;;ABDULLAYEV Mahammad;AZE;;WP 3:2
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 54kg;Semi;POONAM Poonam;GAN Yunman;CHN;;POONAM Poonam;IND;;WP 0:5
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 60kg;Semi;LIN Yu-ting;LIN Yu-ting;TPE;;TIAN Yu;CHN;;WP 5:0
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 55kg;Semi;Asilbek Jalilov;Asilbek Jalilov;UZB;;LOZANO SERRANO Rafael;ESP;;WP 5:0
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 60kg;Semi;OLIMOV Samandar;BRACH Paweł;POL;;OLIMOV Samandar;UZB;;WP 0:5
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 70kg;Semi;TOKHTASSUNOV Farukh;DURKACZ Damian;POL;;TOKHTASSUNOV Farukh;KAZ;;WP 2:3
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 54kg;Semi;Natnicha Chongprongklang;Natnicha Chongprongklang;THA;;CHARAABI Sirine;ITA;;WP 4:1
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 60kg;Semi;TURDIBEKOVA Sitora;RYGIELSKA Aneta;POL;;TURDIBEKOVA Sitora;UZB;;WP 0:5
+2026-12-01;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 70kg;Semi;YANG Liu;YANG Liu;CHN;;GOLUBEVA Nadezhda;RUS;;WP 5:0
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's +80kg;Final;OLIFIRENKO Kseniia;OLIFIRENKO Kseniia;RUS;;Alfiya Pathan;IND;;WP 4:0
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 75kg;Final;SERGEEV Sergei;SERGEEV Sergei;RUS;;ALLABERGANOV Safarmurod;UZB;;WP 4:1
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 90kg;Final;TULEMISSOV Daulet;ISROILOV Akmaljon;UZB;;TULEMISSOV Daulet;KAZ;;WP 2:3
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 80kg;Final;MEDENOVA Saltanat;KOTERSKA Emilia;POL;;MEDENOVA Saltanat;RUS;;WP 0:5
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 85kg;Final;ABDULLAEV Norbek;FRESNEDA RICARDO Adrian;ESP;;ABDULLAEV Norbek;UZB;;WP 0:5
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 48kg;Final;FOZILOVA Farzona;JYOTI Jyoti;IND;;FOZILOVA Farzona;UZB;;WP 2:3
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 65kg;Final;KHAMIDOVA Navbakhor;KHAMIDOVA Navbakhor;UZB;;SANEH Saneh;IND;;WP 5:0
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 75kg;Final;HOFSTAD Sunniva;HOFSTAD Sunniva;NOR;;GEMINI Melissa;ITA;;DSQ R2 02:38
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 50kg;Final;MELIKUZIEV Shodiyorjon;MNATSAKANIAN Volodia;RUS;;MELIKUZIEV Shodiyorjon;UZB;;WP 0:5
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 65kg;Final;Bunjong Sinsiri;UMAR Ismail;FIN;;Bunjong Sinsiri;THA;;WP 1:4
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 80kg;Final;UMMATALIEV Javokhir;UMMATALIEV Javokhir;UZB;;SHITTU Oladimeji;ENG;;WP 5:0
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's +90kg;Final;ZOKIROV Jakhongir;ZOKIROV Jakhongir;UZB;;CHALOYAN Davit;ARM;;WP 5:0
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 51kg;Final;KAZAKOVA Feruza;QI Xinyu;CHN;;KAZAKOVA Feruza;UZB;;WP 0:5
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 57kg;Final;IBRAGIMOVA Karina;Punrawee Ruenros;THA;;IBRAGIMOVA Karina;KAZ;;WP 2:3
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 55kg;Final;Asilbek Jalilov;ZHANG Jiamao;CHN;;Asilbek Jalilov;UZB;;WP 2:3
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Men;Men's 60kg;Final;Shunsuke KITAMOTO;Shunsuke KITAMOTO;JPN;;OLIMOV Samandar;UZB;;WP 3:2
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 54kg;Final;Natnicha Chongprongklang;POONAM Poonam;IND;;Natnicha Chongprongklang;THA;;WP 0:5
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 60kg;Final;LIN Yu-ting;LIN Yu-ting;TPE;;TURDIBEKOVA Sitora;UZB;;WP 5:0
+2026-12-03;World Boxing Cup Finals 2026;Finale di Coppa del Mondo;Women;Women's 70kg;Final;YANG Liu;TRIEBELOVA Jessica;SVK;;YANG Liu;CHN;;WP 0:5
