@@ -65,6 +65,7 @@ tr.sel{background:var(--spl)!important}
 tr.ita td:nth-child(2){font-weight:600}
 .noc{font:600 12px Barlow,sans-serif;color:var(--mute);margin-left:6px}
 .up{color:var(--up)}.dn{color:var(--dn)}
+.rf{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px}.rf h3{margin:0 0 2px;font-size:17px}.rf .sub{font-size:13px;color:var(--mute);margin:0 0 10px}.rf .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}@media(max-width:600px){.rf .cols{grid-template-columns:1fr}}.rf h4{margin:4px 0;font-size:14px}.rf ol{list-style:none;margin:0;padding:0}.rf li{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px;min-height:36px}.rf li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rf li .d{font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}.rf li .e{color:var(--mute);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}.rf li:hover{background:var(--spl)}
 .dup{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 14px}.dup summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.dup p{font-size:14px;color:var(--mute);margin:6px 0 10px}.dup .pr{border-top:1px solid var(--line);padding:10px 0;font-size:14px}.dup .pr b{font-weight:600}.dup .why{color:var(--mute);font-size:13px}.dup code{display:block;font:12.5px ui-monospace,Menlo,monospace;background:var(--card);border-radius:6px;padding:5px 8px;margin-top:5px;user-select:all;word-break:break-all}
 .flag{width:20px;height:14px;object-fit:cover;vertical-align:-1px;margin-right:7px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.flag+.flag{margin-left:-4px}
 td.tr{padding:2px 6px;width:84px}.spark{display:block;width:80px;height:24px}.spark polyline{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
@@ -114,6 +115,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
         <tbody id="tb"></tbody>
       </table></div>
       <button class="more" id="more" hidden>Mostra altri</button>
+      <section class="rf" id="rf" hidden></section>
       <details class="dup" id="dup" hidden></details>
     </section>
     <aside class="card" id="card"><p class="empty">Seleziona un atleta dalla classifica.</p></aside>
@@ -300,6 +302,7 @@ function list(){
 
 function renderTable(){
   const L=list(),A=DATA.sports[sport].athletes;
+  $("rf").hidden=$("dup").hidden=true;
   if(!L.length){$("tb").innerHTML=`<tr><td colspan="8" class="empty">Nessun atleta con questi filtri.</td></tr>`;$("more").hidden=true;return}
   const f=v=>v==null?"–":Math.round(v);
   if(sport==="tennis"){$("tb").innerHTML=L.slice(0,shown).map(s=>{const [nm,noc]=A[s.a];
@@ -309,7 +312,19 @@ function renderTable(){
     const [nm,noc]=A[s.a],dl=Math.round(s.r-s.old);
     return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num">${Math.round(s.r)}</td><td class="tr">${spark(s.hist)}</td><td class="r hide-s">${Math.round(s.peak)}</td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
   $("more").hidden=L.length<=shown;
-  renderDup();
+  renderRF();renderDup();
+}
+function renderRF(){
+  const el=$("rf"),c=CALC[sport];
+  if(sport==="tennis"||!c||!c.byPool[pool]){el.hidden=true;return}
+  const A=DATA.sports[sport].athletes,mn=+$("minm").value;
+  const L=c.byPool[pool].filter(s=>s.n>=mn).map(s=>({...s,d:s.r-s.old})).filter(s=>Math.abs(s.d)>=0.5);
+  const up=L.filter(s=>s.d>0).sort((a,b)=>b.d-a.d).slice(0,5),dn=L.filter(s=>s.d<0).sort((a,b)=>a.d-b.d).slice(0,5);
+  if(!up.length&&!dn.length){el.hidden=true;return}
+  const li=s=>{const [nm,noc]=A[s.a],d=Math.round(s.d);return `<li data-a="${s.a}">${flag(noc)}<span class="nm">${esc(nm)} <span class="noc">${esc(noc)}</span></span><span class="d ${d>0?"up":"dn"}">${d>0?"+":""}${d}</span><span class="e">${Math.round(s.r)}</span></li>`};
+  el.hidden=false;
+  el.innerHTML=`<h3>Rise and Fall</h3><p class="sub">${esc(($("pools").querySelector(`[data-p="${pool}"]`)||{}).textContent||"")} · chi ha guadagnato e perso più punti ELO negli ultimi 90 giorni (a destra l'ELO attuale)</p>
+  <div class="cols"><div><h4 class="up">▲ Rise</h4><ol>${up.map(li).join("")||'<li class="e">—</li>'}</ol></div><div><h4 class="dn">▼ Fall</h4><ol>${dn.map(li).join("")||'<li class="e">—</li>'}</ol></div></div>`;
 }
 function renderDup(){
   const el=$("dup"),S=sport==="boxing"&&DATA.sports.boxing.simili||[];
@@ -399,6 +414,7 @@ function all(){renderTabs();renderTable();renderCard()}
 
 $("tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;sport=b.dataset.s;pool=firstPool(sport);if(EV(sport)&&+$("minm").value>3)$("minm").value="1";sel=cmp=null;shown=50;save();all()};
 $("pools").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;pool=+b.dataset.p;sel=cmp=null;shown=50;all()};
+$("rf").onclick=e=>{const r=e.target.closest("li[data-a]");if(!r)return;sel=+r.dataset.a;cmp=null;window.__all=false;renderTable();renderCard();$("card").scrollIntoView({behavior:"smooth"})};
 $("tb").onclick=e=>{const r=e.target.closest("tr[data-a]");if(!r)return;sel=+r.dataset.a;cmp=null;window.__all=false;renderTable();renderCard();if(innerWidth<900)$("card").scrollIntoView({behavior:"smooth"})};
 $("q").oninput=()=>{shown=50;renderTable()};
 $("ita").onchange=$("minm").onchange=()=>{save();shown=50;renderTable();renderCard()};
