@@ -682,6 +682,8 @@ def correggi_nomi_boxing(rows, file="boxing_correzioni.csv"):
                     unisci[(noc, a)] = b
                 elif dec.upper().startswith("DIVERS"):
                     diversi.add((noc, frozenset((a, b))))
+    # ricordo chi ha vinto (rosso o blu) prima di cambiare i nomi, poi riscrivo il vincitore col nome nuovo
+    lato = [1 if r[6].strip() == r[7].strip() else 2 if r[6].strip() == r[10].strip() else 0 for r in rows]
     def fix(nm, noc):
         seen = set()
         while (noc, nm) in unisci and nm not in seen:
@@ -713,6 +715,9 @@ def correggi_nomi_boxing(rows, file="boxing_correzioni.csv"):
     for r in rows:
         r[7] = auto.get((r[8], r[7]), r[7])
         r[10] = auto.get((r[11], r[10]), r[10])
+    for r, l in zip(rows, lato):
+        if l:
+            r[6] = r[7] if l == 1 else r[10]
     # coppie ancora sospette
     info = collections.defaultdict(lambda: [0, set()])
     for r in rows:
