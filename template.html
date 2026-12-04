@@ -65,6 +65,7 @@ tr.sel{background:var(--spl)!important}
 tr.ita td:nth-child(2){font-weight:600}
 .noc{font:600 12px Barlow,sans-serif;color:var(--mute);margin-left:6px}
 .up{color:var(--up)}.dn{color:var(--dn)}
+.dup{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 14px}.dup summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.dup p{font-size:14px;color:var(--mute);margin:6px 0 10px}.dup .pr{border-top:1px solid var(--line);padding:10px 0;font-size:14px}.dup .pr b{font-weight:600}.dup .why{color:var(--mute);font-size:13px}.dup code{display:block;font:12.5px ui-monospace,Menlo,monospace;background:var(--card);border-radius:6px;padding:5px 8px;margin-top:5px;user-select:all;word-break:break-all}
 .flag{width:20px;height:14px;object-fit:cover;vertical-align:-1px;margin-right:7px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.flag+.flag{margin-left:-4px}
 td.tr{padding:2px 6px;width:84px}.spark{display:block;width:80px;height:24px}.spark polyline{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 h2 .flag{width:30px;height:21px;vertical-align:0}
@@ -113,6 +114,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
         <tbody id="tb"></tbody>
       </table></div>
       <button class="more" id="more" hidden>Mostra altri</button>
+      <details class="dup" id="dup" hidden></details>
     </section>
     <aside class="card" id="card"><p class="empty">Seleziona un atleta dalla classifica.</p></aside>
   </div>
@@ -305,6 +307,14 @@ function renderTable(){
     const [nm,noc]=A[s.a],dl=Math.round(s.r-s.old);
     return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num">${Math.round(s.r)}</td><td class="tr">${spark(s.hist)}</td><td class="r hide-s">${Math.round(s.peak)}</td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
   $("more").hidden=L.length<=shown;
+  renderDup();
+}
+function renderDup(){
+  const el=$("dup"),S=sport==="boxing"&&DATA.sports.boxing.simili||[];
+  el.hidden=!S.length;if(!S.length){el.innerHTML="";return}
+  el.innerHTML=`<summary>Possibili doppioni da controllare (${S.length})</summary>
+  <p>Coppie di nomi della stessa nazione che potrebbero essere la stessa persona. Per decidere, copia la riga giusta in fondo al file <b>boxing_correzioni.csv</b> su GitHub: UNISCI trasforma il primo nome nel secondo, DIVERSI toglie la coppia da questo elenco.</p>`+
+  S.map(([noc,a,na,b,nb,cat,why])=>`<div class="pr">${flag(noc)}<b>${esc(a)}</b> (${na}) e <b>${esc(b)}</b> (${nb}) <span class="noc">${esc(noc)}</span><div class="why">${esc(cat)} · ${esc(why)}</div><code>${esc(noc+";"+a+";"+b+";UNISCI")}</code><code>${esc(noc+";"+a+";"+b+";DIVERSI")}</code></div>`).join("");
 }
 
 function chart(svg,h){

@@ -7,6 +7,7 @@ Uso:  python agente_elo.py           -> aggiornamento completo (serve NOTION_TOK
       python agente_elo.py --prova   -> legge Notion ma NON scrive index.html
 """
 import csv, datetime, html.parser, json, os, re, sys, time, urllib.request, urllib.error
+import collections, difflib, itertools, unicodedata
 
 try:
     from zoneinfo import ZoneInfo
@@ -659,6 +660,99 @@ def build_tennis():
 
 # ---------------------------------------------------------------- main
 
+# ---------------------------------------------------------------- pugilato: doppioni di nome
+def _tok(n):
+    n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().upper()
+    return [t for t in re.split(r"[^A-Z]+", n) if t]
+
+
+def correggi_nomi_boxing(rows, file="boxing_correzioni.csv"):
+    """1) Applica le decisioni di boxing_correzioni.csv (noc;nome_1;nome_2;decisione):
+          UNISCI = nome_1 diventa nome_2; DIVERSI = sono due persone diverse, non segnalarle più.
+       2) Unisce da solo i nomi della stessa nazione fatti delle stesse parole (es. "MINAKSHI Minakshi" e "Minakshi").
+       3) Restituisce l'elenco delle coppie ancora sospette, da controllare a mano."""
+    unisci, diversi = {}, set()
+    if os.path.exists(file):
+        with open(file, encoding="utf-8-sig") as f:
+            for r in csv.reader(f, delimiter=";"):
+                if len(r) < 4 or r[0].strip().lower() == "noc":
+                    continue
+                noc, a, b, dec = (x.strip() for x in r[:4])
+                if dec.upper().startswith("UNISCI") and a and b:
+                    unisci[(noc, a)] = b
+                elif dec.upper().startswith("DIVERS"):
+                    diversi.add((noc, frozenset((a, b))))
+    def fix(nm, noc):
+        seen = set()
+        while (noc, nm) in unisci and nm not in seen:
+            seen.add(nm)
+            nm = unisci[(noc, nm)]
+        return nm
+    for r in rows:
+        r[7], r[10] = fix(r[7].strip(), r[8].strip()), fix(r[10].strip(), r[11].strip())
+    # stessi parole, stessa nazione -> stesso atleta
+    conta = collections.Counter()
+    for r in rows:
+        conta[(r[7], r[8])] += 1
+        conta[(r[10], r[11])] += 1
+    gruppi = collections.defaultdict(list)
+    for (nm, noc), n in conta.items():
+        gruppi[(noc, frozenset(_tok(nm)))].append((nm, n))
+    auto = {}
+    for (noc, ts), L in gruppi.items():
+        if len(L) < 2:
+            continue
+        def voto(x):
+            t = _tok(x[0])
+            return (len(t) == len(set(t)), x[1])   # senza parole ripetute, poi più incontri
+        best = max(L, key=voto)[0]
+        if len(set(_tok(best))) == 1:
+            best = best.split()[0].capitalize() if best.isupper() else best.split()[0]
+        for nm, _ in L:
+            auto[(noc, nm)] = best
+    for r in rows:
+        r[7] = auto.get((r[8], r[7]), r[7])
+        r[10] = auto.get((r[11], r[10]), r[10])
+    # coppie ancora sospette
+    info = collections.defaultdict(lambda: [0, set()])
+    for r in rows:
+        for nm, noc in ((r[7], r[8]), (r[10], r[11])):
+            info[(nm, noc)][0] += 1
+            info[(nm, noc)][1].add(r[4])
+    per_noc = collections.defaultdict(list)
+    for (nm, noc), v in info.items():
+        per_noc[noc].append((nm, v))
+    sosp = []
+    for noc, L in per_noc.items():
+        for (a, va), (b, vb) in itertools.combinations(sorted(L), 2):
+            if (noc, frozenset((a, b))) in diversi:
+                continue
+            ta, tb = _tok(a), _tok(b)
+            sa, sb = set(ta), set(tb)
+            perche = None
+            r = difflib.SequenceMatcher(None, " ".join(sorted(ta)), " ".join(sorted(tb))).ratio()
+            if sa <= sb or sb <= sa:
+                perche = "un nome contiene l'altro"
+            elif r >= 0.85:
+                perche = f"nomi quasi uguali ({r:.0%})"
+            else:
+                comuni = {t for t in sa & sb if len(t) > 3}
+                ra, rb = sa - sb, sb - sa
+                simile = max(difflib.SequenceMatcher(None, x, y).ratio() for x in ra for y in rb) if ra and rb else 1
+                iniz = lambda X, Y: X and all(len(x) <= 2 and any(y.startswith(x) for y in Y) for x in X)
+                if iniz(ra, rb) or iniz(rb, ra):
+                    simile = 1   # iniziali puntate: "Q. M." = "Quincy Mensah"
+                if comuni and (va[1] & vb[1]) and simile >= 0.6:
+                    perche = "una parola uguale, le altre simili, stessa categoria"
+            if perche:
+                if vb[0] > va[0]:
+                    a, va, b, vb = b, vb, a, va
+                sosp.append([noc, b, vb[0], a, va[0], " · ".join(sorted(va[1] | vb[1])), perche])
+    print(f"  pugilato: {len(unisci)} correzioni dal file, {sum(1 for k,v in auto.items() if k[1]!=v)} nomi uniti da soli, "
+          f"{len(sosp)} coppie sospette")
+    return sorted(sosp, key=lambda x: (x[6], x[0]))
+
+
 def main():
     if not NOTION_TOKEN:
         raise SystemExit("Manca NOTION_TOKEN (va inserito nei Secrets del repository).")
@@ -677,7 +771,10 @@ def main():
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
         with open("boxing_incontri.csv", encoding="utf-8") as f:
             rows = [r for r in csv.reader(f, delimiter=";")][1:]
-        out["sports"]["boxing"] = build_incontri("boxing", [r for r in rows if len(r) == 14])
+        rows = [r for r in rows if len(r) == 14]
+        simili = correggi_nomi_boxing(rows)
+        out["sports"]["boxing"] = build_incontri("boxing", rows)
+        out["sports"]["boxing"]["simili"] = simili
     else:
         print("Pugilato (piazzamenti da Risultati A e B)…")
         out["sports"]["boxing"] = build_boxing(righe_boxing())
