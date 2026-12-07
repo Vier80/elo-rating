@@ -154,10 +154,14 @@ def righe_incontri(sport, pages):
             r = [g("Data"), g("Torneo"), g("Categoria"), g("Gender"), g("Disciplina"), g("Turno"), "",
                  g("Player 1"), g("NOC 1"), g("ID BWF 1"), g("Player 2"), g("NOC 2"), g("ID BWF 2"), g("Score")]
         elif sport == "scherma":
-            if g("Gara") != "Individuale":
+            if g("Gara") == "Squadre":   # prove a squadre: conta la nazione
+                r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Arma") + " Team", g("Turno"), "",
+                     g("NOC 1"), g("NOC 1"), "T-" + g("NOC 1"), g("NOC 2"), g("NOC 2"), "T-" + g("NOC 2"), g("Score")]
+            elif g("Gara") == "Individuale":
+                r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Arma"), g("Turno"), "",
+                     g("Player 1"), g("NOC 1"), g("ID FIE 1"), g("Player 2"), g("NOC 2"), g("ID FIE 2"), g("Score")]
+            else:
                 continue
-            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Arma"), g("Turno"), "",
-                 g("Player 1"), g("NOC 1"), g("ID FIE 1"), g("Player 2"), g("NOC 2"), g("ID FIE 2"), g("Score")]
         elif sport == "wrestling":
             r = [g("Data"), g("Torneo"), g("Tipo Torneo"), g("Gender"), f'{g("Stile")} {g("Categoria")}', g("Turno"),
                  g("Vincitore"), g("Player 1"), g("NOC 1"), g("ID UWW 1"), g("Player 2"), g("NOC 2"), g("ID UWW 2"),
