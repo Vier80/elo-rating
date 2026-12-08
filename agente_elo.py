@@ -33,6 +33,8 @@ DB = {
     "climbing":     "429f48c9aad981718482e8e0be44abd2",
     "pentathlon":   "42bf48c9aad981fea45dd79973e6aad4",
     "equestrian":   "42ff48c9aad981a5ab64e84473821dd4",
+    "bmx":          "430f48c9aad981518948e025219212eb",
+    "weightlifting": "430f48c9aad981aca762e44bb3ca8c8e",
     "archery":      "42af48c9aad981d397fff87ba2cf51f3",
 }
 
@@ -183,6 +185,12 @@ def righe_incontri(sport, pages):
         elif sport == "climbing":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Turno"), g("Player"),
                  g("NOC"), g("ID WC"), g("Piazzamento"), g("Posizione turno"), "", "", ""]
+        elif sport == "bmx":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), "", "", g("Corridore"),
+                 g("NOC"), g("Data di nascita"), g("Posizione"), g("Stato"), "", "", ""]
+        elif sport == "weightlifting":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Categoria"), g("Fascia"), g("Atleta"),
+                 g("NOC"), "", g("Posizione"), g("Totale"), "", "", ""]
         elif sport == "equestrian":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Disciplina"), g("Tipo"), g("Prova"), g("Cavaliere"),
                  g("NOC"), g("ID FEI"), g("Posizione"), g("Stato"), g("Cavallo"), "", ""]
@@ -520,6 +528,93 @@ def build_climbing(rows):
     print(f"  climbing: {len(evl)} gare, {len(ent_list)} atleti, scartati {skipped}")
     return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
             "matches": [], "events": evl, "skipped": skipped}
+
+def _tok_nome(n):
+    n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().upper()
+    return " ".join(sorted(t for t in re.split(r"[^A-Z]+", n) if t))
+
+
+def _eventi(gare, nome):
+    """gare: {(data, pool, torneo, livello, etichetta): {chiave: (posizione o None, nome, noc)}}
+    -> struttura 'events' come vela/tiro. Senza posizione = a pari merito dopo i classificati."""
+    pools, tourns, ents, ent_list, pool_l, tourn_l, evl = {}, {}, {}, [], [], [], []
+    nomi, nocs = collections.defaultdict(collections.Counter), {}
+    for res in gare.values():
+        for k, (_, nm, noc) in res.items():
+            nomi[k][nm] += 1
+            if noc:
+                nocs[k] = noc
+    for (data, pk, torneo, lvl, lab), res in sorted(gare.items(), key=lambda x: (x[0][0], x[0][2], x[0][1])):
+        if len(res) < 2:
+            continue
+        placed = sorted(p for p, _, _ in res.values() if p is not None)
+        if pk not in pools:
+            pools[pk] = len(pool_l)
+            pool_l.append(pk)
+        tk = (torneo, lvl)
+        if tk not in tourns:
+            tourns[tk] = len(tourn_l)
+            tourn_l.append(list(tk))
+        out = []
+        for k, (p, _, _) in sorted(res.items(), key=lambda x: (x[1][0] is None, x[1][0] or 0)):
+            if k not in ents:
+                ents[k] = len(ent_list)
+                ent_list.append([nomi[k].most_common(1)[0][0], nocs.get(k, "")])
+            out.append([ents[k], 1 + sum(1 for q in placed if q < p) if p is not None else len(placed) + 1])
+        evl.append([data, pools[pk], tourns[tk], out, lab])
+    print(f"  {nome}: {len(evl)} gare, {len(ent_list)} atleti")
+    return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
+            "matches": [], "events": evl}
+
+
+def build_bmx(rows):
+    """Una gara = torneo + sesso; conta la posizione finale. DNF e retrocessi (REL) senza posizione: a pari merito
+    in fondo; DNS e squalificati esclusi. Il corridore è riconosciuto da nome + data di nascita.
+    Campi: 0 data, 1 torneo, 2 livello, 3 sesso, 6 corridore, 7 noc, 8 nascita, 9 pos, 10 stato"""
+    gare, scart = collections.defaultdict(dict), 0
+    for f in rows:
+        st = f[10].strip().upper()
+        if not f[0] or not f[6].strip() or st in ("DNS", "DSQ") or (not f[9] and st not in ("DNF", "REL")):
+            scart += 1
+            continue
+        k = _tok_nome(f[6]) + "|" + f[8][:10]
+        p = int(float(f[9])) if f[9] not in ("", None) else None
+        gare[(f[0][:10], f[3], f[1].strip(), f[2].strip(), "")][k] = (p, f[6].strip(), f[7].strip())
+    print(f"  bmx: scartati {scart}")
+    return _eventi(gare, "bmx")
+
+
+# categorie IWF ricondotte a quelle in vigore dal 2025 (le vecchie 2018-2025 e quelle dei Mondiali 2026 alla più vicina)
+WL_CAT = {"Men": [60, 65, 71, 79, 88, 94, 110], "Women": [48, 53, 58, 63, 69, 77, 86]}
+
+
+def wl_categoria(cat):
+    g, kg = cat.split()[0], cat.split()[-1].replace("kg", "")
+    if kg.startswith("+"):
+        return f"{g} +{WL_CAT[g][-1]}kg"
+    x = float(kg)
+    best = min(WL_CAT[g], key=lambda c: (abs(c - x), -c))   # a pari distanza, la categoria più alta
+    return f"{g} {best}kg"
+
+
+def build_weightlifting(rows):
+    """Solo senior. Una gara = torneo + categoria; conta la posizione sul Totale; chi non chiude il Totale
+    è a pari merito in fondo. Atleta riconosciuto da nome + sesso (il NOC spesso manca).
+    Campi: 0 data, 1 torneo, 2 livello, 3 sesso, 4 categoria, 5 fascia, 6 atleta, 7 noc, 9 pos, 10 totale"""
+    gare, scart = collections.defaultdict(dict), 0
+    for f in rows:
+        if not f[0] or not f[6].strip() or f[5] != "Senior" or not f[4]:
+            scart += 1
+            continue
+        k = f[3] + "|" + _tok_nome(f[6])
+        p = int(float(f[9])) if f[9] not in ("", None) else None
+        cat = f[4].strip()
+        nuova = wl_categoria(cat)
+        lab = "" if cat == nuova else f"categoria {cat.split()[-1].replace('kg', ' kg')}"
+        gare[(f[0][:10], nuova, f[1].strip(), f[2].strip(), lab)][k] = (p, f[6].strip(), f[7].strip())
+    print(f"  weightlifting: scartati {scart} (junior o righe incomplete)")
+    return _eventi(gare, "weightlifting")
+
 
 def nome_prova(disc, prova, n_prove):
     """Nome breve e leggibile della prova (es. "2ª prova", "Grand Prix Freestyle"); vuoto se il torneo ha una sola prova."""
@@ -900,6 +995,8 @@ def main():
                                 else build_climbing(rows) if sport == "climbing"
                                 else build_pentathlon(rows) if sport == "pentathlon"
                                 else build_equestrian(rows) if sport == "equestrian"
+                                else build_bmx(rows) if sport == "bmx"
+                                else build_weightlifting(rows) if sport == "weightlifting"
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
