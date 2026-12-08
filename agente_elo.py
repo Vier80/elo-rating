@@ -32,6 +32,7 @@ DB = {
     "taekwondo":    "426f48c9aad9818c9dc6d6a5908e9938",
     "climbing":     "429f48c9aad981718482e8e0be44abd2",
     "pentathlon":   "42bf48c9aad981fea45dd79973e6aad4",
+    "equestrian":   "42ff48c9aad981a5ab64e84473821dd4",
     "archery":      "42af48c9aad981d397fff87ba2cf51f3",
 }
 
@@ -182,6 +183,9 @@ def righe_incontri(sport, pages):
         elif sport == "climbing":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Turno"), g("Player"),
                  g("NOC"), g("ID WC"), g("Piazzamento"), g("Posizione turno"), "", "", ""]
+        elif sport == "equestrian":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Disciplina"), g("Tipo"), g("Prova"), g("Cavaliere"),
+                 g("NOC"), g("ID FEI"), g("Posizione"), g("Stato"), g("Cavallo"), "", ""]
         elif sport == "pentathlon":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Fase"), g("Gruppo"), g("Player"),
                  g("NOC"), g("ID UIPM"), g("Posizione"), g("Totale"), "", "", ""]
@@ -517,6 +521,78 @@ def build_climbing(rows):
     return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
             "matches": [], "events": evl, "skipped": skipped}
 
+def build_equestrian(rows):
+    """Una gara = torneo + disciplina + prova (individuale o a squadre). Classifica = posizione;
+    eliminati/ritirati/non classificati (EL, RT, RET, NC) a pari merito dopo i classificati;
+    non partiti, ritirati prima (WD) e squalificati (DSQ) esclusi.
+    Campi: 0 data, 1 torneo, 2 livello, 3 disciplina, 4 tipo, 5 prova, 6 cavaliere, 7 noc, 8 id FEI, 9 pos, 10 stato"""
+    CUMUL = re.compile(r"^\d+C · |Individual classification of the final competition", re.I)
+    def toks(n):
+        n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().upper()
+        return frozenset(t for t in re.split(r"[^A-Z]+", n) if t)
+    # cavalieri senza ID FEI: li ricollego all'ID se lo stesso nome (in qualsiasi ordine) compare con ID
+    id_by_name = {}
+    for f in rows:
+        if f[4] == "Individuale" and f[8].strip():
+            id_by_name.setdefault((f[7].strip(), toks(f[6])), f[8].strip())
+    comps, skipped = {}, 0
+    for f in rows:
+        if not f[0] or not f[6].strip() or CUMUL.search(f[5]):
+            skipped += 1
+            continue
+        st = f[10].strip().upper()
+        if st in ("DNS", "WD", "DSQ"):
+            skipped += 1
+            continue
+        team = f[4] == "Squadra"
+        noc = f[7].strip()
+        if team:
+            k, name = "T-" + noc, noc
+        else:
+            k = f[8].strip() or id_by_name.get((noc, toks(f[6]))) or "nm:" + noc + ":" + " ".join(sorted(toks(f[6])))
+            name = f[6].strip()
+        pos = int(float(f[9])) if f[9] not in ("", None) and not st else None
+        if pos is None and st not in ("EL", "RT", "RET", "NC"):
+            skipped += 1
+            continue
+        c = comps.setdefault((f[1].strip(), f[3], f[4], f[5].strip()),
+                             {"date": f[0][:10], "lvl": f[2].strip(), "res": {}})
+        c["date"] = max(c["date"], f[0][:10])
+        old = c["res"].get(k)
+        val = pos if pos is not None else 10 ** 6
+        if old is None or val < old[0]:     # stesso cavaliere con due cavalli: vale il risultato migliore
+            c["res"][k] = (val, name, noc)
+    pools, tourns, ents, ent_list, pool_l, tourn_l, evl = {}, {}, {}, [], [], [], []
+    nomi = collections.defaultdict(collections.Counter)
+    for c in comps.values():
+        for k, (_, name, _) in c["res"].items():
+            nomi[k][name] += 1
+    for (torneo, disc, tipo, prova), c in sorted(comps.items(), key=lambda x: x[1]["date"]):
+        res = sorted(c["res"].items(), key=lambda x: x[1][0])
+        if len(res) < 2:
+            continue
+        placed = [v[0] for _, v in res if v[0] < 10 ** 6]
+        pk = disc + (" Team" if tipo == "Squadra" else "")
+        if pk not in pools:
+            pools[pk] = len(pool_l)
+            pool_l.append(pk)
+        tk = (torneo, c["lvl"])
+        if tk not in tourns:
+            tourns[tk] = len(tourn_l)
+            tourn_l.append(list(tk))
+        out = []
+        for k, (val, name, noc) in res:
+            if k not in ents:
+                ents[k] = len(ent_list)
+                ent_list.append([nomi[k].most_common(1)[0][0], noc])
+            rank = 1 + sum(1 for p in placed if p < val) if val < 10 ** 6 else len(placed) + 1
+            out.append([ents[k], rank])
+        evl.append([c["date"], pools[pk], tourns[tk], out])
+    print(f"  equestrian: {len(evl)} gare, {len(ent_list)} cavalieri/squadre, scartati {skipped}")
+    return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
+            "matches": [], "events": evl, "skipped": skipped}
+
+
 def build_pentathlon(rows):
     """Una gara = torneo + sesso. Classifica: finalisti nell'ordine della finale, poi gli eliminati in
     semifinale, poi quelli eliminati in qualificazione (a pari posizione nei rispettivi gruppi = pari merito).
@@ -775,6 +851,7 @@ def main():
         out["sports"][sport] = (build_vela(rows) if sport == "vela" else build_shooting(rows) if sport == "shooting"
                                 else build_climbing(rows) if sport == "climbing"
                                 else build_pentathlon(rows) if sport == "pentathlon"
+                                else build_equestrian(rows) if sport == "equestrian"
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
