@@ -540,14 +540,14 @@ def _eventi(gare, nome):
     pools, tourns, ents, ent_list, pool_l, tourn_l, evl = {}, {}, {}, [], [], [], []
     nomi, nocs = collections.defaultdict(collections.Counter), {}
     for res in gare.values():
-        for k, (_, nm, noc) in res.items():
+        for k, (_, nm, noc, *_r) in res.items():
             nomi[k][nm] += 1
             if noc:
                 nocs[k] = noc
     for (data, pk, torneo, lvl, lab), res in sorted(gare.items(), key=lambda x: (x[0][0], x[0][2], x[0][1])):
         if len(res) < 2:
             continue
-        placed = sorted(p for p, _, _ in res.values() if p is not None)
+        placed = sorted(v[0] for v in res.values() if v[0] is not None)
         if pk not in pools:
             pools[pk] = len(pool_l)
             pool_l.append(pk)
@@ -556,11 +556,14 @@ def _eventi(gare, nome):
             tourns[tk] = len(tourn_l)
             tourn_l.append(list(tk))
         out = []
-        for k, (p, _, _) in sorted(res.items(), key=lambda x: (x[1][0] is None, x[1][0] or 0)):
+        for k, (p, _, _, *extra) in sorted(res.items(), key=lambda x: (x[1][0] is None, x[1][0] or 0)):
             if k not in ents:
                 ents[k] = len(ent_list)
                 ent_list.append([nomi[k].most_common(1)[0][0], nocs.get(k, "")])
-            out.append([ents[k], 1 + sum(1 for q in placed if q < p) if p is not None else len(placed) + 1])
+            r = [ents[k], 1 + sum(1 for q in placed if q < p) if p is not None else len(placed) + 1]
+            if extra and extra[0]:
+                r.append(extra[0])          # weightlifting: Totale sollevato (kg)
+            out.append(r)
         evl.append([data, pools[pk], tourns[tk], out, lab])
     print(f"  {nome}: {len(evl)} gare, {len(ent_list)} atleti")
     return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
@@ -611,7 +614,9 @@ def build_weightlifting(rows):
         cat = f[4].strip()
         nuova = wl_categoria(cat)
         lab = "" if cat == nuova else f"categoria {cat.split()[-1].replace('kg', ' kg')}"
-        gare[(f[0][:10], nuova, f[1].strip(), f[2].strip(), lab)][k] = (p, f[6].strip(), f[7].strip())
+        tot = float(f[10]) if f[10] not in ("", None) else None
+        tot = int(tot) if tot and tot == int(tot) else tot
+        gare[(f[0][:10], nuova, f[1].strip(), f[2].strip(), lab)][k] = (p, f[6].strip(), f[7].strip(), tot)
     print(f"  weightlifting: scartati {scart} (junior o righe incomplete)")
     return _eventi(gare, "weightlifting")
 
