@@ -584,8 +584,8 @@ def build_bmx(rows):
     return _eventi(gare, "bmx")
 
 
-# categorie IWF ricondotte a quelle in vigore dal 2025 (le vecchie 2018-2025 e quelle dei Mondiali 2026 alla più vicina)
-WL_CAT = {"Men": [60, 65, 71, 79, 88, 94, 110], "Women": [48, 53, 58, 63, 69, 77, 86]}
+# categorie IWF attualmente in uso (dai Mondiali 2026): le vecchie sono ricondotte alla più vicina
+WL_CAT = {"Men": [60, 65, 70, 75, 85, 95, 110], "Women": [49, 53, 57, 61, 69, 77, 86]}
 
 
 def wl_categoria(cat):
