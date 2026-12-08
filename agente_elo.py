@@ -521,6 +521,45 @@ def build_climbing(rows):
     return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
             "matches": [], "events": evl, "skipped": skipped}
 
+def nome_prova(disc, prova, n_prove):
+    """Nome breve e leggibile della prova (es. "2ª prova", "Grand Prix Freestyle"); vuoto se il torneo ha una sola prova."""
+    if n_prove < 2:
+        return ""
+    p = prova.lower()
+    if disc == "Dressage":
+        if "meggle" in p:
+            return "Grand Prix Special"
+        if "lindt" in p:
+            return "Grand Prix Freestyle"
+        if "tesch" in p:
+            return "Grand Prix · Nations Cup"
+        if "team" in p:
+            return "Finale a squadre"
+        if "freestyle" in p:
+            return "Grand Prix Freestyle"
+        if "special" in p:
+            return "Grand Prix Special"
+        if "nations cup" in p:
+            return "Nations Cup"
+        if "world cup" in p or "grand prix" in p or "qualifier" in p:
+            return "Grand Prix"
+        return re.sub(r"^\S+ · ", "", prova).split(" · ")[0][:40]
+    num = next((v for k, v in (("first", "1ª"), ("second", "2ª"), ("third", "3ª")) if k in p), None)
+    if num:
+        extra = (" · Finale individuale" if "individual final" in p
+                 else " · Finale a squadre" if "team final" in p else "")
+        return f"{num} prova{extra}"
+    if "nations" in p and ("cup" in p or "league" in p):
+        return "Nations Cup"
+    if "world cup" in p:
+        return "Coppa del Mondo"
+    if "grand prix" in p:
+        citta = next((c for k, c in (("lugano", "Lugano"), ("rotterdam", "Rotterdam"), ("saint-tropez", "Saint-Tropez"),
+                                     ("nice matin", "Saint-Tropez"), ("barcelona", "Barcellona")) if k in p), "")
+        return "Grand Prix" + (f" {citta}" if citta else "")
+    return re.sub(r"^\S+ · ", "", prova).split(" · ")[0][:40]
+
+
 def build_equestrian(rows):
     """Una gara = torneo + disciplina + prova (individuale o a squadre). Classifica = posizione;
     eliminati/ritirati/non classificati (EL, RT, RET, NC) a pari merito dopo i classificati;
@@ -567,7 +606,11 @@ def build_equestrian(rows):
     for c in comps.values():
         for k, (_, name, _) in c["res"].items():
             nomi[k][name] += 1
-    for (torneo, disc, tipo, prova), c in sorted(comps.items(), key=lambda x: x[1]["date"]):
+    n_prove = collections.Counter((t, d, tp) for (t, d, tp, _) in comps)
+    visti = {}
+    # stesso giorno: le prove nell'ordine del loro numero (S1, S2, S3 / D01, D02…)
+    ordine = lambda x: (x[1]["date"], re.sub(r"\d+", lambda m: m.group().zfill(5), x[0][3]))
+    for (torneo, disc, tipo, prova), c in sorted(comps.items(), key=ordine):
         res = sorted(c["res"].items(), key=lambda x: x[1][0])
         if len(res) < 2:
             continue
@@ -587,7 +630,12 @@ def build_equestrian(rows):
                 ent_list.append([nomi[k].most_common(1)[0][0], noc])
             rank = 1 + sum(1 for p in placed if p < val) if val < 10 ** 6 else len(placed) + 1
             out.append([ents[k], rank])
-        evl.append([c["date"], pools[pk], tourns[tk], out])
+        lab = nome_prova(disc, prova, n_prove[(torneo, disc, tipo)])
+        gia = visti.setdefault((torneo, disc, tipo), set())
+        if lab in gia and disc == "Dressage" and lab == "Grand Prix":
+            lab = "Grand Prix Freestyle"          # stesso concorso: la seconda prova di Coppa del Mondo è il Freestyle
+        gia.add(lab)
+        evl.append([c["date"], pools[pk], tourns[tk], out, lab])
     print(f"  equestrian: {len(evl)} gare, {len(ent_list)} cavalieri/squadre, scartati {skipped}")
     return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
             "matches": [], "events": evl, "skipped": skipped}
