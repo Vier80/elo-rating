@@ -34,6 +34,7 @@ DB = {
     "pentathlon":   "42bf48c9aad981fea45dd79973e6aad4",
     "equestrian":   "42ff48c9aad981a5ab64e84473821dd4",
     "bmx":          "430f48c9aad981518948e025219212eb",
+    "canoe":        "431f48c9aad9814d8ebdde155bcfc8dd",
     "weightlifting": "430f48c9aad981aca762e44bb3ca8c8e",
     "archery":      "42af48c9aad981d397fff87ba2cf51f3",
 }
@@ -185,6 +186,9 @@ def righe_incontri(sport, pages):
         elif sport == "climbing":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Turno"), g("Player"),
                  g("NOC"), g("ID WC"), g("Piazzamento"), g("Posizione turno"), "", "", ""]
+        elif sport == "canoe":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), g("Turno"), g("Atleta"),
+                 g("NOC"), g("ID ICF"), g("Piazzamento finale"), g("Stato"), "", "", ""]
         elif sport == "bmx":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), "", "", g("Corridore"),
                  g("NOC"), g("Data di nascita"), g("Posizione"), g("Stato"), "", "", ""]
@@ -568,6 +572,32 @@ def _eventi(gare, nome):
     print(f"  {nome}: {len(evl)} gare, {len(ent_list)} atleti")
     return {"pools": pool_l, "tournaments": tourn_l, "rounds": [], "athletes": ent_list,
             "matches": [], "events": evl}
+
+
+def build_canoe(rows):
+    """Una gara = torneo + specialità (K1, C1, Kayak Cross) + sesso; conta il piazzamento finale del torneo
+    (le righe sono una per turno: per ogni atleta prendo il piazzamento finale). Senza piazzamento = escluso.
+    Campi: 0 data, 1 torneo, 2 livello, 3 sesso, 4 specialità, 6 atleta, 7 noc, 8 id ICF, 9 piazzamento finale"""
+    id_by_name = {}
+    for f in rows:
+        if f[8].strip():
+            id_by_name.setdefault((f[7].strip(), _tok_nome(f[6])), f[8].strip())
+    gare, data_t, scart = collections.defaultdict(dict), {}, 0
+    for f in rows:
+        if not f[0] or not f[6].strip() or f[9] in ("", None):
+            scart += 1
+            continue
+        k = f[8].strip() or id_by_name.get((f[7].strip(), _tok_nome(f[6]))) or "nm:" + f[7].strip() + ":" + _tok_nome(f[6])
+        tk = (f[1].strip(), f[4], f[3])
+        data_t[tk] = max(data_t.get(tk, ""), f[0][:10])
+        p = int(float(f[9]))
+        old = gare[(tk, f[2].strip())].get(k)
+        if old is None or p < old[0]:
+            gare[(tk, f[2].strip())][k] = (p, f[6].strip(), f[7].strip())
+    pool = lambda spec, sex: f"{sex}'s {spec}" if spec != "Kayak Cross" else f"{sex}'s Kayak Cross"
+    ev = {(data_t[tk], pool(tk[1], tk[2]), tk[0], lvl, ""): res for (tk, lvl), res in gare.items()}
+    print(f"  canoe: righe senza piazzamento finale {scart}")
+    return _eventi(ev, "canoe")
 
 
 def build_bmx(rows):
@@ -1001,6 +1031,7 @@ def main():
                                 else build_pentathlon(rows) if sport == "pentathlon"
                                 else build_equestrian(rows) if sport == "equestrian"
                                 else build_bmx(rows) if sport == "bmx"
+                                else build_canoe(rows) if sport == "canoe"
                                 else build_weightlifting(rows) if sport == "weightlifting"
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
