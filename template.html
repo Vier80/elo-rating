@@ -140,7 +140,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <p id="weights"></p>
     <p>Sailing: ogni regata conta come un confronto con tutte le altre barche della classifica finale. Chi arriva davanti a una barca la "batte"; la variazione è la somma di vittorie meno attese su tutte le barche, divisa per il numero di avversari e moltiplicata per K × peso evento × 3. Nelle prime 3 regate di una barca il fattore è ×1,5. Escluse le barche mai partite.</p>
     <p>Shooting: ogni gara ISSF diventa una classifica (prima i finalisti nell'ordine della finale, poi gli altri secondo la qualificazione) e si calcola come la vela. Nelle prove a squadre miste la coppia conta come un'unica entità.</p>
-    <p>Picco: il rating più alto raggiunto, con mese e anno. Miglior posizione: la posizione più alta mai occupata nella classifica della categoria (contata solo dopo i primi 5 incontri o 2 gare dell'atleta e quando la categoria ha almeno 10 atleti, perché i primissimi risultati non regalino un 1° posto). Grafico: il rating nel tempo, con i mesi sull'asse; passando sopra con il mouse (o il dito) si vede ogni gara; il punto dorato è il picco. Scheda H2H: si sceglie un avversario e si vedono probabilità di vittoria, bilancio e tutti gli scontri diretti (o le gare in comune).</p>
+    <p>Picco: il rating più alto raggiunto, con mese e anno. Miglior posizione: la posizione più alta mai occupata nella classifica della categoria (contata solo dopo i primi 5 incontri o 2 gare dell'atleta e quando la categoria ha almeno 10 atleti, perché i primissimi risultati non regalino un 1° posto). Grafico: il rating nel tempo, con i mesi sull'asse; passando sopra con il mouse (o il dito) si vede ogni gara; il punto dorato è il picco: se è stato toccato a metà di una giornata di gara (per esempio dopo la semifinale, prima di perdere la finale) compare sopra la linea, unito da un tratteggio al rating di fine giornata. Scheda H2H: si sceglie un avversario e si vedono probabilità di vittoria, bilancio e tutti gli scontri diretti (o le gare in comune).</p>
     <p>Trend: il grafico mostra il rating negli ultimi 40 incontri (o gare); il colore dice com'è andato negli ultimi 10: verde se è salito, rosso se è sceso, grigio se è rimasto uguale.</p>
     <p>Canoe Slalom: una gara per torneo, specialità (K1, C1, Kayak Cross) e sesso; conta il piazzamento finale del torneo (chi esce in qualificazione o semifinale è classificato dietro ai finalisti, come nei risultati ufficiali). Si calcola come vela e tiro.</p>
     <p>BMX Racing: una gara per torneo e sesso (solo Elite); conta la posizione finale. Chi non arriva (DNF) o è retrocesso (REL) è a pari merito in fondo; non partiti e squalificati esclusi. Il corridore è riconosciuto da nome e data di nascita. Si calcola come vela e tiro.</p>
@@ -399,7 +399,7 @@ function chart(svg,all,s,months){
     const Wd=svg.clientWidth,H=svg.clientHeight,pl=40,pr=10,pt=14,pb=24;
     if(!Wd||h.length<2){svg.innerHTML=h.length<2?`<text x="10" y="20" font-size="12" fill="var(--mute)">Servono almeno 2 incontri per il grafico</text>`:"";return}
     const t0=ts(h[0].t),t1=Math.max(ts(h[h.length-1].t),t0+864e5);
-    const start=months?h[0].r-h[0].dl:1500,ys=[start,...h.map(p=>p.r)];
+    const start=months?h[0].r-h[0].dl:1500,ys=[start,...h.map(p=>p.mx??p.r)];
     let lo=Math.min(...ys),hi=Math.max(...ys);const padv=Math.max(15,(hi-lo)*.12);lo-=padv;hi+=padv;
     const X=t=>pl+(Wd-pl-pr)*(t-t0)/(t1-t0),Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
     // tacche orizzontali "tonde"
@@ -412,15 +412,17 @@ function chart(svg,all,s,months){
     const P=h.map(p=>[X(ts(p.t)),Y(p.r)]);
     // linea che unisce i giorni di gara
     let path=`M${X(t0).toFixed(1)},${Y(start).toFixed(1)}`;P.forEach(([x,y])=>{path+=` L${x.toFixed(1)},${y.toFixed(1)}`});
-    const pk=h.reduce((b,p,i)=>p.r>h[b].r?i:b,0);
+    // picco: il rating più alto toccato, anche a metà giornata (es. dopo la semifinale, prima di perdere la finale)
+    const pk=h.reduce((b,p,i)=>(p.mx??p.r)>(h[b].mx??h[b].r)?i:b,0),pkv=h[pk].mx??h[pk].r,pky=Y(pkv);
     svg.innerHTML=`${gy.map(v=>`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`).join("")}
     ${gx.map(t=>{const dd=new Date(t);return `<line x1="${X(t)}" x2="${X(t)}" y1="${pt}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${X(t)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="var(--mute)">${dd.getMonth()===0||gx[0]===t?MS[dd.getMonth()]+" "+String(dd.getFullYear()).slice(2):MS[dd.getMonth()]}</text>`}).join("")}
     ${1500>lo&&1500<hi?`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(1500)}" y2="${Y(1500)}" stroke="var(--mute)" stroke-dasharray="4 4" opacity=".6"/>`:""}
     <path d="${path} V${H-pb} H${X(t0)} Z" fill="var(--sp)" opacity=".10"/>
     <path d="${path}" fill="none" stroke="var(--sp)" stroke-width="2.2" stroke-linejoin="round"/>
     ${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="var(--paper)" stroke="var(--sp)" stroke-width="1.4"/>`).join("")}
-    <circle cx="${P[pk][0]}" cy="${P[pk][1]}" r="5" fill="#d4a017" stroke="var(--paper)" stroke-width="1.5"/>
-    <text x="${Math.min(Math.max(P[pk][0],pl+30),Wd-pr-30)}" y="${Math.max(P[pk][1]-9,11)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Picco ${Math.round(h[pk].r)}</text>
+    ${pky<P[pk][1]-1?`<line x1="${P[pk][0]}" x2="${P[pk][0]}" y1="${pky}" y2="${P[pk][1]}" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 2"/>`:""}
+    <circle cx="${P[pk][0]}" cy="${pky}" r="5" fill="#d4a017" stroke="var(--paper)" stroke-width="1.5"/>
+    <text x="${Math.min(Math.max(P[pk][0],pl+30),Wd-pr-30)}" y="${Math.max(pky-9,11)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Picco ${Math.round(pkv)}</text>
     <line id="cx" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" opacity="0" stroke-width="1"/>
     <circle id="cdot" r="5" fill="var(--sp)" opacity="0"/>
     <rect x="${pl}" y="0" width="${Wd-pl-pr}" height="${H}" fill="transparent" id="hit"/>`;
@@ -429,7 +431,7 @@ function chart(svg,all,s,months){
       let k=0,bd=1e9;P.forEach(([px],i)=>{const dd=Math.abs(px-x);if(dd<bd){bd=dd;k=i}});
       const [px,py]=P[k],p=h[k];cx.setAttribute("x1",px);cx.setAttribute("x2",px);cx.setAttribute("opacity",".35");cd.setAttribute("cx",px);cd.setAttribute("cy",py);cd.setAttribute("opacity","1");
       tip.style.display="block";tip.style.left=Math.min(Math.max(px,80),Wd-80)+"px";tip.style.top=py+"px";
-      tip.innerHTML=`<b>${Math.round(p.r)}</b> <span style="color:${p.dl>=0?"#5fd39a":"#ff8a8a"}">${p.dl>=0?"+":""}${Math.round(p.dl)}</span> · ${p.t.slice(8,10)}/${p.t.slice(5,7)}/${p.t.slice(0,4)}<br>${esc(p.lab)}`};
+      tip.innerHTML=`<b>${Math.round(p.r)}</b>${p.mx>p.r+0.5?` <span style="opacity:.8">(max del giorno ${Math.round(p.mx)})</span>`:""} <span style="color:${p.dl>=0?"#5fd39a":"#ff8a8a"}">${p.dl>=0?"+":""}${Math.round(p.dl)}</span> · ${p.t.slice(8,10)}/${p.t.slice(5,7)}/${p.t.slice(0,4)}<br>${esc(p.lab)}`};
     const hide=()=>{tip.style.display="none";cx.setAttribute("opacity","0");cd.setAttribute("opacity","0")};
     hit.onmousemove=show;hit.ontouchstart=hit.ontouchmove=e=>{show(e)};hit.onmouseleave=hide;hit.ontouchend=()=>setTimeout(hide,1800);
   };
@@ -479,8 +481,8 @@ function renderCard(){
   const V=EV(sport),pts=[];
   for(const [i,r,dl,pos,N] of s.hist){const e=V?d.events[i]:d.matches[i],last=pts[pts.length-1];
     const one=V?`${pos}° su ${N}${e[4]?" ("+e[4]+")":""}`:`${e[4]===s.a?"V":"S"} ${A[e[4]===s.a?e[5]:e[4]][0]}`;
-    if(last&&last.t===e[0]){last.r=r;last.dl+=dl;last.items.push(one)}
-    else pts.push({t:e[0],r,dl,tor:d.tournaments[e[2]][0],items:[one]})}
+    if(last&&last.t===e[0]){last.r=r;last.dl+=dl;last.mx=Math.max(last.mx,r);last.items.push(one)}
+    else pts.push({t:e[0],r,dl,mx:r,tor:d.tournaments[e[2]][0],items:[one]})}
   pts.forEach(p=>{p.lab=p.tor+(p.items.length>3?` · ${p.items.length} ${V?"prove":"incontri"}`+(V?"":` (${p.items.filter(x=>x[0]==="V").length}V-${p.items.filter(x=>x[0]==="S").length}S)`):" · "+p.items.join(", "))});
   $("rng").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;window.__rng=b.dataset.m;renderCard()};
   chart($("ch"),pts,s,+(window.__rng||0));
