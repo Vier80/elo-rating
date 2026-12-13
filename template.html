@@ -73,6 +73,7 @@ tr.ita td:nth-child(2){font-weight:600}
 .prov{color:var(--mute)}.prov:after{content:"*";font-size:.8em;vertical-align:super}.m1{display:block;font:600 11px Barlow,sans-serif;line-height:1.1}.m1.z{color:var(--mute);font-weight:400}.stato{width:100%;font-size:14px;border-collapse:collapse}.stato td,.stato th{padding:5px 6px;vertical-align:top;border-top:1px solid var(--line)}.stato .old{color:var(--dn);font-weight:600}.kreset{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:0 4px}
 .pd{display:block;font-size:11px;line-height:1.1;color:var(--mute);font-weight:400}
 .big b small{display:block;font:500 12px Barlow,sans-serif;color:var(--mute)}
+.share{float:right;border:1px solid var(--line);background:var(--paper);border-radius:8px;font:600 13px Barlow;padding:6px 10px;cursor:pointer;color:var(--ink);min-height:34px}.altro{font-size:13px;margin-top:6px;color:var(--mute)}.altro button{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:2px 4px;text-decoration:underline}
 .ctabs{display:flex;gap:4px;margin:12px 0 4px;border-bottom:2px solid var(--line)}.ctab{border:0;background:none;font:700 17px "Barlow Condensed";color:var(--mute);padding:8px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:40px}.ctab[aria-selected=true]{color:var(--sp);border-color:var(--sp)}
 .h2hl{list-style:none;margin:10px 0 0;padding:0;font-size:14px}.h2hl li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.h2hl .w{font-weight:700}.h2hl .mid{text-align:center;font:700 15px "Barlow Condensed";white-space:nowrap}.h2hl small{display:block;color:var(--mute);font-size:12px}.h2hl .r2{text-align:right}
 .h2hs{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font:800 28px "Barlow Condensed"}.h2hs span{font:500 13px Barlow;color:var(--mute)}
@@ -141,6 +142,8 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <summary>Come è calcolato il rating</summary>
     <p>Ogni atleta (o coppia, nel doppio del badminton) parte da 1500 in ciascuna categoria: specialità per il badminton, arma e sesso per la scherma, categoria di peso per judo e lotta. Gli incontri sono elaborati in ordine di data e turno; dopo ogni incontro il vincitore guadagna e lo sconfitto perde K × peso torneo × (1 − probabilità attesa). La probabilità attesa è 1 / (1 + 10<sup>(Rb − Ra)/400</sup>). K vale 48 (32 nel tiro con l'arco); nei primi 8 incontri di un atleta è raddoppiato (×1,5 nel tiro con l'arco) perché il rating si assesti prima: fino ad allora il rating è <b>provvisorio</b> e in classifica compare in grigio con l'asterisco.</p>
     <p>Come sono stati scelti K e gli altri valori: è stato rifatto il calcolo da capo, incontro per incontro, controllando ogni volta quanto il rating prevedeva bene il risultato dell'incontro successivo (sul 60% più recente dei dati). Per ogni sport sono stati provati diversi valori di K, del moltiplicatore iniziale e dell'importanza dei pesi torneo, e sono stati tenuti quelli che prevedono meglio. I pesi torneo cambiano poco le previsioni e sono rimasti quelli di prima.</p>
+    <p>Cambio di categoria di peso (judo, lotta, boxe, taekwondo, pesi): chi passa a un'altra categoria dello stesso sesso (e stile, nella lotta) non riparte da 1500 ma da 1500 più i 3/4 del vantaggio (o dello svantaggio) che aveva nell'ultima categoria in cui ha gareggiato. Esempio: 1700 nei -66 kg → parte da 1650 nei -73 kg. Anche questa scelta è stata verificata sui dati: migliora le previsioni in tutti e quattro gli sport a incontri. Nella scheda dell'atleta si vede da dove arriva e le altre categorie in cui ha un rating.</p>
+    <p>Link diretto: aprendo un atleta, l'indirizzo della pagina diventa il suo; il pulsante Condividi lo manda (WhatsApp, Messaggi…) o lo copia.</p>
     <p>Solo attivi: nasconde chi non ha gareggiato negli ultimi 12 mesi; la posizione in classifica è calcolata tra gli attivi. Sotto l'ELO, la variazione rispetto a 30 giorni fa (▲ / ▼; "nuovo" se l'atleta ha esordito nell'ultimo mese).</p>
     <p id="weights"></p>
     <p>Sailing: ogni regata conta come un confronto con tutte le altre barche della classifica finale. Chi arriva davanti a una barca la "batte"; la variazione è la somma di vittorie meno attese su tutte le barche, divisa per il numero di avversari e moltiplicata per K × peso evento × 3, con K = 64 (32 per equitazione e BMX). Nelle prime 3 regate di una barca il fattore è ×2 (×1,5 per equitazione e BMX) e il rating è provvisorio. Vale anche per gli altri sport a classifica (tiro, arrampicata, pentathlon, canoa, pesi, equitazione, BMX). Escluse le barche mai partite.</p>
@@ -171,8 +174,8 @@ const SHOOT={"Carabina 10m":"10m Air Rifle","Carabina 50m 3 posizioni":"50m Rifl
 const GEN={M:"Men's",F:"Women's",X:"Mixed"};
 const ISO={"AFG":"af","ALB":"al","ALG":"dz","AND":"ad","ANG":"ao","ANT":"ag","ARG":"ar","ARM":"am","ARU":"aw","ASA":"as","AUS":"au","AUT":"at","AZE":"az","BAH":"bs","BAN":"bd","BAR":"bb","BDI":"bi","BEL":"be","BEN":"bj","BER":"bm","BHU":"bt","BIH":"ba","BLR":"by","BOL":"bo","BOT":"bw","BRA":"br","BRN":"bh","BUL":"bg","BUR":"bf","CAF":"cf","CAM":"kh","CAN":"ca","CAY":"ky","CGO":"cg","CHA":"td","CHI":"cl","CHN":"cn","CIV":"ci","CMR":"cm","COD":"cd","COL":"co","COM":"km","CPV":"cv","CRC":"cr","CRO":"hr","CUB":"cu","CUW":"cw","CYP":"cy","CZE":"cz","DEN":"dk","DJI":"dj","DMA":"dm","DOM":"do","ECU":"ec","EGY":"eg","ENG":"gb-eng","ESA":"sv","ESP":"es","EST":"ee","ETH":"et","FIJ":"fj","FIN":"fi","FRA":"fr","FRO":"fo","GAB":"ga","GAM":"gm","GBR":"gb","GBS":"gw","GEO":"ge","GER":"de","GGY":"gg","GHA":"gh","GIB":"gi","GLP":"gp","GRE":"gr","GUA":"gt","GUI":"gn","GUM":"gu","GUY":"gy","HAI":"ht","HKG":"hk","HON":"hn","HUN":"hu","INA":"id","IND":"in","IRI":"ir","IRL":"ie","IRQ":"iq","ISL":"is","ISR":"il","ISV":"vi","ITA":"it","IVB":"vg","JAM":"jm","JEY":"je","JOR":"jo","JPN":"jp","KAZ":"kz","KEN":"ke","KGZ":"kg","KIR":"ki","KOR":"kr","KOS":"xk","KSA":"sa","KUW":"kw","LAO":"la","LAT":"lv","LBA":"ly","LBN":"lb","LCA":"lc","LES":"ls","LIE":"li","LTU":"lt","LUX":"lu","MAC":"mo","MAD":"mg","MAR":"ma","MAS":"my","MAW":"mw","MDA":"md","MDV":"mv","MEX":"mx","MGL":"mn","MKD":"mk","MLI":"ml","MLT":"mt","MNE":"me","MON":"mc","MOZ":"mz","MRI":"mu","MTN":"mr","MTQ":"mq","MYA":"mm","NAM":"na","NCA":"ni","NCL":"nc","NED":"nl","NEP":"np","NGR":"ng","NIG":"ne","NIR":"gb-nir","NIU":"nu","NOR":"no","NRU":"nr","NZL":"nz","OMA":"om","PAK":"pk","PAN":"pa","PAR":"py","PER":"pe","PHI":"ph","PLE":"ps","PNG":"pg","POL":"pl","POR":"pt","PRK":"kp","PUR":"pr","PYF":"pf","QAT":"qa","ROU":"ro","RSA":"za","RUS":"ru","RWA":"rw","SAM":"ws","SCO":"gb-sct","SEN":"sn","SEY":"sc","SGP":"sg","SLE":"sl","SLO":"si","SMR":"sm","SOL":"sb","SRB":"rs","SRI":"lk","STP":"st","SUD":"sd","SUI":"ch","SUR":"sr","SVK":"sk","SWE":"se","SWZ":"sz","SXM":"sx","SYR":"sy","TAN":"tz","TGA":"to","THA":"th","TJK":"tj","TKM":"tm","TLS":"tl","TOG":"tg","TPE":"tw","TTO":"tt","TUN":"tn","TUR":"tr","TUV":"tv","UAE":"ae","UGA":"ug","UKR":"ua","URU":"uy","USA":"us","UZB":"uz","VAN":"vu","VEN":"ve","VIE":"vn","WAL":"gb-wls","YEM":"ye","ZAM":"zm","ZIM":"zw"};
 const flag=noc=>String(noc||"").split("/").map(c=>ISO[c.trim()]).filter(Boolean).map(i=>`<img class="flag" src="https://flagcdn.com/w40/${i}.png" alt="" loading="lazy" onerror="this.remove()">`).join("");
-function spark(h){
-  const all=[1500,...h.map(x=>x[1])],v=all.slice(-40);if(v.length<3)return"";
+function spark(h,r0=1500){
+  const all=[r0,...h.map(x=>x[1])],v=all.slice(-40);if(v.length<3)return"";
   const d10=all[all.length-1]-all[Math.max(0,all.length-11)];  // colore: andamento negli ultimi 10 incontri/gare
   const mn=Math.min(...v),mx=Math.max(...v),sp=mx-mn||1,W=80,H=24;
   const pts=v.map((y,i)=>(i*(W-4)/(v.length-1)+2).toFixed(1)+","+(H-3-(y-mn)/sp*(H-6)).toFixed(1));
@@ -211,6 +214,17 @@ const KCFG={archery:[32,1.5],equestrian:[32,1.5],bmx:[32,1.5]};
 const kDef=sp=>(KCFG[sp]||[EV(sp)?64:48])[0],kBoost=sp=>(KCFG[sp]||[0,2])[1],NB=sp=>EV(sp)?3:8;
 let KU={};   // K cambiato a mano, per sport
 const kOf=sp=>KU[sp]??kDef(sp);
+// cambio di categoria di peso: si parte da 1500 + 3/4 del vantaggio (o svantaggio) che si aveva nella categoria precedente
+const CARRY=new Set(["judo","wrestling","boxing","taekwondo","weightlifting"]),CARRY_F=.75;
+const famOf=n=>n.replace(/\s*[-+]?\d+\s*kg$/,"");
+function seeder(sp){
+  if(!CARRY.has(sp))return null;
+  const P=DATA.sports[sp].pools.map(famOf),byA=new Map();
+  return {add(s){(byA.get(s.a)||byA.set(s.a,[]).get(s.a)).push(s)},
+    from(p,a){let src=null;for(const o of byA.get(a)||[])if(o.p!==p&&P[o.p]===P[p]&&o.n>0&&(!src||o.last>src.last))src=o;return src}}}
+function seed(sd,s){
+  if(sd){const src=sd.from(s.p,s.a);if(src){s.r=s.r0=s.old=s.m1=1500+CARRY_F*(src.r-1500);s.from={p:src.p,r:src.r}}sd.add(s)}
+  return s}
 const REF=()=>(DATA.generated||"").slice(0,10)||new Date().toISOString().slice(0,10);
 const dAgo=(dt,g)=>new Date(new Date(dt).getTime()-g*864e5).toISOString().slice(0,10);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -224,7 +238,8 @@ function computeEvents(sp){
   const cut=now?new Date(new Date(now).getTime()-90*864e5).toISOString().slice(0,10):"";
   const y1=now?new Date(new Date(now).getTime()-365*864e5).toISOString().slice(0,10):"";
   const K=kOf(sp),B=kBoost(sp),c30=dAgo(REF(),30);
-  const get=(p,a)=>{const key=p+":"+a;let s=R.get(key);if(!s){s={a,p,r:1500,peak:1500,peakDt:"",n:0,w:0,l:0,best:999,last:"",first:"",hist:[],old:1500,m1:1500,bt:null,btAll:null,br:null,brDt:""};R.set(key,s)}return s};
+  const sd=seeder(sp);
+  const get=(p,a)=>{const key=p+":"+a;let s=R.get(key);if(!s){s=seed(sd,{a,p,r:1500,r0:1500,peak:1500,peakDt:"",n:0,w:0,l:0,best:999,last:"",first:"",hist:[],old:1500,m1:1500,bt:null,btAll:null,br:null,brDt:""});R.set(key,s)}return s};
   E.forEach(([dt,p,t,res],i)=>{
     for(const [a,,tot] of res)if(tot){const s=get(p,a);s.btAll=Math.max(s.btAll||0,tot);if(dt>=y1)s.bt=Math.max(s.bt||0,tot)}
     const S=res.map(([a,pos])=>[get(p,a),pos]),pre=S.map(([s])=>s.r),N=S.length,lw=w[d.tournaments[t][1]]??1;
@@ -278,7 +293,8 @@ function compute(sp){
   const d=DATA.sports[sp],w=W[sp],R=new Map(),now=d.matches.length?d.matches[d.matches.length-1][0]:"";
   const cut=now?new Date(new Date(now).getTime()-90*864e5).toISOString().slice(0,10):"";
   const K=kOf(sp),B=kBoost(sp),c30=dAgo(REF(),30);
-  const get=(p,a)=>{const key=p+":"+a;let s=R.get(key);if(!s){s={a,p,r:1500,peak:1500,peakDt:"",n:0,w:0,l:0,last:"",first:"",hist:[],old:1500,m1:1500,br:null,brDt:""};R.set(key,s)}return s};
+  const sd=seeder(sp);
+  const get=(p,a)=>{const key=p+":"+a;let s=R.get(key);if(!s){s=seed(sd,{a,p,r:1500,r0:1500,peak:1500,peakDt:"",n:0,w:0,l:0,last:"",first:"",hist:[],old:1500,m1:1500,br:null,brDt:""});R.set(key,s)}return s};
   d.matches.forEach((m,i)=>{
     const [dt,p,t,,wi,li]=m,a=get(p,wi),b=get(p,li);
     const lw=w[d.tournaments[t][1]]??1;
@@ -398,7 +414,7 @@ function renderTable(){
     $("more").hidden=L.length<=shown;return}
   $("tb").innerHTML=L.slice(0,shown).map(s=>{
     const [nm,noc]=A[s.a],dl=Math.round(s.r-s.old);
-    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span>${m1(s)}</td><td class="tr">${spark(s.hist)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pd">${mese(s.peakDt)}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
+    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span>${m1(s)}</td><td class="tr">${spark(s.hist,s.r0)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pd">${mese(s.peakDt)}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
   $("more").hidden=L.length<=shown;
   const np=L.slice(0,shown).some(prov);$("leg").hidden=!np;
   $("leg").textContent=`* Rating provvisorio: meno di ${NB(sport)} ${EV(sport)?"gare":"incontri"}, ancora poco affidabile.`;
@@ -435,7 +451,7 @@ function chart(svg,all,s,months){
     const Wd=svg.clientWidth,H=svg.clientHeight,pl=40,pr=10,pt=14,pb=24;
     if(!Wd||h.length<2){svg.innerHTML=h.length<2?`<text x="10" y="20" font-size="12" fill="var(--mute)">Servono almeno 2 incontri per il grafico</text>`:"";return}
     const n=h.length;
-    const start=months?h[0].r-h[0].dl:1500,ys=[start,...h.map(p=>p.r)];
+    const start=months?h[0].r-h[0].dl:(s.r0||1500),ys=[start,...h.map(p=>p.r)];
     let lo=Math.min(...ys),hi=Math.max(...ys);const padv=Math.max(15,(hi-lo)*.12);lo-=padv;hi+=padv;
     const X=i=>pl+8+(Wd-pl-pr-12)*(i+1)/n,Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
     // tacche orizzontali "tonde"
@@ -474,7 +490,7 @@ function chart(svg,all,s,months){
 function renderCard(){
   const d=DATA.sports[sport],c=calc();
   const s=sel!=null&&c.R.get(pool+":"+sel);
-  if(!s){$("card").innerHTML='<p class="empty">Seleziona un atleta dalla classifica.</p>';return}
+  if(!s){$("card").innerHTML='<p class="empty">Seleziona un atleta dalla classifica.</p>';setHash();return}
   if(sport==="tennis"){
     const A=d.athletes,[nm,noc]=A[s.a],f=v=>v==null?"–":Math.round(v),rk=c.byPool[pool].indexOf(s)+1;
     const opts=c.byPool[pool].filter(x=>x.a!==s.a).map(x=>`<option value="${x.a}" ${x.a===cmp?"selected":""}>${esc(A[x.a][0])} · ${f(x.r)}</option>`).join("");
@@ -485,6 +501,7 @@ function renderCard(){
     <div class="big"><div>ELO<b class="sp">${f(s.r)}</b></div><div>Posizione<b>${rk}°</b></div><div>Picco<b>${f(s.peak)}</b></div><div>Rank ${esc(fullPool(sport,d.pools[pool]))}<b>${s.tr??"–"}</b></div></div>
     <div class="big"><div>Cemento<b>${f(s.surf.h)}</b></div><div>Terra<b>${f(s.surf.c)}</b></div><div>Erba<b>${f(s.surf.e)}</b></div></div>
     <p class="note">Picco raggiunto nel ${esc(s.pm||"–")}. Valori calcolati da Tennis Abstract: niente storico incontri, quindi niente grafico.</p>`;
+    setHash();
     $("vs").onchange=e=>{cmp=e.target.value===""?null:+e.target.value;renderProb()};
     $("surf").onchange=e=>{window.__surf=e.target.value;renderProb()};
     renderProb();return;
@@ -497,7 +514,11 @@ function renderCard(){
     return `<li><span class="res ${won?"up":"dn"}">${won?"V":"S"}</span><span>${esc(o[0])}<span class="noc">${esc(o[1])}</span><small>${esc(d.tournaments[m[2]][0])} · ${esc(d.rounds[m[3]])} · ${esc(m[6])}</small></span><span class="${dl>0?"up":"dn"} num">${dl>0?"+":""}${Math.round(dl)}</span></li>`}).join("");
   const opts=c.byPool[pool].filter(x=>x.a!==s.a&&x.n>=1).slice(0,300).map(x=>`<option value="${x.a}" ${x.a===cmp?"selected":""}>${esc(A[x.a][0])} (${esc(A[x.a][1])}) · ${Math.round(x.r)}</option>`).join("");
   const H=window.__ctab==="h";
-  $("card").innerHTML=`<h2>${flag(noc)}${esc(nm)}</h2><div class="note">${esc(noc)} · ${esc(fullPool(sport,d.pools[pool]))}</div>
+  const lab=q=>esc((($("pools").querySelector(`[data-p="${q}"]`)||{}).textContent)||fullPool(sport,d.pools[q]));
+  const altre=d.pools.map((_,q)=>c.R.get(q+":"+s.a)).filter(o=>o&&o.p!==pool&&o.n>0).sort((x,y)=>y.last.localeCompare(x.last));
+  $("card").innerHTML=`<button class="share" id="share" type="button">Condividi</button><h2>${flag(noc)}${esc(nm)}</h2><div class="note">${esc(noc)} · ${esc(fullPool(sport,d.pools[pool]))}</div>
+  ${s.from?`<div class="altro">Prima di gareggiare qui aveva ELO ${Math.round(s.from.r)} nei ${lab(s.from.p)}: per questo in questa categoria è partito da ${Math.round(s.r0)} invece che da 1500.</div>`:""}
+  ${altre.length?`<div class="altro">Anche in: ${altre.map(o=>`<button data-go="${o.p}">${lab(o.p)}</button> ${Math.round(o.r)}`).join(" · ")}</div>`:""}
   <div class="ctabs" role="tablist"><button class="ctab" role="tab" data-t="p" aria-selected="${!H}">Profilo</button><button class="ctab" role="tab" data-t="h" aria-selected="${H}">H2H</button></div>
   ${H?`<div class="h2h" style="border-top:0;margin-top:4px"><h3>Scontri diretti con…</h3>
   <select id="vs" aria-label="Avversario" style="width:100%"><option value="">Scegli un avversario…</option>${opts}</select><div id="prob"><p class="note">Scegli un avversario per vedere probabilità di vittoria, bilancio e tutti gli scontri diretti.</p></div></div>`:`
@@ -508,6 +529,9 @@ function renderCard(){
   <ul class="ml${window.__all?" all":""}">${last}</ul>
   ${s.hist.length>10?`<button class="more" id="allm">${window.__all?"Mostra solo gli ultimi 10":"Mostra tutti ("+s.hist.length+")"}</button>`:""}`}`;
   document.querySelectorAll(".ctab").forEach(b=>b.onclick=()=>{window.__ctab=b.dataset.t;renderCard()});
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{pool=+b.dataset.go;cmp=null;shown=50;renderTabs();renderTable();renderCard()});
+  $("share").onclick=()=>shareLink(nm);
+  setHash();
   if(H){$("vs").onchange=e=>{cmp=e.target.value===""?null:+e.target.value;renderProb()};if(cmp!=null)renderProb();return}
   if($("allm"))$("allm").onclick=()=>{window.__all=!window.__all;renderCard()};
   // un punto per ogni incontro (o gara, negli sport a classifica)
@@ -545,6 +569,26 @@ function renderProb(){
   ${tot?`<ul class="ml h2hl">${L.join("")}</ul>`:`<p class="note">${V?"Nessuna "+VOC[sport].ev.replace(/e$/,"a")+" in comune":"Nessuno scontro diretto"} nei dati.</p>`}`;
 }
 
+// ---- link diretto: #sport/categoria/atleta~NOC
+function setHash(){
+  const d=DATA.sports[sport];if(!d)return;
+  const a=sel!=null?d.athletes[sel]:null,h="#"+[sport,d.pools[pool]||"",a?a[0]+"~"+a[1]:""].map(encodeURIComponent).join("/").replace(/\/+$/,"");
+  if(location.hash!==h)try{history.replaceState(null,"",h)}catch(e){}
+}
+function readHash(){
+  const [sp,pn,an]=location.hash.slice(1).split("/").map(x=>{try{return decodeURIComponent(x)}catch(e){return ""}});
+  if(!(sp in SPORTS)||!DATA.sports[sp])return false;
+  sport=sp;const d=DATA.sports[sp],q=d.pools.indexOf(pn);pool=q>=0?q:firstPool(sp);sel=cmp=null;window.__ctab="p";
+  if(an){const [nm,noc]=an.split("~"),c=calc();
+    const i=d.athletes.findIndex((x,i)=>x[0]===nm&&(noc==null||x[1]===noc)&&c.R.get(pool+":"+i));
+    if(i>=0){sel=i;$("att").checked=$("att").checked&&isAct(c.R.get(pool+":"+i));$("minm").value="1"}}
+  return true}
+function shareLink(nm){
+  const url=location.href;
+  if(navigator.share)navigator.share({title:nm+" · ELO Rating",url}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>{$("share").textContent="Link copiato ✓";setTimeout(()=>{const b=$("share");if(b)b.textContent="Condividi"},1800)});
+  else prompt("Copia il link:",url)}
+addEventListener("hashchange",()=>{if(DATA&&readHash()){all();$("card").scrollIntoView({behavior:"smooth"})}});
 function recalc(){CALC={}}   // ogni sport si calcola solo quando lo apri
 function all(){renderTabs();syncK();renderTable();renderCard()}
 function syncK(){const T=sport==="tennis";$("lk").hidden=T;$("latt").hidden=T;if(T)return;
@@ -577,7 +621,10 @@ const boot=j=>{
     for(const sp of Object.values(DATA.sports))for(const a of sp.athletes||[])if(a[0]===a[1]&&ISO[a[1]]&&!ISO[a[1]].includes("-"))a[0]=RN.of(ISO[a[1]].toUpperCase())||a[0];}catch(e){}
   const has=s=>DATA.sports[s]&&(DATA.sports[s].matches.length||DATA.sports[s].events?.length||DATA.sports[s].players?.length);
   if(!has(sport))sport=Object.keys(SPORTS).find(has)||sport;
-  pool=firstPool(sport);recalc();all();renderStato();
+  pool=firstPool(sport);recalc();
+  const hs=location.hash.length>1&&readHash();
+  all();renderStato();
+  if(hs&&sel!=null&&innerWidth<900)setTimeout(()=>$("card").scrollIntoView(),50);
 };
 try{boot(JSON.parse(document.getElementById("elo-data").textContent))}
 catch(e){$("meta").textContent="Impossibile caricare i dati: "+e.message}
