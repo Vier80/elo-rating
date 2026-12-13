@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELO Previsioni</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="ELO Previsioni">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sports-desk scoreboard, clinical and fast to read.
+   IDEA: the federation ranking ladder printed on a results board.
+   PICTURE: live leaderboard + the selected athlete's rating curve.
+   COLOUR and TYPE: one committed sport colour per tab (mint, steel, red, green) on white / deep night; Barlow Condensed numbers.
+   LAYOUT: title + sport tabs, pool chips, leaderboard left, athlete card right; stacks under 900px. */
+:root{color-scheme:light;--bg:#f1ede3;--ink:#2b2a26;--mute:#6f6a5d;--line:#dbd3c1;--card:#e9e3d4;--paper:#f8f5ee;--sp:#c94a4a;--spl:light-dark(#fbe9e9,#3a1d1f);--up:light-dark(#1d7a4a,#5fd39a);--dn:light-dark(#b23a3a,#ff8a8a)}
+body[data-sport=badminton]{--sp:light-dark(#139a7a,#4fd1ad);--spl:light-dark(#e2f6f0,#123a31)}
+body[data-sport=scherma]{--sp:light-dark(#2f5d9e,#7fa8e6);--spl:light-dark(#e6edf8,#18273d)}
+body[data-sport=judo]{--sp:light-dark(#c94a4a,#f08a8a);--spl:light-dark(#fbe9e9,#3a1d1f)}
+body[data-sport=tennistavolo]{--sp:light-dark(#6a3fa0,#b99be6);--spl:light-dark(#efe8f8,#2a1d3d)}
+body[data-sport=squash]{--sp:light-dark(#c8620f,#f5a35c);--spl:light-dark(#fcecdd,#3a2414)}
+body[data-sport=tennis]{--sp:light-dark(#5f7d00,#bcd94a);--spl:light-dark(#f0f6dc,#25300c)}
+body[data-sport=canoe]{--sp:light-dark(#2f6f8f,#8cc7e3);--spl:light-dark(#e3eff5,#14283a)}
+body[data-sport=bmx]{--sp:light-dark(#c2410c,#fb9a5f);--spl:light-dark(#fdebe0,#3a1d0e)}
+body[data-sport=weightlifting]{--sp:light-dark(#4b5563,#b6bfcc);--spl:light-dark(#edeff2,#22262c)}
+body[data-sport=equestrian]{--sp:light-dark(#7a4a24,#e0b48c);--spl:light-dark(#f4e9de,#33220f)}
+body[data-sport=archery]{--sp:light-dark(#b0233a,#f29aa8);--spl:light-dark(#fbe6ea,#3a1219)}
+body[data-sport=pentathlon]{--sp:light-dark(#0f7c8c,#7fd3de);--spl:light-dark(#e1f3f5,#10333a)}
+body[data-sport=climbing]{--sp:light-dark(#b4531a,#f2a46a);--spl:light-dark(#fbeadf,#3a2214)}
+body[data-sport=taekwondo]{--sp:light-dark(#a3247a,#e98fcb);--spl:light-dark(#f8e6f1,#3a1530)}
+body[data-sport=boxing]{--sp:light-dark(#3b4252,#aab4c8);--spl:light-dark(#eceff4,#1f242d)}
+body[data-sport=shooting]{--sp:light-dark(#8a6d1f,#e0c46c);--spl:light-dark(#f6f0dd,#332a10)}
+body[data-sport=vela]{--sp:light-dark(#0b6fa8,#6cc4f0);--spl:light-dark(#e3f1fa,#10283a)}
+body[data-sport=wrestling]{--sp:light-dark(#3f7d2c,#8fd174);--spl:light-dark(#e9f4e4,#1d3316)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num,.tab{font-family:"Barlow Condensed",Barlow,sans-serif}
+header{background:var(--sp);color:#fff;padding:22px max(4vw,16px) 0}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.logo{height:40px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.foot{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:flex;justify-content:flex-end}.foot .logo{height:48px}
+@media(max-width:600px){.logo{height:30px}.foot .logo{height:36px}}
+header .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;max-width:1240px;margin:auto}
+h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:800;letter-spacing:.01em}
+.meta{font-size:14px;opacity:.9}
+.tabs{display:flex;gap:4px;max-width:1240px;margin:16px auto 0;overflow-x:auto}
+.tab{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:700;padding:10px 18px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer}
+.tab[aria-selected=true]{background:var(--bg);color:var(--sp)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sp);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:18px max(4vw,16px) 48px}
+.chips{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.chiprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rowlab{font:700 16px "Barlow Condensed";color:var(--sp);width:96px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Barlow,sans-serif;padding:8px 12px;min-height:40px;border-radius:20px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sp);border-color:var(--sp);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px;font-size:15px}
+input[type=search],select{font:16px Barlow,sans-serif;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+input[type=search]{flex:1 1 220px}
+label.t{display:flex;align-items:center;gap:6px;white-space:nowrap}
+input[type=range]{accent-color:var(--sp);width:110px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px Barlow,sans-serif;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right;white-space:nowrap}
+.num{font-size:19px;font-weight:700}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+tr.sel{background:var(--spl)!important}
+tr.ita td:nth-child(2){font-weight:600}
+.noc{font:600 12px Barlow,sans-serif;color:var(--mute);margin-left:6px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.prova{font-weight:600;color:var(--sp)}
+.prov{color:var(--mute)}.prov:after{content:"*";font-size:.8em;vertical-align:super}.m1{display:block;font:600 11px Barlow,sans-serif;line-height:1.1}.m1.z{color:var(--mute);font-weight:400}.stato{width:100%;font-size:14px;border-collapse:collapse}.stato td,.stato th{padding:5px 6px;vertical-align:top;border-top:1px solid var(--line)}.stato .old{color:var(--dn);font-weight:600}.kreset{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:0 4px}
+.pd{display:block;font-size:11px;line-height:1.1;color:var(--mute);font-weight:400}
+.big b small{display:block;font:500 12px Barlow,sans-serif;color:var(--mute)}
+.share{float:right;border:1px solid var(--line);background:var(--paper);border-radius:8px;font:600 13px Barlow;padding:6px 10px;cursor:pointer;color:var(--ink);min-height:34px}.altro{font-size:13px;margin-top:6px;color:var(--mute)}.altro button{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:2px 4px;text-decoration:underline}
+.ctabs{display:flex;gap:4px;margin:12px 0 4px;border-bottom:2px solid var(--line)}.ctab{border:0;background:none;font:700 17px "Barlow Condensed";color:var(--mute);padding:8px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:40px}.ctab[aria-selected=true]{color:var(--sp);border-color:var(--sp)}
+.h2hl{list-style:none;margin:10px 0 0;padding:0;font-size:14px}.h2hl li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.h2hl .w{font-weight:700}.h2hl .mid{text-align:center;font:700 15px "Barlow Condensed";white-space:nowrap}.h2hl small{display:block;color:var(--mute);font-size:12px}.h2hl .r2{text-align:right}
+.h2hs{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font:800 28px "Barlow Condensed"}.h2hs span{font:500 13px Barlow;color:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;padding:6px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}.tip b{font-size:14px}
+.rng{display:flex;gap:4px;justify-content:flex-end;margin-top:6px}.rng button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 12px Barlow;padding:3px 9px;border-radius:12px;cursor:pointer;min-height:28px}.rng button[aria-pressed=true]{background:var(--sp);color:#fff;border-color:var(--sp)}
+.rf{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px}.rf h3{margin:0 0 2px;font-size:17px}.rf .sub{font-size:13px;color:var(--mute);margin:0 0 10px}.rf .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}@media(max-width:600px){.rf .cols{grid-template-columns:1fr}}.rf h4{margin:4px 0;font-size:14px}.rf ol{list-style:none;margin:0;padding:0}.rf li{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px;min-height:36px}.rf li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rf li .d{font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}.rf li .e{color:var(--mute);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}.rf li:hover{background:var(--spl)}
+.dup{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 14px}.dup summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.dup p{font-size:14px;color:var(--mute);margin:6px 0 10px}.dup .pr{border-top:1px solid var(--line);padding:10px 0;font-size:14px}.dup .pr b{font-weight:600}.dup .why{color:var(--mute);font-size:13px}.dup code{display:block;font:12.5px ui-monospace,Menlo,monospace;background:var(--card);border-radius:6px;padding:5px 8px;margin-top:5px;user-select:all;word-break:break-all}
+.flag{width:20px;height:14px;object-fit:cover;vertical-align:-1px;margin-right:7px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.flag+.flag{margin-left:-4px}
+td.tr{padding:2px 6px;width:84px}.spark{display:block;width:80px;height:24px}.spark polyline{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+h2 .flag{width:30px;height:21px;vertical-align:0}
+.more{margin:12px 0;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Barlow;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.card{background:var(--card);border-radius:14px;padding:18px;position:sticky;top:12px}
+@media(max-width:900px){.card{position:static}}
+.card h2{margin:0;font-size:30px;line-height:1.05}
+.big{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 6px}
+.big div{font-size:13px;color:var(--mute)}.big b{display:block;font:800 30px "Barlow Condensed";color:var(--ink)}
+.big b.sp{color:var(--sp)}
+.fig{position:relative;height:240px;margin:8px 0 4px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ml{list-style:none;margin:0;padding:0;font-size:14px}.ml.all{max-height:560px;overflow-y:auto}.mlh{margin:6px 0 4px;font-size:16px}
+.ml li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.ml .res{font:700 15px "Barlow Condensed";min-width:20px}
+.ml small{color:var(--mute);display:block}
+.h2h{margin:14px 0 12px;padding:12px 0 14px;border-block:2px solid var(--line)}
+.h2h h3{margin:0 0 8px;font-size:17px}
+.h2hrec{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin:12px 0 6px;font-size:13px;color:var(--mute)}.h2hrec>div{min-width:0;overflow:hidden;text-overflow:ellipsis}.h2hrec>div:last-child{text-align:right}.h2hrec b{display:block;font:800 30px "Barlow Condensed";line-height:1}.h2hrec .mid{text-align:center}.h2hrec .mid b{color:var(--ink)}.h2hl{max-height:260px;overflow-y:auto;margin-top:6px}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;font:700 16px "Barlow Condensed";color:#fff;margin-top:10px}
+.bar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.bar .a{background:var(--sp)}.bar .b{background:#6b7a80;justify-content:flex-end}
+.empty{color:var(--mute);padding:30px 0}
+details{margin-top:28px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.chiprow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.chiprow::-webkit-scrollbar{display:none}.chip{flex:none;font-size:14px;padding:6px 10px;min-height:36px}.rowlab{width:auto;min-width:52px;flex:none;font-size:15px;margin-right:2px}table{font-size:13px}td,th{padding-left:4px;padding-right:4px}td.tr{width:46px;padding:2px}.spark{width:44px}.flag{width:16px;height:11px;margin-right:5px}.hide-s{display:none}.num{font-size:17px}}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;font:600 14px Barlow,sans-serif;padding:8px 14px;min-height:38px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sp);color:#fff}
+.sum{background:var(--card);border-radius:14px;padding:16px 18px;margin-bottom:22px}
+.sum .big{gap:10px 34px}.sum .big b small{display:block}
+.sum h2{margin:0 0 2px;font-size:22px}
+.cal{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+.cal li{display:grid;grid-template-columns:76px minmax(0,1fr) 70px;gap:8px;align-items:center;padding:5px 0}
+.cal .bk{position:relative;height:16px;background:var(--paper);border-radius:4px;overflow:hidden}
+.cal .bk i{position:absolute;inset:0 auto 0 0;background:var(--sp);opacity:.75}
+.cal .bk u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.tor{border-top:1px solid var(--line)}
+.tor>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 4px;cursor:pointer;list-style:none;min-height:44px}
+.tor>summary::-webkit-details-marker{display:none}
+.tor>summary:hover{background:var(--spl)}
+.tor .tn{font-weight:600}.tor .tm{font-size:13px;color:var(--mute)}
+.tor .ts{text-align:right;font:700 17px "Barlow Condensed";white-space:nowrap}.tor .ts small{display:block;font:500 12px Barlow;color:var(--mute)}
+.vera{display:inline-block;background:var(--sp);color:#fff;font:700 11px Barlow;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.catb{margin:4px 0 14px;padding-left:4px}
+.catb h4{margin:10px 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.catb h4 span{font-weight:500;color:var(--mute);font-size:13px}
+.catb table{font-size:14px}.catb td{padding:5px 6px}
+.catb tr.win td{background:var(--spl)}
+.med{font-size:16px}
+.prov{color:var(--mute)}.prov:after{content:"*";font-size:.8em;vertical-align:super}
+.ups li{grid-template-columns:auto minmax(0,1fr) auto}
+.pct{font:800 18px "Barlow Condensed";color:var(--sp)}
+</style>
+</head>
+<body data-sport="judo">
+<header>
+  <div class="row"><div class="brand"><h1>ELO Previsioni</h1><img class="logo" src="logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.remove()"></div><span class="meta" id="meta">Caricamento dati…</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+<main>
+  <div class="filters">
+    <div class="seg" id="fmaj" role="group" aria-label="Eventi"><button data-v="0" aria-pressed="true">Tutti gli eventi</button><button data-v="1" aria-pressed="false">Solo grandi eventi</button></div>
+    <div class="seg" id="fper" role="group" aria-label="Periodo"><button data-v="0" aria-pressed="true">Tutto lo storico</button><button data-v="1" aria-pressed="false">Solo previsioni vere</button></div>
+  </div>
+  <section class="sum" id="sum"></section>
+  <div class="grid">
+    <section aria-label="Tornei"><h3 style="margin:0 0 6px">Tornei <span class="noc" id="ntor"></span></h3><div id="tors"></div><button class="more" id="more" hidden>Mostra altri</button></section>
+    <aside class="card" style="position:static"><h3 style="margin:0">Le sorprese più grandi</h3><p class="note" style="margin:2px 0 8px">Incontri vinti da chi, alla vigilia, aveva meno probabilità</p><ul class="ml ups" id="ups"></ul></aside>
+  </div>
+  <details>
+    <summary>Come funzionano le previsioni</summary>
+    <p>Per ogni torneo l'app "congela" il rating ELO di ogni atleta alla vigilia, cioè com'era prima del suo primo incontro (o della gara) in quel torneo, calcolato con le stesse regole dell'app ELO Rating. Con quei rating stabilisce chi era favorito in ogni incontro e la classifica dei favoriti di ogni categoria, poi confronta con quello che è successo davvero.</p>
+    <p><b>Incontri vinti dal favorito</b>: quante volte ha vinto chi aveva il rating più alto alla vigilia (negli sport a classifica: quante volte, presi due atleti qualsiasi della stessa gara, è arrivato davanti quello con il rating più alto). <b>Vincitore = 1° favorito</b> e <b>tra i primi 3</b>: in quante categorie il vincitore era il primo, o tra i primi tre, della lista dei favoriti. <b>Medaglie indovinate</b>: se in una categoria ci sono 4 medagliati, si guardano i primi 4 favoriti e si conta quanti sono andati davvero a medaglia.</p>
+    <p><b>Affidabilità</b>: gli incontri sono raggruppati per quanto era favorito il favorito (50–60%, 60–70%…). Se le previsioni sono buone, chi era dato al 70–80% vince circa 3 volte su 4: la barra colorata è quanto ha vinto davvero, la riga nera quanto era previsto.</p>
+    <p><b>Previsioni vere</b>: K, moltiplicatori e regole dell'ELO sono stati scelti il 13/12/2026 guardando i risultati fino a quel giorno, quindi sui tornei precedenti le previsioni sono un po' favorite. I tornei iniziati dopo quella data (segnati "previsione vera") sono una prova pulita: il modello non li aveva mai visti.</p>
+    <p><b>Grandi eventi</b>: solo i tornei con peso 1,2 o più (Olimpiadi, Mondiali, finali di Coppa del Mondo, World Masters, WTT Finals, Grand Prix Final, Finale Coppa del Mondo di equitazione…), cioè quelli più simili ai Giochi. Il tennis non c'è perché il suo ELO viene da Tennis Abstract.</p>
+    <p>Medaglie: negli sport a incontri l'oro è il vincitore della finale, l'argento lo sconfitto, il bronzo chi vince la finale per il 3° posto (o, dove non c'è, chi perde in semifinale). Le categorie in cui la finale non è riconoscibile nei dati (alcuni tornei di boxe) contano solo per gli incontri. Asterisco = rating provvisorio alla vigilia.</p>
+  </details>
+</main>
+<footer class="foot"><img class="logo" src="logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.parentNode.remove()"></footer>
+<script type="application/json" id="elo-data">__DATA__</script>
+<script>
+{
+__ELO_CORE__
+const TUNED="2026-12-13",MAJ=1.2;
+const FIN=/^(final|finale|final 1-2|gold|finals)$/i,BRZ=/bronze|final 3-5|final 3-4|finale 3° posto/i,SF=/^(semi|semi final|semi-final|semifinale|1\/2 final)$/i;
+const PRED={};let fMaj=false,fVera=false,nTor=30;
+const pc=(a,b)=>b?Math.round(100*a/b)+"%":"–";
+const dI=x=>`${x.slice(8,10)}/${x.slice(5,7)}/${x.slice(0,4)}`;
+function prepare(sp){
+  if(PRED[sp])return PRED[sp];
+  const d=DATA.sports[sp],V=EV(sp),TT=new Map();
+  const tor=(t,dt)=>{let o=TT.get(t);if(!o){o={t,name:d.tournaments[t][0],lvl:d.tournaments[t][1],w:(W[sp]||{})[d.tournaments[t][1]]??1,from:dt,to:dt,cats:new Map()};TT.set(t,o)}
+    if(dt<o.from)o.from=dt;if(dt>o.to)o.to=dt;return o};
+  HOOK=V?(s_,i,S,pre)=>{const e=d.events[i],o=tor(e[2],e[0]);
+      o.cats.set("e"+i,{p:e[1],lab:e[4]||"",ev:true,part:S.map(([s,pos],x)=>({a:s.a,r0:pre[x],n0:s.n,pos})),M:[]})}
+    :(s_,i,a,b)=>{const m=d.matches[i],o=tor(m[2],m[0]);let c=o.cats.get(m[1]);
+      if(!c){c={p:m[1],lab:"",part:new Map(),M:[]};o.cats.set(m[1],c)}
+      for(const s of [a,b])if(!c.part.has(s.a))c.part.set(s.a,{a:s.a,r0:s.r,n0:s.n,out:"",pos:0});
+      const fa=c.part.get(a.a).r0,fb=c.part.get(b.a).r0,rd=(d.rounds[m[3]]||"").trim();
+      c.M.push({i,w:a.a,l:b.a,pw:1/(1+10**((fb-fa)/400)),rd,dt:m[0],sc:m[6]||""});c.part.get(b.a).out=rd;c.part.get(a.a).won=rd};
+  try{compute(sp)}finally{HOOK=null}
+  const T=[...TT.values()];
+  for(const o of T){
+    for(const c of o.cats.values()){
+      let P=c.ev?c.part:[...c.part.values()];
+      P.sort((x,y)=>y.r0-x.r0);P.forEach((x,k)=>x.fav=k+1);c.part=P;c.med=null;
+      if(c.ev){c.med=P.filter(x=>x.pos>=1&&x.pos<=3);if(!c.med.length)c.med=null}
+      else{
+        const fin=c.M.filter(x=>FIN.test(x.rd));
+        if(fin.length){const f=fin[fin.length-1],by=new Map(P.map(x=>[x.a,x]));by.get(f.w).pos=1;by.get(f.l).pos=2;
+          let br=c.M.filter(x=>BRZ.test(x.rd)).map(x=>x.w);if(!br.length)br=c.M.filter(x=>SF.test(x.rd)).map(x=>x.l);
+          for(const a of br)if(by.get(a)&&!by.get(a).pos)by.get(a).pos=3;c.med=P.filter(x=>x.pos)}
+      }
+      c.N=P.length;
+    }
+  }
+  T.sort((x,y)=>y.from.localeCompare(x.from)||x.name.localeCompare(y.name));
+  return PRED[sp]=T;
+}
+const keep=o=>(!fMaj||o.w>=MAJ)&&(!fVera||o.from>TUNED);
+function stats(T){
+  const S={n:0,fw:0,ll:0,pairs:0,pw:0,cats:0,top1:0,top3:0,mh:0,mt:0,bins:[0,1,2,3,4].map(k=>({lo:50+10*k,n:0,w:0,p:0})),ups:[]};
+  for(const o of T){if(!keep(o))continue;
+    for(const c of o.cats.values()){
+      if(c.N<4)continue;
+      if(c.ev){const P=c.part;for(let x=0;x<P.length;x++)for(let y=x+1;y<P.length;y++){const A=P[x],B=P[y];if(!A.pos||!B.pos||A.pos===B.pos||A.r0===B.r0)continue;S.pairs++;if(A.pos<B.pos)S.pw++}}
+      for(const m of c.M){if(m.pw===.5)continue;const f=Math.max(m.pw,1-m.pw),won=m.pw>.5;S.n++;if(won)S.fw++;S.ll-=Math.log(m.pw);
+        const b=S.bins[Math.min(4,Math.floor((f*100-50)/10))];b.n++;b.p+=f;if(won)b.w++;
+        if(m.pw<.5)S.ups.push({m,o,c})}
+      if(c.med){const g=c.part.find(x=>x.pos===1);S.cats++;if(g){if(g.fav===1)S.top1++;if(g.fav<=3)S.top3++}
+        const M=c.med.length;S.mt+=M;S.mh+=c.med.filter(x=>x.fav<=M).length}
+    }}
+  S.ups.sort((a,b)=>a.m.pw-b.m.pw);S.ups=S.ups.slice(0,12);
+  return S;
+}
+function nm(a){const A=DATA.sports[sport].athletes[a]||["?",""];return `${flag(A[1])}${esc(A[0])}<span class="noc">${esc(A[1])}</span>`}
+function catName(c){return esc(fullPool(sport,DATA.sports[sport].pools[c.p]))+(c.lab?" · "+esc(c.lab):"")}
+function render(){
+  document.body.dataset.sport=sport;
+  $("tabs").innerHTML=Object.entries(SPORTS).filter(([k])=>k!=="tennis"&&has(k)).map(([k,v])=>`<button class="tab" role="tab" aria-selected="${k===sport}" data-s="${k}">${v}</button>`).join("");
+  const T=prepare(sport),S=stats(T),V=EV(sport),L=T.filter(keep);
+  $("meta").textContent=`Previsioni ELO alla vigilia di ogni torneo · dati del ${dI(REF())}`;
+  const cal=S.bins.filter(b=>b.n).map(b=>`<li><span>${b.lo}–${b.lo+10}%</span><span class="bk" title="previsto ${Math.round(100*b.p/b.n)}%, reale ${Math.round(100*b.w/b.n)}%"><i style="width:${100*b.w/b.n}%"></i><u style="left:${100*b.p/b.n}%"></u></span><span class="r"><b>${pc(b.w,b.n)}</b> <span class="noc">(${b.n})</span></span></li>`).join("");
+  $("sum").innerHTML=!L.length?`<p class="empty">${fVera?"Nessun torneo dopo il "+dI(TUNED)+" per questo sport: le previsioni vere compariranno con i prossimi tornei.":"Nessun torneo con questi filtri."}</p>`:
+  `<h2>${SPORTS[sport]}: quanto ci prende l'ELO</h2><p class="note" style="margin-top:0">${L.length} tornei${fMaj?" (solo grandi eventi)":""}${fVera?" · solo previsioni vere, dopo il "+dI(TUNED):""}</p>
+  <div class="big">
+  ${V?`<div>Confronti vinti dal favorito<b class="sp">${pc(S.pw,S.pairs)}</b><small>${S.pairs.toLocaleString("it-IT")} coppie di atleti</small></div>`:`<div>Incontri vinti dal favorito<b class="sp">${pc(S.fw,S.n)}</b><small>${S.n.toLocaleString("it-IT")} incontri</small></div>`}
+  <div>Vincitore = 1° favorito<b>${pc(S.top1,S.cats)}</b><small>${S.top1} su ${S.cats} ${V?"gare":"categorie"}</small></div>
+  <div>Vincitore tra i primi 3<b>${pc(S.top3,S.cats)}</b><small>${S.top3} su ${S.cats}</small></div>
+  <div>Medaglie indovinate<b>${pc(S.mh,S.mt)}</b><small>${S.mh} su ${S.mt} medagliati</small></div></div>
+  ${cal?`<h3 style="font-size:15px;margin:12px 0 0">Affidabilità: il favorito era dato al… <span class="noc">barra = vinto davvero · riga = previsto</span></h3><ul class="cal">${cal}</ul>`:""}`;
+  $("ups").innerHTML=S.ups.map(({m,o,c})=>`<li><span class="pct">${Math.round(m.pw*100)}%</span><span>${nm(m.w)} batte ${nm(m.l)}<small>${esc(o.name)} · ${catName(c)} · ${esc(m.rd)}${m.sc?" · "+esc(m.sc):""} · ${dI(m.dt)}</small></span><span></span></li>`).join("")||'<li class="note">'+(V?"Negli sport a classifica le sorprese si vedono nel dettaglio di ogni gara.":"Nessun incontro con questi filtri.")+'</li>';
+  $("ntor").textContent=L.length;
+  $("tors").innerHTML=L.slice(0,nTor).map((o,k)=>{
+    let n=0,fw=0,mh=0,mt=0;for(const c of o.cats.values()){if(c.N<4)continue;for(const m of c.M)if(m.pw!==.5){n++;if(m.pw>.5)fw++}if(c.med){mt+=c.med.length;mh+=c.med.filter(x=>x.fav<=c.med.length).length}}
+    return `<details class="tor" data-k="${k}"><summary><span><span class="tn">${esc(o.name)}</span>${o.from>TUNED?'<span class="vera">previsione vera</span>':""}<span class="tm" style="display:block">${dI(o.from)}${o.to!==o.from?" – "+dI(o.to):""} · ${esc(o.lvl)} · ${[...o.cats.values()].filter(c=>c.N>=4).length} ${V?"gare":"categorie"}</span></span>
+    <span class="ts">${mt?`${mh}/${mt}<small>medaglie indovinate</small>`:n?`${pc(fw,n)}<small>favorito vince</small>`:""}</span></summary><div class="catb"></div></details>`}).join("");
+  $("more").hidden=L.length<=nTor;
+}
+function renderTor(el){
+  const o=prepare(sport).filter(keep)[+el.dataset.k],box=el.querySelector(".catb");if(!o||box.dataset.ok)return;box.dataset.ok=1;
+  const V=EV(sport),rows=poolRows(sport).flat(),cats=[...o.cats.values()].filter(c=>c.N>=4).sort((x,y)=>rows.indexOf(x.p)-rows.indexOf(y.p)||x.lab.localeCompare(y.lab));
+  const MED={1:"🥇",2:"🥈",3:"🥉"};
+  box.innerHTML=cats.map(c=>{
+    const nb=NB(sport),top=c.part.slice(0,5),g=c.part.find(x=>x.pos===1);if(g&&g.fav>5)top.push(g);
+    const res=x=>MED[x.pos]?`<span class="med">${MED[x.pos]}</span>`:V?`${x.pos}°`:x.out&&BRZ.test(x.out)?"5°":x.out?`fuori: ${esc(x.out)}`:x.won?"–":"–";
+    let n=0,fw=0;for(const m of c.M)if(m.pw!==.5){n++;if(m.pw>.5)fw++}
+    return `<h4>${catName(c)} <span>${c.N} ${V?VOC[sport].ent:"atleti"}${n?` · favorito vince ${pc(fw,n)}`:""}${c.med?` · medaglie ${c.med.filter(x=>x.fav<=c.med.length).length}/${c.med.length}`:""}</span></h4>
+    <table><thead><tr><th class="r">Fav.</th><th>Atleta</th><th class="r">ELO vigilia</th><th class="r">Risultato</th></tr></thead><tbody>${top.map(x=>`<tr class="${x.pos===1?"win":""}"><td class="r">${x.fav}°</td><td>${nm(x.a)}</td><td class="r"><span class="${x.n0<nb?"prov":""}">${Math.round(x.r0)}</span></td><td class="r">${res(x)}</td></tr>`).join("")}</tbody></table>`}).join("")||'<p class="note">Nessuna categoria con almeno 4 atleti.</p>';
+}
+const has=s=>DATA.sports[s]&&(DATA.sports[s].matches?.length||DATA.sports[s].events?.length);
+$("tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;sport=b.dataset.s;nTor=30;try{localStorage.setItem("prev-sport",sport)}catch(x){};render()};
+const seg=(id,f)=>$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));f(b.dataset.v==="1");nTor=30;render()};
+seg("fmaj",v=>fMaj=v);seg("fper",v=>fVera=v);
+$("more").onclick=()=>{nTor+=30;render()};
+$("tors").addEventListener("toggle",e=>{if(e.target.open)renderTor(e.target)},true);
+try{
+  DATA=JSON.parse($("elo-data").textContent);
+  try{const RN=new Intl.DisplayNames(["en"],{type:"region"});for(const sp of Object.values(DATA.sports))for(const a of sp.athletes||[])if(a[0]===a[1]&&ISO[a[1]]&&!ISO[a[1]].includes("-"))a[0]=RN.of(ISO[a[1]].toUpperCase())||a[0];}catch(e){}
+  let s0="judo";try{s0=localStorage.getItem("prev-sport")||s0}catch(e){}
+  sport=has(s0)&&s0!=="tennis"?s0:Object.keys(SPORTS).find(k=>k!=="tennis"&&has(k));
+  render();
+}catch(e){$("meta").textContent="Impossibile caricare i dati: "+e.message;console.error(e)}
+}
+</script>
+</body>
+</html>

@@ -168,6 +168,8 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 <script type="application/json" id="elo-data">__DATA__</script>
 <script>
 {
+//<<CORE (questa parte è condivisa con previsioni.html: l'agente la copia lì)
+let HOOK=null;
 const SPORTS={archery:"Archery",badminton:"Badminton",bmx:"BMX Racing",boxing:"Boxing",canoe:"Canoe Slalom",equestrian:"Equestrian",scherma:"Fencing",judo:"Judo",pentathlon:"Modern Pentathlon",vela:"Sailing",shooting:"Shooting",climbing:"Sport Climbing",squash:"Squash",tennistavolo:"Table Tennis",taekwondo:"Taekwondo",tennis:"Tennis",weightlifting:"Weightlifting",wrestling:"Wrestling"};
 const ARMA={Fioretto:"Foil",Spada:"Épée",Sciabola:"Sabre"};
 const SHOOT={"Carabina 10m":"10m Air Rifle","Carabina 50m 3 posizioni":"50m Rifle 3 Positions","Pistola 10m":"10m Air Pistol","Pistola 25m automatica":"25m Rapid Fire Pistol","Pistola 25m":"25m Pistol","Trap":"Trap","Skeet":"Skeet"};
@@ -243,6 +245,7 @@ function computeEvents(sp){
   E.forEach(([dt,p,t,res],i)=>{
     for(const [a,,tot] of res)if(tot){const s=get(p,a);s.btAll=Math.max(s.btAll||0,tot);if(dt>=y1)s.bt=Math.max(s.bt||0,tot)}
     const S=res.map(([a,pos])=>[get(p,a),pos]),pre=S.map(([s])=>s.r),N=S.length,lw=w[d.tournaments[t][1]]??1;
+    if(HOOK)HOOK(sp,i,S,pre);
     S.forEach(([s,pos],x)=>{
       let sum=0;
       for(let y=0;y<N;y++){if(y===x)continue;const e=1/(1+10**((pre[y]-pre[x])/400));const o=S[y][1];sum+=(pos<o?1:pos===o?.5:0)-e}
@@ -301,6 +304,7 @@ function compute(sp){
     const ea=1/(1+10**((b.r-a.r)/400));
     const ka=K*lw*(a.n<8?B:1),kb=K*lw*(b.n<8?B:1);
     if(dt<cut){a.old=a.r;b.old=b.r}
+    if(HOOK)HOOK(sp,i,a,b,ea);
     const da=ka*(1-ea),db=-kb*(1-ea);
     a.r+=da;b.r+=db;a.n++;b.n++;a.w++;b.l++;a.last=b.last=dt;if(!a.first)a.first=dt;if(!b.first)b.first=dt;
     if(dt<cut){a.old=a.r;b.old=b.r}if(dt<c30){a.m1=a.r;b.m1=b.r}
@@ -384,6 +388,7 @@ function poolRows(sp){
   return rows.filter(r=>r.length);
 }
 const firstPool=sp=>(poolRows(sp)[0]||[0])[0];
+//CORE>>
 const isAct=s=>sport==="tennis"||s.last>=dAgo(REF(),365);
 const elig=s=>s.n>=+$("minm").value&&(!$("att").checked||isAct(s));
 const prov=s=>sport!=="tennis"&&s.n<NB(sport);

@@ -1,7 +1,8 @@
 """Agente ELO Rating
 Legge i risultati dai database Notion degli agenti (badminton, judo, lotta, scherma, squash,
 tennistavolo, vela), scarica le classifiche ELO del tennis da Tennis Abstract, calcola i dati
-e rigenera index.html (l'app ELO Rating) a partire da template.html.
+e rigenera index.html (l'app ELO Rating) a partire da template.html,
+più previsioni.html (l'app ELO Previsioni) da template_previsioni.html.
 
 Uso:  python agente_elo.py           -> aggiornamento completo (serve NOTION_TOKEN)
       python agente_elo.py --prova   -> legge Notion ma NON scrive index.html
@@ -1058,6 +1059,24 @@ def main():
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(tpl.replace("__DATA__", data))
     print(f"index.html aggiornato ({os.path.getsize('index.html') // 1024} KB)")
+    scrivi_previsioni(tpl, data)
+
+
+def scrivi_previsioni(tpl, data):
+    """Genera previsioni.html (app ELO Previsioni) da template_previsioni.html,
+    copiandoci il motore ELO di template.html (tra //<<CORE e //CORE>>) così i due calcoli restano identici."""
+    if not os.path.exists("template_previsioni.html"):
+        print("template_previsioni.html assente: previsioni.html non generato.")
+        return
+    i, j = tpl.find("//<<CORE"), tpl.find("//CORE>>")
+    if i < 0 or j < i:
+        print("ATTENZIONE: template.html senza i segni //<<CORE e //CORE>>: previsioni.html non aggiornato.")
+        return
+    core = tpl[i:j]
+    t2 = open("template_previsioni.html", encoding="utf-8").read()
+    with open("previsioni.html", "w", encoding="utf-8") as f:
+        f.write(t2.replace("__ELO_CORE__", core).replace("__DATA__", data))
+    print(f"previsioni.html aggiornato ({os.path.getsize('previsioni.html') // 1024} KB)")
 
 
 if __name__ == "__main__":
