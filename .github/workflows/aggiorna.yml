@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# un solo aggiornamento alla volta: se ne parte un altro, aspetta che finisca il precedente
+concurrency:
+  group: aggiorna-elo
+  cancel-in-progress: false
+
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
@@ -25,4 +30,8 @@ jobs:
           git config user.name "agente-elo"
           git config user.email "agente-elo@users.noreply.github.com"
           git add index.html tennis_atp.csv tennis_wta.csv
-          git diff --cached --quiet && echo "Nessuna novità" || (git commit -m "Aggiornamento ELO $(date +%F)" && git push)
+          if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
+          git commit -m "Aggiornamento ELO $(date +%F)"
+          # se nel frattempo è stato caricato un file (es. template.html), lo recupera prima di pubblicare
+          git pull --rebase -X theirs origin main
+          git push
