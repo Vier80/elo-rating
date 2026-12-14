@@ -422,8 +422,17 @@ function champs(sp){
   for(const [k,x] of (V?d.events:d.matches||[]).entries()){const T=d.tournaments[x[2]];if(!T||!WC.test(T[1])||NOWC.test(T[0]))continue;
     const key=x[2]+":"+x[1];let g=G.get(key);if(!g)G.set(key,g={t:x[2],p:x[1],to:"",L:[]});g.L.push(x);if(x[0]>g.to)g.to=x[0]}
   for(const g of G.values()){let a=null;
-    if(V){const last=g.L.filter(e=>e[0]===g.to),e=last.find(e=>/final/i.test(e[4]||""))||last[last.length-1],w=e[3].find(r=>r[1]===1);a=w?w[0]:null}
-    else{const f=g.L.filter(m=>FINR.test((d.rounds[m[3]]||"").trim())),ok=g.L.filter(m=>!BRZR.test(d.rounds[m[3]]||""));const m=f.length?f[f.length-1]:ok[ok.length-1];a=m?m[4]:null}
+    if(V){const last=g.L.filter(e=>e[0]===g.to),fin=last.filter(e=>/final/i.test(e[4]||"")),e=fin.find(e=>/individual/i.test(e[4]))||fin[fin.length-1]||last[last.length-1],w=e[3].find(r=>r[1]===1);a=w?w[0]:null}
+    else{
+      // il campione è il vincitore della finale; se i turni non hanno nome (boxe), è l'unico atleta rimasto imbattuto.
+      // Se il Mondiale è ancora in corso (finale non ancora disputata, più imbattuti) non cambia nulla: resta il campione precedente.
+      const f=g.L.filter(m=>FINR.test((d.rounds[m[3]]||"").trim()));
+      if(f.length)a=f[f.length-1][4];
+      else{const W=new Map(),Ls=new Set(),LD=new Map();let c=null;
+        for(const m of g.L){if(!Ls.has(m[5])&&!Ls.has(m[4]))c=m[4];W.set(m[4],(W.get(m[4])||0)+1);Ls.add(m[5]);LD.set(m[4],m[0])}
+        // accettato solo se è l'unico imbattuto ancora in gara: un altro imbattuto con un incontro nello stesso giorno
+        // vuol dire che la finale non c'è ancora (chi si è ritirato prima ha l'ultimo incontro in un giorno precedente)
+        if(c!=null&&!Ls.has(c)&&W.get(c)>=2&&[...W.keys()].every(x=>x===c||Ls.has(x)||LD.get(x)<LD.get(c)))a=c}}
     if(a!=null)(out[g.p]||(out[g.p]=[])).push({a,dt:g.to,t:d.tournaments[g.t][0]})}
   for(const k in out)out[k].sort((x,y)=>x.dt.localeCompare(y.dt));
   return CHAMPS[sp]=out}
