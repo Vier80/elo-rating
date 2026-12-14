@@ -57,13 +57,15 @@ input[type=search],select{font:16px Barlow,sans-serif;padding:9px 12px;min-heigh
 input[type=search]{flex:1 1 220px}
 label.t{display:flex;align-items:center;gap:6px;white-space:nowrap}
 input[type=range]{accent-color:var(--sp);width:110px}
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.grid{display:block}
+.tools[hidden],#lista[hidden],#vcard[hidden]{display:none!important}
+.back{border:1px solid var(--line);background:var(--paper);border-radius:20px;font:600 15px Barlow,sans-serif;padding:8px 16px;min-height:40px;cursor:pointer;color:var(--ink);margin-bottom:12px}.back:hover{background:var(--spl)}
+.mv{width:34px;padding-left:0!important;padding-right:2px!important;font:600 13px Barlow,sans-serif;white-space:nowrap}.mv .z{color:var(--mute);font-weight:400;font-size:11px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{font:600 13px Barlow,sans-serif;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
 td{padding:3px 8px;border-bottom:1px solid var(--line);line-height:1.25}
-.hide-m{display:none}
-@media(min-width:1200px){#tb td:nth-child(2){white-space:nowrap}#tb .nmw{display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}#tb td{padding-left:6px;padding-right:6px}}
+@media(min-width:900px){#tb td:nth-child(3){white-space:nowrap}}
 #tb tr:nth-child(even){background:rgba(90,70,30,.055)}
 thead th{background:rgba(90,70,30,.08)}
 #tb td.tr{padding:1px 6px}
@@ -93,7 +95,7 @@ tr.ita td:nth-child(2){font-weight:600}
 td.tr{padding:2px 6px;width:84px}.spark{display:block;width:80px;height:24px}.spark polyline{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 h2 .flag{width:30px;height:21px;vertical-align:0}
 .more{margin:12px 0;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Barlow;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
-.card{background:var(--card);border-radius:14px;padding:18px;position:sticky;top:12px}
+.card{background:var(--card);border-radius:14px;padding:18px 22px}
 @media(max-width:900px){.card{position:static}}
 .card h2{margin:0;font-size:30px;line-height:1.05}
 .big{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 6px}
@@ -135,10 +137,10 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <label class="t" id="lk">K <input type="range" id="k" min="16" max="96" step="8" value="48"><span id="kv" class="num">48</span><button class="kreset" id="kr" type="button" hidden title="Torna al valore consigliato">↺</button></label>
   </div>
   <div class="grid">
-    <section aria-label="Classifica">
+    <section aria-label="Classifica" id="lista">
       <p id="atd" hidden></p>
       <div class="scroll"><table>
-        <thead id="th"><tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr></thead>
+        <thead id="th"><tr><th class="r">#</th><th class="mv" title="Posizioni guadagnate o perse rispetto a 30 giorni prima">↑↓</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr></thead>
         <tbody id="tb"></tbody>
       </table></div>
       <button class="more" id="more" hidden>Mostra altri</button>
@@ -146,7 +148,8 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
       <section class="rf" id="rf" hidden></section>
       <details class="dup" id="dup" hidden></details>
     </section>
-    <aside class="card" id="card"><p class="empty">Seleziona un atleta dalla classifica.</p></aside>
+    <div id="vcard" hidden><button class="back" id="back" type="button">← Torna alla classifica</button>
+    <aside class="card" id="card"></aside></div>
   </div>
   <details>
     <summary>Come è calcolato il rating</summary>
@@ -156,7 +159,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <p>Link diretto: aprendo un atleta, l'indirizzo della pagina diventa il suo; il pulsante Condividi lo manda (WhatsApp, Messaggi…) o lo copia.</p>
     <p>Classifica al: scegli una data del passato e la classifica viene ricostruita com'era quel giorno (ELO, variazioni, trend, picco fino ad allora, atleti attivi nei 12 mesi precedenti). La scheda dell'atleta resta quella di oggi. Per la settimana basta scegliere un giorno qualsiasi di quella settimana.</p>
     <p>👑 Campione del mondo in carica: il vincitore dell'ultimo Campionato del Mondo di quella categoria presente nei dati (per la boxe il Mondiale di World Boxing, la federazione riconosciuta dal CIO). Nella classifica a una data passata la corona va a chi era campione quel giorno.</p>
-    <p>Solo attivi: nasconde chi non ha gareggiato negli ultimi 12 mesi; la posizione in classifica è calcolata tra gli attivi. Sotto l'ELO, la variazione rispetto a 30 giorni fa (▲ / ▼; "nuovo" se l'atleta ha esordito nell'ultimo mese).</p>
+    <p>Solo attivi: nasconde chi non ha gareggiato negli ultimi 12 mesi; la posizione in classifica è calcolata tra gli attivi. Colonna ↑↓: posizioni guadagnate (↑ verde) o perse (↓ rossa) rispetto alla classifica di 30 giorni prima, con gli stessi filtri ("nuovo" se allora non era in classifica; al posto delle frecce, la 👑 del campione del mondo). Colonna 1 mese: la variazione dell'ELO rispetto a 30 giorni fa (▲ / ▼; "nuovo" se l'atleta ha esordito nell'ultimo mese).</p>
     <p id="weights"></p>
     <p>Sailing: ogni regata conta come un confronto con tutte le altre barche della classifica finale. Chi arriva davanti a una barca la "batte"; la variazione è la somma di vittorie meno attese su tutte le barche, divisa per il numero di avversari e moltiplicata per K × peso evento × 3, con K = 64 (32 per equitazione e BMX). Nelle prime 3 regate di una barca il fattore è ×2 (×1,5 per equitazione e BMX) e il rating è provvisorio. Vale anche per gli altri sport a classifica (tiro, arrampicata, pentathlon, canoa, pesi, equitazione, BMX). Escluse le barche mai partite.</p>
     <p>Shooting: ogni gara ISSF diventa una classifica (prima i finalisti nell'ordine della finale, poi gli altri secondo la qualificazione) e si calcola come la vela. Nelle prove a squadre miste la coppia conta come un'unica entità.</p>
@@ -352,7 +355,7 @@ function renderTabs(){
   $("pools").innerHTML=poolRows(sport).map(r=>`<div class="chiprow">${head(r)}${r.map(chip).join("")}</div>`).join("")||'<span class="empty">Nessun dato caricato per questo sport.</span>';
   document.body.dataset.sport=sport;
   const T=sport==="tennis";
-  $("th").innerHTML=T?'<tr><th class="r">#</th><th>Giocatore</th><th class="r">ELO</th><th class="r">Cemento</th><th class="r">Terra</th><th class="r">Erba</th><th class="r hide-s">Picco</th><th class="r hide-s">Rank '+esc(fullPool(sport,d.pools[pool]))+'</th></tr>':`<tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th>${sport==="weightlifting"?'<th class="r" title="Miglior Totale negli ultimi 12 mesi">Totale 12m</th>':""}<th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr>`;
+  $("th").innerHTML=T?'<tr><th class="r">#</th><th>Giocatore</th><th class="r">ELO</th><th class="r">Cemento</th><th class="r">Terra</th><th class="r">Erba</th><th class="r hide-s">Picco</th><th class="r hide-s">Rank '+esc(fullPool(sport,d.pools[pool]))+'</th></tr>':`<tr><th class="r">#</th><th class="mv" title="Posizioni guadagnate o perse rispetto a 30 giorni prima">↑↓</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th>${sport==="weightlifting"?'<th class="r" title="Miglior Totale negli ultimi 12 mesi">Totale 12m</th>':""}<th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr>`;
   $("lmin").hidden=T;$("ord").querySelector('[value=tot]').hidden=sport!=="weightlifting";$("ord").querySelector('[value=br]').hidden=sport==="tennis";
   if((sport!=="weightlifting"&&$("ord").value==="tot")||(sport==="tennis"&&$("ord").value==="br"))$("ord").value="elo";
   if(T){$("meta").textContent=`ELO di Tennis Abstract · ${d.players.length} giocatori · ATP al ${d.updated.ATP||"–"}, WTA al ${d.updated.WTA||"–"}`;return}
@@ -451,6 +454,7 @@ function list(){
   if(o==="tot"&&sport==="weightlifting")base=[...base].sort((x,y)=>(y.bt||0)-(x.bt||0)||y.r-x.r).map((s,i)=>({...s,rank:i+1}));
   else if(o==="peak")base=[...base].sort((x,y)=>y.peak-x.peak||y.r-x.r).map((s,i)=>({...s,rank:i+1}));
   else if(o==="br"&&sport!=="tennis")base=[...base].sort((x,y)=>(x.br??1e9)-(y.br??1e9)||y.r-x.r).map((s,i)=>({...s,rank:i+1}));
+  PREV=o==="elo"&&sport!=="tennis"?prevRanks(c):null;
   return base.filter(s=>{
     const [nm,noc]=A[s.a];
     if(ita&&noc!=="ITA")return false;
@@ -462,19 +466,30 @@ function renderTable(){
   const L=list(),A=DATA.sports[sport].athletes;
   $("rf").hidden=$("dup").hidden=$("leg").hidden=true;
   $("atd").hidden=!DT||sport==="tennis";$("atd").textContent=DT?`Classifica al ${dIt(DT)}: ELO, variazioni e trend come erano quel giorno`:"";
-  if(!L.length){$("tb").innerHTML=`<tr><td colspan="9" class="empty">Nessun atleta con questi filtri.</td></tr>`;$("more").hidden=true;return}
+  if(!L.length){$("tb").innerHTML=`<tr><td colspan="11" class="empty">Nessun atleta con questi filtri.</td></tr>`;$("more").hidden=true;return}
   const f=v=>v==null?"–":Math.round(v);
   if(sport==="tennis"){$("tb").innerHTML=L.slice(0,shown).map(s=>{const [nm,noc]=A[s.a];
     return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num">${f(s.r)}</td><td class="r">${f(s.surf.h)}</td><td class="r">${f(s.surf.c)}</td><td class="r">${f(s.surf.e)}</td><td class="r hide-s">${f(s.peak)} <span class="noc">${esc(s.pm)}</span></td><td class="r hide-s">${s.tr??"–"}</td></tr>`}).join("");
     $("more").hidden=L.length<=shown;return}
   $("tb").innerHTML=L.slice(0,shown).map(s=>{
     const [nm,noc]=A[s.a],dl=Math.round(s.r-s.old);
-    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td title="${esc(nm)}">${flag(noc)}<span class="nmw">${esc(nm)}</span>${crown(s.a,pool)}<span class="noc">${esc(noc)}</span></td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span></td><td class="r">${m1(s)}</td><td class="tr">${spark(s.hist,s.r0)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pdi">${mese(s.peakDt).replace(/ 20/," ")}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s hide-m">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
+    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td class="mv">${crown(s.a,pool)||mv(s)}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span></td><td class="r">${m1(s)}</td><td class="tr">${spark(s.hist,s.r0)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pdi">${mese(s.peakDt).replace(/ 20/," ")}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s hide-m">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
   $("more").hidden=L.length<=shown;
   const np=L.slice(0,shown).some(prov);$("leg").hidden=!np;
   $("leg").textContent=`* Rating provvisorio: meno di ${NB(sport)} ${EV(sport)?"gare":"incontri"}, ancora poco affidabile.`;
   renderRF();renderDup();
 }
+// posizione 30 giorni prima (stessi filtri), per le frecce ↑↓
+let PREV=null;
+function prevRanks(c){
+  const D0=dAgo(REFD(),30),mn=+$("minm").value,att=$("att").checked,y=dAgo(D0,365),M=new Map();
+  (c.byPool[pool]||[]).map(s=>snap(s,D0)).filter(x=>x&&x.n>=mn&&(!att||x.last>=y)).sort((a,b)=>b.r-a.r).forEach((x,i)=>M.set(x.a,i+1));
+  return M}
+function mv(s){
+  if(!PREV)return "";const p=PREV.get(s.a);
+  if(p==null)return '<span class="z" title="Non era in classifica 30 giorni prima">nuovo</span>';
+  const d=p-s.rank;return d>0?`<span class="up" title="Era ${p}°">↑${d}</span>`:d<0?`<span class="dn" title="Era ${p}°">↓${-d}</span>`:""}
+function vista(){const C=sel!=null;$("vcard").hidden=!C;$("lista").hidden=C;document.querySelector(".tools").hidden=C}
 function m1(s){
   if(s.first>=dAgo(REFD(),30))return '<small class="m1 z">nuovo</small>';
   const d=Math.round(s.r-s.m1);return d?`<small class="m1 ${d>0?"up":"dn"}" title="Rispetto a 30 giorni prima">${d>0?"▲":"▼"}${Math.abs(d)}</small>`:'<small class="m1 z" title="Rispetto a 30 giorni fa">=</small>'}
@@ -545,7 +560,8 @@ function chart(svg,all,s,months){
 function renderCard(){
   const d=DATA.sports[sport],c=calc();
   const s=sel!=null&&c.R.get(pool+":"+sel);
-  if(!s){$("card").innerHTML='<p class="empty">Seleziona un atleta dalla classifica.</p>';setHash();return}
+  if(!s){sel=null;vista();$("card").innerHTML="";setHash();return}
+  vista();
   if(sport==="tennis"){
     const A=d.athletes,[nm,noc]=A[s.a],f=v=>v==null?"–":Math.round(v),rk=c.byPool[pool].indexOf(s)+1;
     const opts=c.byPool[pool].filter(x=>x.a!==s.a).map(x=>`<option value="${x.a}" ${x.a===cmp?"selected":""}>${esc(A[x.a][0])} · ${f(x.r)}</option>`).join("");
@@ -644,7 +660,7 @@ function shareLink(nm){
   if(navigator.share)navigator.share({title:nm+" · ELO Rating",url}).catch(()=>{});
   else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>{$("share").textContent="Link copiato ✓";setTimeout(()=>{const b=$("share");if(b)b.textContent="Condividi"},1800)});
   else prompt("Copia il link:",url)}
-addEventListener("hashchange",()=>{if(DATA&&readHash()){all();$("card").scrollIntoView({behavior:"smooth"})}});
+addEventListener("hashchange",()=>{if(DATA&&readHash()){all();scrollTo(0,0)}});
 function recalc(){CALC={}}   // ogni sport si calcola solo quando lo apri
 function all(){renderTabs();syncK();renderTable();renderCard()}
 function syncK(){const T=sport==="tennis";$("lk").hidden=T;$("latt").hidden=T;$("ldt").hidden=T;$("dt").max=REF();{const d=DATA.sports[sport],L=d&&(EV(sport)?d.events:d.matches)||[];let m="";for(const x of L)if(!m||x[0]<m)m=x[0];$("dt").min=m}if(T)return;
@@ -653,8 +669,12 @@ function syncK(){const T=sport==="tennis";$("lk").hidden=T;$("latt").hidden=T;$(
 
 $("tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;sport=b.dataset.s;pool=firstPool(sport);window.__ctab="p";if(EV(sport)&&+$("minm").value>3)$("minm").value="1";sel=cmp=null;shown=50;save();all()};
 $("pools").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;pool=+b.dataset.p;sel=cmp=null;shown=50;all()};
-$("rf").onclick=e=>{const r=e.target.closest("li[data-a]");if(!r)return;sel=+r.dataset.a;cmp=null;window.__all=false;renderTable();renderCard();$("card").scrollIntoView({behavior:"smooth"})};
-$("tb").onclick=e=>{const r=e.target.closest("tr[data-a]");if(!r)return;sel=+r.dataset.a;cmp=null;window.__all=false;renderTable();renderCard();if(innerWidth<900)$("card").scrollIntoView({behavior:"smooth"})};
+function apri(a){window.__y=scrollY;try{history.pushState({lista:1},"",location.href);window.__push=true}catch(x){}
+  sel=a;cmp=null;window.__all=false;window.__ctab="p";renderTable();renderCard();scrollTo(0,0)}
+$("rf").onclick=e=>{const r=e.target.closest("li[data-a]");if(r)apri(+r.dataset.a)};
+$("tb").onclick=e=>{const r=e.target.closest("tr[data-a]");if(r)apri(+r.dataset.a)};
+$("back").onclick=()=>{if(window.__push){window.__push=false;history.back()}else{sel=cmp=null;all();scrollTo(0,0)}};
+addEventListener("popstate",()=>{if(!DATA)return;window.__push=false;if(!readHash()){sel=cmp=null}all();if(sel==null&&window.__y)setTimeout(()=>scrollTo(0,window.__y),0)});
 $("q").oninput=()=>{shown=50;renderTable()};
 $("ord").onchange=()=>{shown=50;renderTable()};
 $("ita").onchange=$("minm").onchange=()=>{save();shown=50;renderTable();renderCard()};
@@ -682,7 +702,7 @@ const boot=j=>{
   pool=firstPool(sport);recalc();
   const hs=location.hash.length>1&&readHash();
   all();renderStato();
-  if(hs&&sel!=null&&innerWidth<900)setTimeout(()=>$("card").scrollIntoView(),50);
+
 };
 try{boot(JSON.parse(document.getElementById("elo-data").textContent))}
 catch(e){$("meta").textContent="Impossibile caricare i dati: "+e.message}
