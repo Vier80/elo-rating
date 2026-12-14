@@ -58,6 +58,14 @@ input[type=search]{flex:1 1 220px}
 label.t{display:flex;align-items:center;gap:6px;white-space:nowrap}
 input[type=range]{accent-color:var(--sp);width:110px}
 .grid{display:block}
+.chead{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:flex-start}.chead>div:first-child{flex:1 1 280px;min-width:0}
+.cright{flex:0 1 460px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:0}
+.tit{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:100%;box-sizing:border-box}
+.tit h4{margin:0 0 4px;font-size:15px}.tit h4 span{color:var(--mute);font-weight:500}
+.tit ul{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto}
+.tit li{padding:5px 0;border-top:1px solid var(--line);font-size:14px}.tit li:first-child{border-top:0}
+.tit li small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}.tit .tn{color:var(--sp);font-weight:700}
+@media(max-width:700px){.cright{flex-basis:100%;align-items:stretch}.cright .share{align-self:flex-end}}
 .tools[hidden],#lista[hidden],#vcard[hidden]{display:none!important}
 .back{border:1px solid var(--line);background:var(--paper);border-radius:20px;font:600 15px Barlow,sans-serif;padding:8px 16px;min-height:40px;cursor:pointer;color:var(--ink);margin-bottom:12px}.back:hover{background:var(--spl)}
 .mv{width:34px;padding-left:0!important;padding-right:2px!important;font:600 13px Barlow,sans-serif;white-space:nowrap}.mv .z{color:var(--mute);font-weight:400;font-size:11px}
@@ -83,7 +91,7 @@ tr.ita td:nth-child(2){font-weight:600}
 .prov{color:var(--mute);position:relative}.prov:after{content:"*";font-size:.75em;position:absolute;left:100%;top:-3px;margin-left:1px}.m1{font:600 13px Barlow,sans-serif;line-height:1.1}.m1.z{color:var(--mute);font-weight:400}.stato{width:100%;font-size:14px;border-collapse:collapse}.stato td,.stato th{padding:5px 6px;vertical-align:top;border-top:1px solid var(--line)}.stato .old{color:var(--dn);font-weight:600}.kreset{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:0 4px}
 .pd{display:block;font-size:11px;line-height:1.1;color:var(--mute);font-weight:400}
 .big b small{display:block;font:500 12px Barlow,sans-serif;color:var(--mute)}
-.share{float:right;border:1px solid var(--line);background:var(--paper);border-radius:8px;font:600 13px Barlow;padding:6px 10px;cursor:pointer;color:var(--ink);min-height:34px}.altro{font-size:13px;margin-top:6px;color:var(--mute)}.altro button{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:2px 4px;text-decoration:underline}
+.share{border:1px solid var(--line);background:var(--paper);border-radius:8px;font:600 13px Barlow;padding:6px 10px;cursor:pointer;color:var(--ink);min-height:34px}.altro{font-size:13px;margin-top:6px;color:var(--mute)}.altro button{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:2px 4px;text-decoration:underline}
 .ctabs{display:flex;gap:4px;margin:12px 0 4px;border-bottom:2px solid var(--line)}.ctab{border:0;background:none;font:700 17px "Barlow Condensed";color:var(--mute);padding:8px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:40px}.ctab[aria-selected=true]{color:var(--sp);border-color:var(--sp)}
 .h2hl{list-style:none;margin:10px 0 0;padding:0;font-size:14px}.h2hl li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.h2hl .w{font-weight:700}.h2hl .mid{text-align:center;font:700 15px "Barlow Condensed";white-space:nowrap}.h2hl small{display:block;color:var(--mute);font-size:12px}.h2hl .r2{text-align:right}
 .h2hs{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font:800 28px "Barlow Condensed"}.h2hs span{font:500 13px Barlow;color:var(--mute)}
@@ -159,6 +167,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <p>Link diretto: aprendo un atleta, l'indirizzo della pagina diventa il suo; il pulsante Condividi lo manda (WhatsApp, Messaggi…) o lo copia.</p>
     <p>Classifica al: scegli una data del passato e la classifica viene ricostruita com'era quel giorno (ELO, variazioni, trend, picco fino ad allora, atleti attivi nei 12 mesi precedenti). La scheda dell'atleta resta quella di oggi. Per la settimana basta scegliere un giorno qualsiasi di quella settimana.</p>
     <p>👑 Campione del mondo in carica: il vincitore dell'ultimo Campionato del Mondo di quella categoria presente nei dati (per la boxe il Mondiale di World Boxing, la federazione riconosciuta dal CIO). Nella classifica a una data passata la corona va a chi era campione quel giorno.</p>
+    <p>🏆 Titoli vinti (nella scheda dell'atleta): tutti i tornei vinti in questo sport, anche in altre categorie (indicate tra parentesi), raggruppati per livello dal più importante. Il vincitore è riconosciuto come per la corona: chi vince la finale, oppure il primo della classifica negli sport a gare.</p>
     <p>Solo attivi: nasconde chi non ha gareggiato negli ultimi 12 mesi; la posizione in classifica è calcolata tra gli attivi. Colonna ↑↓: posizioni guadagnate (↑ verde) o perse (↓ rossa) rispetto alla classifica di 30 giorni prima, con gli stessi filtri ("nuovo" se allora non era in classifica; al posto delle frecce, la 👑 del campione del mondo). Colonna 1 mese: la variazione dell'ELO rispetto a 30 giorni fa; colonna Delta 12m: la variazione negli ultimi 12 mesi (per chi ha esordito da meno di un anno, rispetto al rating di partenza) (▲ / ▼; "nuovo" se l'atleta ha esordito nell'ultimo mese).</p>
     <p id="weights"></p>
     <p>Sailing: ogni regata conta come un confronto con tutte le altre barche della classifica finale. Chi arriva davanti a una barca la "batte"; la variazione è la somma di vittorie meno attese su tutte le barche, divisa per il numero di avversari e moltiplicata per K × peso evento × 3, con K = 64 (32 per equitazione e BMX). Nelle prime 3 regate di una barca il fattore è ×2 (×1,5 per equitazione e BMX) e il rating è provvisorio. Vale anche per gli altri sport a classifica (tiro, arrampicata, pentathlon, canoa, pesi, equitazione, BMX). Escluse le barche mai partite.</p>
@@ -419,10 +428,12 @@ function snap(s,D){
 const WC=/^(mondiali|campionati del mondo)$/i,NOWC=/junior|u2\d|u1\d|youth|cadet|veteran|master|\biba\b/i,FINR=/^(final|finale|final 1-2|gold|finals)$/i,BRZR=/bronze|final 3-5|final 3-4|3° posto/i;
 const CHAMPS={};
 // campioni del mondo per categoria: vincitore dell'ultimo Mondiale (per la boxe quello di World Boxing)
-function champs(sp){
-  if(CHAMPS[sp])return CHAMPS[sp];
-  const d=DATA.sports[sp],V=EV(sp),G=new Map(),out={};
-  for(const [k,x] of (V?d.events:d.matches||[]).entries()){const T=d.tournaments[x[2]];if(!T||!WC.test(T[1])||NOWC.test(T[0]))continue;
+const WINS={};
+// vincitore di ogni torneo in ogni categoria (stesse regole del campione del mondo)
+function winners(sp){
+  if(WINS[sp])return WINS[sp];
+  const d=DATA.sports[sp],V=EV(sp),G=new Map(),out=[];
+  for(const [k,x] of (V?d.events:d.matches||[]).entries()){const T=d.tournaments[x[2]];if(!T)continue;
     const key=x[2]+":"+x[1];let g=G.get(key);if(!g)G.set(key,g={t:x[2],p:x[1],to:"",L:[]});g.L.push(x);if(x[0]>g.to)g.to=x[0]}
   for(const g of G.values()){let a=null;
     if(V){const last=g.L.filter(e=>e[0]===g.to),fin=last.filter(e=>/final/i.test(e[4]||"")),e=fin.find(e=>/individual/i.test(e[4]))||fin[fin.length-1]||last[last.length-1],w=e[3].find(r=>r[1]===1);a=w?w[0]:null}
@@ -436,9 +447,25 @@ function champs(sp){
         // accettato solo se è l'unico imbattuto ancora in gara: un altro imbattuto con un incontro nello stesso giorno
         // vuol dire che la finale non c'è ancora (chi si è ritirato prima ha l'ultimo incontro in un giorno precedente)
         if(c!=null&&!Ls.has(c)&&W.get(c)>=2&&[...W.keys()].every(x=>x===c||Ls.has(x)||LD.get(x)<LD.get(c)))a=c}}
-    if(a!=null)(out[g.p]||(out[g.p]=[])).push({a,dt:g.to,t:d.tournaments[g.t][0]})}
+    if(a!=null)out.push({a,p:g.p,ti:g.t,dt:g.to,t:d.tournaments[g.t][0],lv:d.tournaments[g.t][1]})}
+  return WINS[sp]=out}
+function champs(sp){
+  if(CHAMPS[sp])return CHAMPS[sp];
+  const out={};
+  for(const w of winners(sp))if(WC.test(w.lv)&&!NOWC.test(w.t))(out[w.p]||(out[w.p]=[])).push(w);
   for(const k in out)out[k].sort((x,y)=>x.dt.localeCompare(y.dt));
   return CHAMPS[sp]=out}
+// titoli vinti da un atleta in tutte le categorie dello sport, raggruppati per livello (dal più importante)
+function titoli(a){
+  if(sport==="tennis")return "";
+  const d=DATA.sports[sport],w=W[sport]||{},L=winners(sport).filter(x=>x.a===a);
+  if(!L.length)return "";
+  const G=new Map();for(const x of L){(G.get(x.lv)||G.set(x.lv,[]).get(x.lv)).push(x)}
+  const lvW=lv=>WC.test(lv)?99:(w[lv]??1);
+  const rows=[...G].sort((x,y)=>lvW(y[0])-lvW(x[0])||y[1].length-x[1].length).map(([lv,X])=>{
+    X.sort((x,y)=>y.dt.localeCompare(x.dt));
+    return `<li><b>${WC.test(lv)?"🥇 ":""}${esc(lv)}</b>${X.length>1?` <span class="tn">×${X.length}</span>`:""}<small>${X.map(x=>esc(x.t)+(x.p!==pool?` (${esc(fullPool(sport,d.pools[x.p]))})`:"")).join(" · ")}</small></li>`}).join("");
+  return `<div class="tit"><h4>🏆 Titoli vinti <span>${L.length}</span></h4><ul>${rows}</ul></div>`}
 function champOf(p,D){if(sport==="tennis")return null;const L=(champs(sport)[p]||[]).filter(c=>c.dt<=D);return L.length?L[L.length-1]:null}
 const crown=(a,p)=>{const c=champOf(p,REFD());return c&&c.a===a?`<span class="crown" title="Campione del mondo in carica: ${esc(c.t)}">👑</span>`:""};
 function poolList(c){const L=c.byPool[pool]||[];return DT?L.map(s=>snap(s,DT)).filter(Boolean).sort((x,y)=>y.r-x.r):L}
@@ -589,10 +616,11 @@ function renderCard(){
   const H=window.__ctab==="h";
   const lab=q=>esc((($("pools").querySelector(`[data-p="${q}"]`)||{}).textContent)||fullPool(sport,d.pools[q]));
   const altre=d.pools.map((_,q)=>c.R.get(q+":"+s.a)).filter(o=>o&&o.p!==pool&&o.n>0).sort((x,y)=>y.last.localeCompare(x.last));
-  $("card").innerHTML=`<button class="share" id="share" type="button">Condividi</button><h2>${flag(noc)}${esc(nm)}</h2><div class="note">${esc(noc)} · ${esc(fullPool(sport,d.pools[pool]))}</div>
+  $("card").innerHTML=`<div class="chead"><div><h2>${flag(noc)}${esc(nm)}</h2><div class="note">${esc(noc)} · ${esc(fullPool(sport,d.pools[pool]))}</div>
   ${(()=>{const c=champOf(pool,REF());return c&&c.a===s.a?`<div class="altro">👑 <b>Campione del mondo in carica</b> · ${esc(c.t)}</div>`:""})()}
   ${s.from?`<div class="altro">Prima di gareggiare qui aveva ELO ${Math.round(s.from.r)} nei ${lab(s.from.p)}: per questo in questa categoria è partito da ${Math.round(s.r0)} invece che da 1500.</div>`:""}
   ${altre.length?`<div class="altro">Anche in: ${altre.map(o=>`<button data-go="${o.p}">${lab(o.p)}</button> ${Math.round(o.r)}`).join(" · ")}</div>`:""}
+  </div><div class="cright"><button class="share" id="share" type="button">Condividi</button>${titoli(s.a)}</div></div>
   <div class="ctabs" role="tablist"><button class="ctab" role="tab" data-t="p" aria-selected="${!H}">Profilo</button><button class="ctab" role="tab" data-t="h" aria-selected="${H}">H2H</button></div>
   ${H?`<div class="h2h" style="border-top:0;margin-top:4px"><h3>Scontri diretti con…</h3>
   <select id="vs" aria-label="Avversario" style="width:100%"><option value="">Scegli un avversario…</option>${opts}</select><div id="prob"><p class="note">Scegli un avversario per vedere probabilità di vittoria, bilancio e tutti gli scontri diretti.</p></div></div>`:`
