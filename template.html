@@ -63,7 +63,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th{font:600 13px Barlow,sans-serif;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
 td{padding:3px 8px;border-bottom:1px solid var(--line);line-height:1.25}
 .hide-m{display:none}
-@media(min-width:1200px){#tb td:nth-child(2){white-space:nowrap}#tb .nmw{display:inline-block;max-width:175px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}#tb td{padding-left:6px;padding-right:6px}}
+@media(min-width:1200px){#tb td:nth-child(2){white-space:nowrap}#tb .nmw{display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}#tb td{padding-left:6px;padding-right:6px}}
 #tb tr:nth-child(even){background:rgba(90,70,30,.055)}
 thead th{background:rgba(90,70,30,.08)}
 #tb td.tr{padding:1px 6px}
@@ -78,7 +78,7 @@ tr.ita td:nth-child(2){font-weight:600}
 .noc{font:600 12px Barlow,sans-serif;color:var(--mute);margin-left:6px}
 .up{color:var(--up)}.dn{color:var(--dn)}
 .prova{font-weight:600;color:var(--sp)}
-.prov{color:var(--mute)}.prov:after{content:"*";font-size:.8em;vertical-align:super}.m1{display:inline-block;text-align:left;margin-left:4px;font:600 11px Barlow,sans-serif;line-height:1.1}.m1.z{color:var(--mute);font-weight:400}.stato{width:100%;font-size:14px;border-collapse:collapse}.stato td,.stato th{padding:5px 6px;vertical-align:top;border-top:1px solid var(--line)}.stato .old{color:var(--dn);font-weight:600}.kreset{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:0 4px}
+.prov{color:var(--mute);position:relative}.prov:after{content:"*";font-size:.75em;position:absolute;left:100%;top:-3px;margin-left:1px}.m1{font:600 13px Barlow,sans-serif;line-height:1.1}.m1.z{color:var(--mute);font-weight:400}.stato{width:100%;font-size:14px;border-collapse:collapse}.stato td,.stato th{padding:5px 6px;vertical-align:top;border-top:1px solid var(--line)}.stato .old{color:var(--dn);font-weight:600}.kreset{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:0 4px}
 .pd{display:block;font-size:11px;line-height:1.1;color:var(--mute);font-weight:400}
 .big b small{display:block;font:500 12px Barlow,sans-serif;color:var(--mute)}
 .share{float:right;border:1px solid var(--line);background:var(--paper);border-radius:8px;font:600 13px Barlow;padding:6px 10px;cursor:pointer;color:var(--ink);min-height:34px}.altro{font-size:13px;margin-top:6px;color:var(--mute)}.altro button{border:0;background:none;color:var(--sp);font:600 13px Barlow;cursor:pointer;padding:2px 4px;text-decoration:underline}
@@ -138,7 +138,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <section aria-label="Classifica">
       <p id="atd" hidden></p>
       <div class="scroll"><table>
-        <thead id="th"><tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr></thead>
+        <thead id="th"><tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr></thead>
         <tbody id="tb"></tbody>
       </table></div>
       <button class="more" id="more" hidden>Mostra altri</button>
@@ -352,7 +352,7 @@ function renderTabs(){
   $("pools").innerHTML=poolRows(sport).map(r=>`<div class="chiprow">${head(r)}${r.map(chip).join("")}</div>`).join("")||'<span class="empty">Nessun dato caricato per questo sport.</span>';
   document.body.dataset.sport=sport;
   const T=sport==="tennis";
-  $("th").innerHTML=T?'<tr><th class="r">#</th><th>Giocatore</th><th class="r">ELO</th><th class="r">Cemento</th><th class="r">Terra</th><th class="r">Erba</th><th class="r hide-s">Picco</th><th class="r hide-s">Rank '+esc(fullPool(sport,d.pools[pool]))+'</th></tr>':`<tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th>Trend</th>${sport==="weightlifting"?'<th class="r" title="Miglior Totale negli ultimi 12 mesi">Totale 12m</th>':""}<th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr>`;
+  $("th").innerHTML=T?'<tr><th class="r">#</th><th>Giocatore</th><th class="r">ELO</th><th class="r">Cemento</th><th class="r">Terra</th><th class="r">Erba</th><th class="r hide-s">Picco</th><th class="r hide-s">Rank '+esc(fullPool(sport,d.pools[pool]))+'</th></tr>':`<tr><th class="r">#</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th>${sport==="weightlifting"?'<th class="r" title="Miglior Totale negli ultimi 12 mesi">Totale 12m</th>':""}<th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr>`;
   $("lmin").hidden=T;$("ord").querySelector('[value=tot]').hidden=sport!=="weightlifting";$("ord").querySelector('[value=br]').hidden=sport==="tennis";
   if((sport!=="weightlifting"&&$("ord").value==="tot")||(sport==="tennis"&&$("ord").value==="br"))$("ord").value="elo";
   if(T){$("meta").textContent=`ELO di Tennis Abstract · ${d.players.length} giocatori · ATP al ${d.updated.ATP||"–"}, WTA al ${d.updated.WTA||"–"}`;return}
@@ -469,7 +469,7 @@ function renderTable(){
     $("more").hidden=L.length<=shown;return}
   $("tb").innerHTML=L.slice(0,shown).map(s=>{
     const [nm,noc]=A[s.a],dl=Math.round(s.r-s.old);
-    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td title="${esc(nm)}">${flag(noc)}<span class="nmw">${esc(nm)}</span>${crown(s.a,pool)}<span class="noc">${esc(noc)}</span></td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span>${m1(s)}</td><td class="tr">${spark(s.hist,s.r0)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pdi">${mese(s.peakDt).replace(/ 20/," ")}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s hide-m">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
+    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td title="${esc(nm)}">${flag(noc)}<span class="nmw">${esc(nm)}</span>${crown(s.a,pool)}<span class="noc">${esc(noc)}</span></td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span></td><td class="r">${m1(s)}</td><td class="tr">${spark(s.hist,s.r0)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pdi">${mese(s.peakDt).replace(/ 20/," ")}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s hide-m">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
   $("more").hidden=L.length<=shown;
   const np=L.slice(0,shown).some(prov);$("leg").hidden=!np;
   $("leg").textContent=`* Rating provvisorio: meno di ${NB(sport)} ${EV(sport)?"gare":"incontri"}, ancora poco affidabile.`;
