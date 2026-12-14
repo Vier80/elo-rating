@@ -38,6 +38,8 @@ DB = {
     "canoe":        "431f48c9aad9814d8ebdde155bcfc8dd",
     "weightlifting": "430f48c9aad981aca762e44bb3ca8c8e",
     "archery":      "42af48c9aad981d397fff87ba2cf51f3",
+    "beachvolley":  "436f48c9aad981a4a3bde58868a7b657",
+    "surfing":      "436f48c9aad981b3b268e19f794e574c",
 }
 
 # Pugilato: nessun agente risultati, si usano i database "Risultati A" e "Risultati B" di OlympicHUB
@@ -212,6 +214,19 @@ def righe_incontri(sport, pages):
             sc = g("Score") + (" (S.O.)" if dec == "Shoot-off" else "")
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Categoria"), g("Turno"), g("Player 1"),
                  g("Player 1"), g("NOC 1"), id1, g("Player 2"), g("NOC 2"), id2, sc]
+        elif sport == "beachvolley":  # una riga per incontro, coppia vincitrice = Coppia 1
+            if g("Esito") not in ("", "Normale"):
+                continue
+            id1 = "/".join(x.strip() for x in g("ID VIS 1").split(",") if x.strip())
+            id2 = "/".join(x.strip() for x in g("ID VIS 2").split(",") if x.strip())
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Gender"), g("Turno"), g("Coppia 1"),
+                 g("Coppia 1"), g("NOC 1"), id1, g("Coppia 2"), g("NOC 2"), id2, g("Score")]
+        elif sport == "surfing":  # una riga per surfista e per heat: le heat diventano incontri a coppie più sotto
+            if g("Stato") or not g("Posizione"):
+                continue
+            # niente ID WSL: nelle righe ISA manca, e lo stesso surfista va riconosciuto dal nome in WSL e ISA
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Turno"), g("Heat"), g("Surfista"),
+                 g("NOC"), "", g("Posizione"), g("Punteggio"), g("Ordine turno"), "", ""]
         elif sport == "shooting":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Fase"), g("Nome"),
                  g("Membri"), g("NOC"), g("ID ISSF"), g("Pos"), g("Punteggio"), g("Note"), g("ID ISSF membri")]
@@ -221,6 +236,44 @@ def righe_incontri(sport, pages):
     return out
 
 # ---------------------------------------------------------------- calcolo dati
+
+def heat_a_incontri(rows):
+    """Surf: ogni heat (2-4 surfisti) diventa una serie di incontri a coppie: chi si classifica meglio "batte"
+    chi arriva dietro. Ogni coppia pesa 1/(surfisti-1), così una heat vale per ciascuno quanto un incontro.
+    Le coppie sono in ordine tale che l'ultima sia 1° contro 2° (serve a riconoscere il vincitore della finale)."""
+    heats, out = {}, []
+    for f in rows:
+        heats.setdefault((f[0], f[1], f[3], f[4], f[5]), []).append(f)
+    for (dt, torneo, gender, turno, heat), H in heats.items():
+        H = [f for f in H if f[9]]
+        n = len(H)
+        if n < 2 or n > 4:   # le "Night Session" con decine di surfisti non sono heat vere
+            continue
+        try:
+            ordine = float(H[0][11]) * 100 + float(heat or 0)
+        except ValueError:
+            ordine = 0
+        H.sort(key=lambda f: float(f[9]))
+        coppie = [(a, b) for i, a in enumerate(H) for b in H[i + 1:] if float(a[9]) < float(b[9])]
+        coppie.sort(key=lambda c: (-float(c[0][9]), -float(c[1][9])))
+        for a, b in coppie:
+            sc = f"{a[10]}–{b[10]}" if a[10] and b[10] else ""
+            out.append([dt, torneo, a[2], gender, gender, turno, a[6], a[6], a[7], a[8], b[6], b[7], b[8],
+                        sc, round(1 / (n - 1), 4), ordine])
+    return out
+
+
+OGGI = datetime.date.today().isoformat()
+
+
+def con_anno(nome, data):
+    """Aggiunge l'anno al nome del torneo se manca (es. "Zagreb Open" -> "Zagreb Open 2026"),
+    così le edizioni di anni diversi restano tornei distinti."""
+    nome = nome.strip()
+    if not nome or re.search(r"(19|20)\d\d", nome) or len(data) < 4:
+        return nome
+    return f"{nome} {data[:4]}"
+
 
 ROUND_ORDER = {
     "Round 1": 1, "Round of 128": 1, "Round of 64": 2, "Round of 32": 3, "Round of 16": 4,
@@ -232,7 +285,10 @@ ROUND_ORDER = {
     "Finale 3° posto": 8, "Finale": 9, "Qualif.": 1, "A | Round 1": 1, "B | Round 1": 1, "A | Round 2": 2,
     "B | Round 2": 2, "A | Round 3": 3, "B | Round 3": 3, "Round 2": 2, "Round 3": 3, "Round 4": 4, "Round 5": 5,
     "Preliminaries": 2, "Semi": 7, "Quarter": 5, "1/16 Final": 2, "1/8 Final": 3, "1/4 Final": 5, "1/2 Final": 7, "Final 3-5": 8, "Final 3-4": 8, "Final 1-2": 9,
+    "Qualificazione turno 1": 0, "Qualificazione turno 2": 0, "Lucky loser": 0, "Tabellone da 12": 3, "Tabellone da 18": 3,
+    "Tabellone da 24": 3,
 }
+
 SCORE_PAIR = re.compile(r"(\d+)\s*-\s*(\d+)")
 WALKOVER = re.compile(r"\b(w/?o|walkover|walk over|forfeit|fusen|kiken|non present|dns|vfo|wdr)\b", re.I)
 
@@ -277,6 +333,7 @@ def entity_key(name, id_):
 def build_incontri(sport, rows):
     pools, tourns, rounds, ents = {}, {}, {}, {}
     pool_l, tourn_l, round_l, ent_list, matches, seen, skipped = [], [], [], [], [], set(), 0
+    ordini = []
 
     def idx(d, k, lst):
         if k not in d:
@@ -285,7 +342,7 @@ def build_incontri(sport, rows):
         return d[k]
 
     for f in rows:
-        if len(f) != 14 or not f[0]:
+        if len(f) not in (14, 15, 16) or not f[0]:
             skipped += 1
             continue
         side = winner_side(f)
@@ -314,11 +371,18 @@ def build_incontri(sport, rows):
             n = f[1].lower()
             lvl = "Mondiali" if "world championships" in n else "Tour Finals" if "tour finals" in n else "PSA World Tour"
         p = idx(pools, pool_label(sport, f), pool_l)
-        t = idx(tourns, (f[1].strip(), lvl), tourn_l)
+        t = idx(tourns, (con_anno(f[1], f[0]), lvl), tourn_l)
         r = idx(rounds, f[5].strip(), round_l)
-        matches.append([f[0][:10], p, t, r, w, l, f[13].strip()])
+        dt = min(f[0][:10], OGGI)   # una data nel futuro (es. fine della finestra di gara) diventa oggi
+        m = [dt, p, t, r, w, l, f[13].strip()]
+        if len(f) >= 15 and f[14] != 1:
+            m.append(f[14])   # peso dell'incontro (surf: coppia all'interno di una heat)
+        matches.append(m)
+        ordini.append(f[15] if len(f) == 16 else None)
     rr = [ROUND_ORDER.get(x, 5) for x in round_l]
-    matches.sort(key=lambda m: (m[0], rr[m[3]]))
+    # ordine: data, poi turno (per il surf l'ordine vero di turno e heat dentro ogni gara)
+    chiavi = [(m[0], o if o is not None else rr[m[3]] * 100, i) for i, (m, o) in enumerate(zip(matches, ordini))]
+    matches = [matches[k[2]] for k in sorted(chiavi)]
     print(f"  {sport}: {len(matches)} incontri, {len(ent_list)} atleti, scartati {skipped}")
     return {"pools": pool_l, "tournaments": [list(t) for t in tourn_l], "rounds": round_l,
             "athletes": ent_list, "matches": matches, "skipped": skipped}
@@ -1027,6 +1091,8 @@ def main():
         pages = notion_query(db)
         print(f"  {sport}: {len(pages)} righe lette")
         rows = righe_incontri(sport, pages)
+        if sport == "surfing":
+            rows = heat_a_incontri(rows)
         out["sports"][sport] = (build_vela(rows) if sport == "vela" else build_shooting(rows) if sport == "shooting"
                                 else build_climbing(rows) if sport == "climbing"
                                 else build_pentathlon(rows) if sport == "pentathlon"
