@@ -140,7 +140,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <section aria-label="Classifica" id="lista">
       <p id="atd" hidden></p>
       <div class="scroll"><table>
-        <thead id="th"><tr><th class="r">#</th><th class="mv" title="Posizioni guadagnate o perse rispetto a 30 giorni prima">↑↓</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr></thead>
+        <thead id="th"><tr><th class="r">#</th><th class="mv" title="Posizioni guadagnate o perse rispetto a 30 giorni prima">↑↓</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r" title="Variazione dell'ELO negli ultimi 12 mesi">Delta 12m</th><th class="r hide-s hide-m">Ultimo</th></tr></thead>
         <tbody id="tb"></tbody>
       </table></div>
       <button class="more" id="more" hidden>Mostra altri</button>
@@ -159,7 +159,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <p>Link diretto: aprendo un atleta, l'indirizzo della pagina diventa il suo; il pulsante Condividi lo manda (WhatsApp, Messaggi…) o lo copia.</p>
     <p>Classifica al: scegli una data del passato e la classifica viene ricostruita com'era quel giorno (ELO, variazioni, trend, picco fino ad allora, atleti attivi nei 12 mesi precedenti). La scheda dell'atleta resta quella di oggi. Per la settimana basta scegliere un giorno qualsiasi di quella settimana.</p>
     <p>👑 Campione del mondo in carica: il vincitore dell'ultimo Campionato del Mondo di quella categoria presente nei dati (per la boxe il Mondiale di World Boxing, la federazione riconosciuta dal CIO). Nella classifica a una data passata la corona va a chi era campione quel giorno.</p>
-    <p>Solo attivi: nasconde chi non ha gareggiato negli ultimi 12 mesi; la posizione in classifica è calcolata tra gli attivi. Colonna ↑↓: posizioni guadagnate (↑ verde) o perse (↓ rossa) rispetto alla classifica di 30 giorni prima, con gli stessi filtri ("nuovo" se allora non era in classifica; al posto delle frecce, la 👑 del campione del mondo). Colonna 1 mese: la variazione dell'ELO rispetto a 30 giorni fa (▲ / ▼; "nuovo" se l'atleta ha esordito nell'ultimo mese).</p>
+    <p>Solo attivi: nasconde chi non ha gareggiato negli ultimi 12 mesi; la posizione in classifica è calcolata tra gli attivi. Colonna ↑↓: posizioni guadagnate (↑ verde) o perse (↓ rossa) rispetto alla classifica di 30 giorni prima, con gli stessi filtri ("nuovo" se allora non era in classifica; al posto delle frecce, la 👑 del campione del mondo). Colonna 1 mese: la variazione dell'ELO rispetto a 30 giorni fa; colonna Delta 12m: la variazione negli ultimi 12 mesi (per chi ha esordito da meno di un anno, rispetto al rating di partenza) (▲ / ▼; "nuovo" se l'atleta ha esordito nell'ultimo mese).</p>
     <p id="weights"></p>
     <p>Sailing: ogni regata conta come un confronto con tutte le altre barche della classifica finale. Chi arriva davanti a una barca la "batte"; la variazione è la somma di vittorie meno attese su tutte le barche, divisa per il numero di avversari e moltiplicata per K × peso evento × 3, con K = 64 (32 per equitazione e BMX). Nelle prime 3 regate di una barca il fattore è ×2 (×1,5 per equitazione e BMX) e il rating è provvisorio. Vale anche per gli altri sport a classifica (tiro, arrampicata, pentathlon, canoa, pesi, equitazione, BMX). Escluse le barche mai partite.</p>
     <p>Shooting: ogni gara ISSF diventa una classifica (prima i finalisti nell'ordine della finale, poi gli altri secondo la qualificazione) e si calcola come la vela. Nelle prove a squadre miste la coppia conta come un'unica entità.</p>
@@ -355,7 +355,7 @@ function renderTabs(){
   $("pools").innerHTML=poolRows(sport).map(r=>`<div class="chiprow">${head(r)}${r.map(chip).join("")}</div>`).join("")||'<span class="empty">Nessun dato caricato per questo sport.</span>';
   document.body.dataset.sport=sport;
   const T=sport==="tennis";
-  $("th").innerHTML=T?'<tr><th class="r">#</th><th>Giocatore</th><th class="r">ELO</th><th class="r">Cemento</th><th class="r">Terra</th><th class="r">Erba</th><th class="r hide-s">Picco</th><th class="r hide-s">Rank '+esc(fullPool(sport,d.pools[pool]))+'</th></tr>':`<tr><th class="r">#</th><th class="mv" title="Posizioni guadagnate o perse rispetto a 30 giorni prima">↑↓</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th>${sport==="weightlifting"?'<th class="r" title="Miglior Totale negli ultimi 12 mesi">Totale 12m</th>':""}<th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r">90 gg</th><th class="r hide-s hide-m">Ultimo</th></tr>`;
+  $("th").innerHTML=T?'<tr><th class="r">#</th><th>Giocatore</th><th class="r">ELO</th><th class="r">Cemento</th><th class="r">Terra</th><th class="r">Erba</th><th class="r hide-s">Picco</th><th class="r hide-s">Rank '+esc(fullPool(sport,d.pools[pool]))+'</th></tr>':`<tr><th class="r">#</th><th class="mv" title="Posizioni guadagnate o perse rispetto a 30 giorni prima">↑↓</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th>${sport==="weightlifting"?'<th class="r" title="Miglior Totale negli ultimi 12 mesi">Totale 12m</th>':""}<th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r" title="Variazione dell'ELO negli ultimi 12 mesi">Delta 12m</th><th class="r hide-s hide-m">Ultimo</th></tr>`;
   $("lmin").hidden=T;$("ord").querySelector('[value=tot]').hidden=sport!=="weightlifting";$("ord").querySelector('[value=br]').hidden=sport==="tennis";
   if((sport!=="weightlifting"&&$("ord").value==="tot")||(sport==="tennis"&&$("ord").value==="br"))$("ord").value="elo";
   if(T){$("meta").textContent=`ELO di Tennis Abstract · ${d.players.length} giocatori · ATP al ${d.updated.ATP||"–"}, WTA al ${d.updated.WTA||"–"}`;return}
@@ -472,7 +472,7 @@ function renderTable(){
     return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num">${f(s.r)}</td><td class="r">${f(s.surf.h)}</td><td class="r">${f(s.surf.c)}</td><td class="r">${f(s.surf.e)}</td><td class="r hide-s">${f(s.peak)} <span class="noc">${esc(s.pm)}</span></td><td class="r hide-s">${s.tr??"–"}</td></tr>`}).join("");
     $("more").hidden=L.length<=shown;return}
   $("tb").innerHTML=L.slice(0,shown).map(s=>{
-    const [nm,noc]=A[s.a],dl=Math.round(s.r-s.old);
+    const [nm,noc]=A[s.a],dl=Math.round(s.r-rAt(s,dAgo(REFD(),365)));
     return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td class="mv">${crown(s.a,pool)||mv(s)}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span></td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span></td><td class="r">${m1(s)}</td><td class="tr">${spark(s.hist,s.r0)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pdi">${mese(s.peakDt).replace(/ 20/," ")}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s hide-m">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
   $("more").hidden=L.length<=shown;
   const np=L.slice(0,shown).some(prov);$("leg").hidden=!np;
@@ -490,6 +490,8 @@ function mv(s){
   if(p==null)return '<span class="z" title="Non era in classifica 30 giorni prima">nuovo</span>';
   const d=p-s.rank;return d>0?`<span class="up" title="Era ${p}°">↑${d}</span>`:d<0?`<span class="dn" title="Era ${p}°">↓${-d}</span>`:""}
 function vista(){const C=sel!=null;$("vcard").hidden=!C;$("lista").hidden=C;document.querySelector(".tools").hidden=C}
+// rating di un atleta a una data (quello di partenza se non aveva ancora gareggiato)
+function rAt(s,D){const d=DATA.sports[sport],L=EV(sport)?d.events:d.matches;let r=s.r0??1500;for(const h of s.hist){if(L[h[0]][0]>D)break;r=h[1]}return r}
 function m1(s){
   if(s.first>=dAgo(REFD(),30))return '<small class="m1 z">nuovo</small>';
   const d=Math.round(s.r-s.m1);return d?`<small class="m1 ${d>0?"up":"dn"}" title="Rispetto a 30 giorni prima">${d>0?"▲":"▼"}${Math.abs(d)}</small>`:'<small class="m1 z" title="Rispetto a 30 giorni fa">=</small>'}
