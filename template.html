@@ -178,7 +178,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <p>👑 Campione del mondo in carica: il vincitore dell'ultimo Campionato del Mondo di quella categoria presente nei dati (per la boxe il Mondiale di World Boxing, la federazione riconosciuta dal CIO). Nella classifica a una data passata la corona va a chi era campione quel giorno.</p>
     <p>🏆 Titoli vinti (nella scheda dell'atleta): tutti i tornei vinti in questo sport, anche in altre categorie (indicate tra parentesi), raggruppati per livello dal più importante. Il vincitore è riconosciuto come per la corona: chi vince la finale, oppure il primo della classifica negli sport a gare.</p>
     <p>Surf: ogni heat diventa una serie di confronti a coppie (chi si classifica meglio batte chi arriva dietro), ognuno con peso 1/(surfisti nella heat − 1), così una heat vale quanto un incontro; per questo nelle schede V–S conta i confronti, non le heat. K = 96 (×3 nei primi 8 confronti), scelto con la stessa verifica sui dati degli altri sport. La 👑 va al campione degli ISA World Surfing Games (la federazione riconosciuta dal CIO). Beach volley: il rating è della coppia.</p>
-    <p>Mountain Bike (cross-country olimpico), Cycling Track e Triathlon sono sport a classifica: ogni gara conta come per la vela. Chi non arriva al traguardo (DNF, doppiato) è a pari merito in fondo; chi non parte o è squalificato non conta. Le prove a squadre della pista (Team Sprint, Team Pursuit, Madison) e la staffetta mista del triathlon hanno il rating della squadra nazionale. Nel triathlon la 👑 c'è solo nella staffetta mista: il campione del mondo individuale si decide sui punti di tutta la serie WTCS, non con una sola gara.</p>
+    <p>Mountain Bike (cross-country olimpico), Cycling Track e Triathlon sono sport a classifica: ogni gara conta come per la vela. Chi non arriva al traguardo (DNF, doppiato) è a pari merito in fondo; chi non parte o è squalificato non conta. Le prove a squadre della pista (Team Sprint, Team Pursuit, Madison) e la staffetta mista del triathlon hanno il rating della squadra nazionale. Nel triathlon il campione del mondo individuale (👑) è il primo della classifica a punti della serie WTCS, calcolata con le regole di World Triathlon (Finale + i migliori risultati della stagione); nella staffetta mista è il vincitore del Mondiale.</p>
     <p>Solo attivi: nasconde chi non ha gareggiato negli ultimi 12 mesi; la posizione in classifica è calcolata tra gli attivi. Colonna ↑↓: posizioni guadagnate (↑ verde) o perse (↓ rossa) rispetto alla classifica di 30 giorni prima, con gli stessi filtri ("nuovo" se allora non era in classifica; al posto delle frecce, la 👑 del campione del mondo). Colonna 1 mese: la variazione dell'ELO rispetto a 30 giorni fa; colonna Delta 12m: la variazione negli ultimi 12 mesi (per chi ha esordito da meno di un anno, rispetto al rating di partenza) (▲ / ▼; "nuovo" se l'atleta ha esordito nell'ultimo mese).</p>
     <p id="weights"></p>
     <p>Sailing: ogni regata conta come un confronto con tutte le altre barche della classifica finale. Chi arriva davanti a una barca la "batte"; la variazione è la somma di vittorie meno attese su tutte le barche, divisa per il numero di avversari e moltiplicata per K × peso evento × 3, con K = 64 (32 per equitazione e BMX). Nelle prime 3 regate di una barca il fattore è ×2 (×1,5 per equitazione e BMX) e il rating è provvisorio. Vale anche per gli altri sport a classifica (tiro, arrampicata, pentathlon, canoa, pesi, equitazione, BMX). Escluse le barche mai partite.</p>
@@ -466,7 +466,26 @@ function winners(sp){
         // vuol dire che la finale non c'è ancora (chi si è ritirato prima ha l'ultimo incontro in un giorno precedente)
         if(c!=null&&!Ls.has(c)&&W.get(c)>=2&&[...W.keys()].every(x=>x===c||Ls.has(x)||LD.get(x)<LD.get(c)))a=c}}
     if(a!=null)out.push({a,p:g.p,ti:g.t,dt:g.to,t:d.tournaments[g.t][0],lv:d.tournaments[g.t][1]})}
+  if(sp==="triathlon")out.push(...wtcs(d));
   return WINS[sp]=out}
+// Triathlon: il campione del mondo individuale è il primo della classifica WTCS (regole World Triathlon):
+// punti = 1250 al vincitore della Finale e 1000 al vincitore di ogni gara WTCS (e Olimpiadi), −7,5% per ogni posizione;
+// totale = Finale + i migliori risultati WTCS della stagione (4 con 7-8 gare in calendario). La stagione va da una Finale all'altra.
+function wtcs(d){
+  const out=[],T=d.tournaments;
+  for(const nm of ["Men","Women"]){
+    const p=d.pools.indexOf(nm);if(p<0)continue;
+    const ev=d.events.filter(e=>e[1]===p&&/^(WTCS|Finale WTCS|Giochi Olimpici)$/.test(T[e[2]][1])).sort((x,y)=>x[0].localeCompare(y[0]));
+    let start="";
+    for(const fin of ev.filter(e=>T[e[2]][1]==="Finale WTCS")){
+      const ser=ev.filter(e=>T[e[2]][1]!=="Finale WTCS"&&e[0]>start&&e[0]<=fin[0]),n=ser.length,K=n>=9?5:n>=7?4:n>=5?3:2,S=new Map(),tot=new Map();
+      for(const e of ser)for(const [a,pos] of e[3])(S.get(a)||S.set(a,[]).get(a)).push(1000*.925**(pos-1));
+      for(const [a,pos] of fin[3])tot.set(a,1250*.925**(pos-1));
+      for(const [a,L] of S)tot.set(a,(tot.get(a)||0)+L.sort((x,y)=>y-x).slice(0,K).reduce((x,y)=>x+y,0));
+      let best=null;for(const [a,v] of tot)if(!best||v>best[1])best=[a,v];
+      if(best)out.push({a:best[0],p,ti:fin[2],dt:fin[0],t:`Classifica WTCS ${fin[0].slice(0,4)}`,lv:"Campionati del Mondo"});
+      start=fin[0]}}
+  return out}
 function champs(sp){
   if(CHAMPS[sp])return CHAMPS[sp];
   const out={};
