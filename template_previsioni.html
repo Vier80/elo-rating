@@ -20,6 +20,11 @@ body[data-sport=badminton]{--sp:light-dark(#139a7a,#4fd1ad);--spl:light-dark(#e2
 body[data-sport=scherma]{--sp:light-dark(#2f5d9e,#7fa8e6);--spl:light-dark(#e6edf8,#18273d)}
 body[data-sport=judo]{--sp:light-dark(#c94a4a,#f08a8a);--spl:light-dark(#fbe9e9,#3a1d1f)}
 body[data-sport=tennistavolo]{--sp:light-dark(#6a3fa0,#b99be6);--spl:light-dark(#efe8f8,#2a1d3d)}
+body[data-sport=beachvolley]{--sp:light-dark(#c98a06,#f2c14e);--spl:light-dark(#fbf0d2,#3a2e10)}
+body[data-sport=surfing]{--sp:light-dark(#0b7d8c,#4fc8d6);--spl:light-dark(#d9f1f3,#0f3034)}
+body[data-sport=mtb]{--sp:light-dark(#5b7d1e,#a3cf5a);--spl:light-dark(#ebf2dc,#26311a)}
+body[data-sport=track]{--sp:light-dark(#c2255c,#f783ac);--spl:light-dark(#fbe3ec,#3a1424)}
+body[data-sport=triathlon]{--sp:light-dark(#1864ab,#74b6f0);--spl:light-dark(#dfeaf7,#13263a)}
 body[data-sport=squash]{--sp:light-dark(#c8620f,#f5a35c);--spl:light-dark(#fcecdd,#3a2414)}
 body[data-sport=tennis]{--sp:light-dark(#5f7d00,#bcd94a);--spl:light-dark(#f0f6dc,#25300c)}
 body[data-sport=canoe]{--sp:light-dark(#2f6f8f,#8cc7e3);--spl:light-dark(#e3eff5,#14283a)}
@@ -37,15 +42,18 @@ body[data-sport=wrestling]{--sp:light-dark(#3f7d2c,#8fd174);--spl:light-dark(#e9
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.num,.tab{font-family:"Barlow Condensed",Barlow,sans-serif}
-header{background:var(--sp);color:#fff;padding:22px max(4vw,16px) 0}
+header{--hd:#5f5f46;background-color:var(--hd);background-image:linear-gradient(90deg,var(--hd) 0,var(--hd) 38%,rgba(95,95,70,.35) 100%),repeating-conic-gradient(#6f6f55 0 25%,#55553d 0 50%);background-size:auto,64px 64px;color:#fff;padding:22px max(4vw,16px) 14px;border-bottom:5px solid var(--sp)}
 .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.logo{height:40px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .foot{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:flex;justify-content:flex-end}.foot .logo{height:48px}
 @media(max-width:600px){.logo{height:30px}.foot .logo{height:36px}}
 header .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;max-width:1240px;margin:auto}
 h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:800;letter-spacing:.01em}
 .meta{font-size:14px;opacity:.9}
-.tabs{display:flex;gap:4px;max-width:1240px;margin:16px auto 0;overflow-x:auto}
-.tab{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:700;padding:10px 18px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;max-width:1240px;margin:16px auto 0}
+.tab{flex:1 0 auto;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:15.5px;font-weight:700;padding:6px 9px;min-height:36px;border-radius:8px;cursor:pointer}
+.sportsel{display:none;width:100%;margin-top:14px;font:700 18px "Barlow Condensed",Barlow,sans-serif;background:var(--bg);color:var(--sp);border:0}
+@media(max-width:700px){.tabs{display:none}.sportsel{display:block}}
+.tab:hover{background:rgba(255,255,255,.24)}
 .tab[aria-selected=true]{background:var(--bg);color:var(--sp)}
 .tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sp);outline-offset:2px}
 main{max-width:1240px;margin:auto;padding:18px max(4vw,16px) 48px}
@@ -143,6 +151,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 <header>
   <div class="row"><div class="brand"><h1>ELO Previsioni</h1><img class="logo" src="logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.remove()"></div><span class="meta" id="meta">Caricamento dati…</span></div>
   <div class="tabs" role="tablist" id="tabs"></div>
+  <select class="sportsel" id="sportsel" aria-label="Sport"></select>
 </header>
 <main>
   <div class="filters">
@@ -225,7 +234,9 @@ function nm(a){const A=DATA.sports[sport].athletes[a]||["?",""];return `${flag(A
 function catName(c){return esc(fullPool(sport,DATA.sports[sport].pools[c.p]))+(c.lab?" · "+esc(c.lab):"")}
 function render(){
   document.body.dataset.sport=sport;
-  $("tabs").innerHTML=Object.entries(SPORTS).filter(([k])=>k!=="tennis"&&has(k)).map(([k,v])=>`<button class="tab" role="tab" aria-selected="${k===sport}" data-s="${k}">${v}</button>`).join("");
+  const CORTO={beachvolley:"Beach Volley",bmx:"BMX",mtb:"MTB",canoe:"Canoe",pentathlon:"Pentathlon",climbing:"Climbing"},LS=Object.entries(SPORTS).filter(([k])=>k!=="tennis"&&has(k));
+  $("tabs").innerHTML=LS.map(([k,v])=>`<button class="tab" role="tab" aria-selected="${k===sport}" data-s="${k}" title="${v}">${CORTO[k]||v}</button>`).join("");
+  $("sportsel").innerHTML=LS.map(([k,v])=>`<option value="${k}"${k===sport?" selected":""}>${v}</option>`).join("");
   const T=prepare(sport),S=stats(T),V=EV(sport),L=T.filter(keep);
   $("meta").textContent=`Previsioni ELO alla vigilia di ogni torneo · dati del ${dI(REF())}`;
   const cal=S.bins.filter(b=>b.n).map(b=>`<li><span>${b.lo}–${b.lo+10}%</span><span class="bk" title="previsto ${Math.round(100*b.p/b.n)}%, reale ${Math.round(100*b.w/b.n)}%"><i style="width:${100*b.w/b.n}%"></i><u style="left:${100*b.p/b.n}%"></u></span><span class="r"><b>${pc(b.w,b.n)}</b> <span class="noc">(${b.n})</span></span></li>`).join("");
@@ -258,6 +269,7 @@ function renderTor(el){
 }
 const has=s=>DATA.sports[s]&&(DATA.sports[s].matches?.length||DATA.sports[s].events?.length);
 $("tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;sport=b.dataset.s;nTor=30;try{localStorage.setItem("prev-sport",sport)}catch(x){};render()};
+$("sportsel").onchange=e=>{sport=e.target.value;nTor=30;try{localStorage.setItem("prev-sport",sport)}catch(x){};render()};
 const seg=(id,f)=>$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));f(b.dataset.v==="1");nTor=30;render()};
 seg("fmaj",v=>fMaj=v);seg("fper",v=>fVera=v);
 $("more").onclick=()=>{nTor+=30;render()};

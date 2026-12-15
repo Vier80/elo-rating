@@ -40,6 +40,9 @@ DB = {
     "archery":      "42af48c9aad981d397fff87ba2cf51f3",
     "beachvolley":  "436f48c9aad981a4a3bde58868a7b657",
     "surfing":      "436f48c9aad981b3b268e19f794e574c",
+    "mtb":          "437f48c9aad981cbb644db9e06d5eca7",
+    "track":        "437f48c9aad9815eba66dd9cb821f464",
+    "triathlon":    "437f48c9aad98191bb62fca629b279f2",
 }
 
 # Pugilato: nessun agente risultati, si usano i database "Risultati A" e "Risultati B" di OlympicHUB
@@ -227,6 +230,15 @@ def righe_incontri(sport, pages):
             # niente ID WSL: nelle righe ISA manca, e lo stesso surfista va riconosciuto dal nome in WSL e ISA
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Turno"), g("Heat"), g("Surfista"),
                  g("NOC"), "", g("Posizione"), g("Punteggio"), g("Ordine turno"), "", ""]
+        elif sport == "mtb":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), "", "", g("Corridore"),
+                 g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
+        elif sport == "track":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), "", g("Corridore"),
+                 g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
+        elif sport == "triathlon":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Distanza"), g("Atleta"),
+                 g("NOC"), g("Codice WT"), g("Posizione"), g("Stato"), "", "", ""]
         elif sport == "shooting":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Fase"), g("Nome"),
                  g("Membri"), g("NOC"), g("ID ISSF"), g("Pos"), g("Punteggio"), g("Note"), g("ID ISSF membri")]
@@ -682,6 +694,34 @@ def build_bmx(rows):
     return _eventi(gare, "bmx")
 
 
+def build_classifica(sport, rows):
+    """MTB, ciclismo su pista, triathlon: una gara = torneo + prova; conta la posizione finale.
+    Senza posizione ma con DNF/LAP/REL/ABD/OVL/NC = a pari merito in fondo; DNS e squalificati esclusi.
+    Le squadre (pista a squadre, staffetta mista del triathlon) sono riconosciute dal nome (es. "Italy", "Japan II").
+    Campi: 0 data, 1 torneo, 2 livello, 3 sesso, 4 specialità/disciplina, 5 distanza, 6 nome, 7 noc, 8 id, 9 pos, 10 stato"""
+    gare, scart = collections.defaultdict(dict), 0
+    for f in rows:
+        st = f[10].strip().upper()
+        if (not f[0] or not f[6].strip() or st in ("DNS", "DSQ")
+                or re.search(r"\b(U1\d|U2[0-3]|youth|junior)\b", f[1], re.I)
+                or (f[9] in ("", None) and st not in ("DNF", "LAP", "REL", "ABD", "OVL", "NC"))):
+            scart += 1
+            continue
+        if sport == "track":
+            pool = f"{f[3]}'s {f[4]}"
+        elif sport == "triathlon":
+            pool = "Mixed Relay" if "staffetta" in f[4].lower() else f[3]
+        else:
+            pool = f[3]
+        squadra = (sport == "track" and (f[4].startswith("Team") or f[4] == "Madison")) or pool == "Mixed Relay"
+        k = ("T:" + _tok_nome(f[6])) if squadra else (f[8].strip() or "nm:" + f[7].strip() + ":" + _tok_nome(f[6]))
+        p = int(float(f[9])) if f[9] not in ("", None) else None
+        lab = f[5] if sport == "triathlon" and f[5] and f[5] != "Standard" and pool != "Mixed Relay" else ""
+        gare[(f[0][:10], pool, f[1].strip(), f[2].strip(), lab)][k] = (p, f[6].strip(), f[7].strip())
+    print(f"  {sport}: scartati {scart}")
+    return _eventi(gare, sport)
+
+
 # categorie IWF attualmente in uso (dai Mondiali 2026): le vecchie sono ricondotte alla più vicina
 WL_CAT = {"Men": [60, 65, 70, 75, 85, 95, 110], "Women": [49, 53, 57, 61, 69, 77, 86]}
 
@@ -1100,6 +1140,7 @@ def main():
                                 else build_bmx(rows) if sport == "bmx"
                                 else build_canoe(rows) if sport == "canoe"
                                 else build_weightlifting(rows) if sport == "weightlifting"
+                                else build_classifica(sport, rows) if sport in ("mtb", "track", "triathlon")
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
