@@ -1,6 +1,6 @@
 """Agente ELO Rating
 Legge i risultati dai database Notion degli agenti (badminton, judo, lotta, scherma, squash,
-tennistavolo, vela), scarica le classifiche ELO del tennis da Tennis Abstract, calcola i dati
+tennistavolo, vela, tennis ATP e WTA…), calcola i dati
 e rigenera index.html (l'app ELO Rating) a partire da template.html,
 più previsioni.html (l'app ELO Previsioni) da template_previsioni.html.
 
@@ -43,6 +43,9 @@ DB = {
     "mtb":          "437f48c9aad981cbb644db9e06d5eca7",
     "track":        "437f48c9aad9815eba66dd9cb821f464",
     "triathlon":    "437f48c9aad98191bb62fca629b279f2",
+    "trampoline":   "438f48c9aad98107a30ccaaee203293d",
+    "tennis_atp":   "438f48c9aad981cf96f1fa74d55b3e9a",   # ATP e WTA insieme formano lo sport "tennis"
+    "tennis_wta":   "438f48c9aad9810b8740dd498722b99a",
 }
 
 # Pugilato: nessun agente risultati, si usano i database "Risultati A" e "Risultati B" di OlympicHUB
@@ -236,6 +239,22 @@ def righe_incontri(sport, pages):
         elif sport == "track":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), "", g("Corridore"),
                  g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
+        elif sport == "trampoline":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), "", "", g("Ginnasta"),
+                 g("NOC"), g("ID FIG"), g("Posizione"), "", "", "", ""]
+        elif sport in ("tennis_atp", "tennis_wta"):  # vincitore sempre Player 1; ogni incontro va nel totale e nella sua superficie
+            if g("Esito") in ("Walkover", "Interrotto"):
+                continue
+            tour = "ATP" if sport == "tennis_atp" else "WTA"
+            ida = "ID ATP" if tour == "ATP" else "ID TML"
+            base = [g("Data"), g("Torneo"), g("Livello"), tour, tour, g("Turno"), g("Player 1"),
+                    g("Player 1"), g("NOC 1"), g(ida + " 1"), g("Player 2"), g("NOC 2"), g(ida + " 2"), g("Score")]
+            out.append(base)
+            sup = {"Cemento": "Hard", "Terra battuta": "Clay", "Erba": "Grass"}.get(g("Superficie"))
+            if not sup:
+                continue
+            r = list(base)
+            r[4] = f"{tour} {sup}"
         elif sport == "triathlon":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Disciplina"), g("Distanza"), g("Atleta"),
                  g("NOC"), g("Codice WT"), g("Posizione"), g("Stato"), "", "", ""]
@@ -292,13 +311,13 @@ ROUND_ORDER = {
     "Quarter Final": 5, "Quarter-Final": 5, "Repechage": 6, "Semi Final": 7, "Semi-Final": 7,
     "Bronze": 8, "Final": 9, "Group Stage": 1, "Qualifying Group": 0, "Qualifying Round 1": 0,
     "Qualifying Round 2": 0, "Qualifying Round 3": 0, "Qualifying Round 4": 0, "Qualification Elimination Round": 0,
-    "Preliminare da 256": 0, "Preliminare da 128": 1, "Preliminare da 64": 1, "Tabellone da 128": 2,
+    "Preliminare da 256": 0, "Preliminare da 128": 1, "Preliminare da 64": 1, "Tabellone da 128": 1.5,
     "Tabellone da 64": 2, "Tabellone da 32": 3, "Tabellone da 16": 4, "Quarti di finale": 5, "Semifinale": 7,
     "Finale 3° posto": 8, "Finale": 9, "Qualif.": 1, "A | Round 1": 1, "B | Round 1": 1, "A | Round 2": 2,
     "B | Round 2": 2, "A | Round 3": 3, "B | Round 3": 3, "Round 2": 2, "Round 3": 3, "Round 4": 4, "Round 5": 5,
     "Preliminaries": 2, "Semi": 7, "Quarter": 5, "1/16 Final": 2, "1/8 Final": 3, "1/4 Final": 5, "1/2 Final": 7, "Final 3-5": 8, "Final 3-4": 8, "Final 1-2": 9,
-    "Qualificazione turno 1": 0, "Qualificazione turno 2": 0, "Lucky loser": 0, "Tabellone da 12": 3, "Tabellone da 18": 3,
-    "Tabellone da 24": 3,
+    "Qualificazione turno 1": 0, "Qualificazione turno 2": 0.3, "Lucky loser": 0, "Tabellone da 12": 3, "Tabellone da 18": 3,
+    "Tabellone da 24": 3, "Qualificazione turno 3": 0.6, "Girone": 5, "Turno unico": 5,
 }
 
 SCORE_PAIR = re.compile(r"(\d+)\s*-\s*(\d+)")
@@ -1127,10 +1146,14 @@ def main():
     ora = datetime.datetime.now(ROMA) if ROMA else datetime.datetime.now()
     out = {"generated": ora.strftime("%Y-%m-%d %H:%M"), "sports": {}}
     print("Lettura Notion…")
+    tennis = []
     for sport, db in DB.items():
         pages = notion_query(db)
         print(f"  {sport}: {len(pages)} righe lette")
         rows = righe_incontri(sport, pages)
+        if sport.startswith("tennis_"):   # ATP e WTA: si calcolano insieme più sotto
+            tennis += rows
+            continue
         if sport == "surfing":
             rows = heat_a_incontri(rows)
         out["sports"][sport] = (build_vela(rows) if sport == "vela" else build_shooting(rows) if sport == "shooting"
@@ -1140,7 +1163,7 @@ def main():
                                 else build_bmx(rows) if sport == "bmx"
                                 else build_canoe(rows) if sport == "canoe"
                                 else build_weightlifting(rows) if sport == "weightlifting"
-                                else build_classifica(sport, rows) if sport in ("mtb", "track", "triathlon")
+                                else build_classifica(sport, rows) if sport in ("mtb", "track", "triathlon", "trampoline")
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
@@ -1153,9 +1176,8 @@ def main():
     else:
         print("Pugilato (piazzamenti da Risultati A e B)…")
         out["sports"]["boxing"] = build_boxing(righe_boxing())
-    print("Tennis Abstract…")
-    aggiorna_tennis()
-    out["sports"]["tennis"] = build_tennis()
+    if tennis:   # tennis dagli agenti ATP e WTA (Tennis Abstract non si usa più)
+        out["sports"]["tennis"] = build_incontri("tennis", tennis)
     if PROVA:
         print("Modalità prova: index.html NON modificato.")
         return

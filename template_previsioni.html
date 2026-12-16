@@ -25,6 +25,7 @@ body[data-sport=surfing]{--sp:light-dark(#0b7d8c,#4fc8d6);--spl:light-dark(#d9f1
 body[data-sport=mtb]{--sp:light-dark(#5b7d1e,#a3cf5a);--spl:light-dark(#ebf2dc,#26311a)}
 body[data-sport=track]{--sp:light-dark(#c2255c,#f783ac);--spl:light-dark(#fbe3ec,#3a1424)}
 body[data-sport=triathlon]{--sp:light-dark(#1864ab,#74b6f0);--spl:light-dark(#dfeaf7,#13263a)}
+body[data-sport=trampoline]{--sp:light-dark(#7048e8,#b197fc);--spl:light-dark(#ece6fd,#241a40)}
 body[data-sport=squash]{--sp:light-dark(#c8620f,#f5a35c);--spl:light-dark(#fcecdd,#3a2414)}
 body[data-sport=tennis]{--sp:light-dark(#5f7d00,#bcd94a);--spl:light-dark(#f0f6dc,#25300c)}
 body[data-sport=canoe]{--sp:light-dark(#2f6f8f,#8cc7e3);--spl:light-dark(#e3eff5,#14283a)}
@@ -169,7 +170,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <p><b>Incontri vinti dal favorito</b>: quante volte ha vinto chi aveva il rating più alto alla vigilia (negli sport a classifica: quante volte, presi due atleti qualsiasi della stessa gara, è arrivato davanti quello con il rating più alto). <b>Vincitore = 1° favorito</b> e <b>tra i primi 3</b>: in quante categorie il vincitore era il primo, o tra i primi tre, della lista dei favoriti. <b>Medaglie indovinate</b>: se in una categoria ci sono 4 medagliati, si guardano i primi 4 favoriti e si conta quanti sono andati davvero a medaglia.</p>
     <p><b>Affidabilità</b>: gli incontri sono raggruppati per quanto era favorito il favorito (50–60%, 60–70%…). Se le previsioni sono buone, chi era dato al 70–80% vince circa 3 volte su 4: la barra colorata è quanto ha vinto davvero, la riga nera quanto era previsto.</p>
     <p><b>Previsioni vere</b>: K, moltiplicatori e regole dell'ELO sono stati scelti il 13/12/2026 guardando i risultati fino a quel giorno, quindi sui tornei precedenti le previsioni sono un po' favorite. I tornei iniziati dopo quella data (segnati "previsione vera") sono una prova pulita: il modello non li aveva mai visti.</p>
-    <p><b>Grandi eventi</b>: solo i tornei con peso 1,2 o più (Olimpiadi, Mondiali, finali di Coppa del Mondo, World Masters, WTT Finals, Grand Prix Final, Finale Coppa del Mondo di equitazione…), cioè quelli più simili ai Giochi. Il tennis non c'è perché il suo ELO viene da Tennis Abstract.</p>
+    <p><b>Grandi eventi</b>: solo i tornei con peso 1,2 o più (Olimpiadi, Mondiali, finali di Coppa del Mondo, World Masters, WTT Finals, Grand Prix Final, Finale Coppa del Mondo di equitazione…), cioè quelli più simili ai Giochi. Nel tennis contano le classifiche Overall di ATP e WTA (le superfici ripetono gli stessi incontri).</p>
     <p>Medaglie: negli sport a incontri l'oro è il vincitore della finale, l'argento lo sconfitto, il bronzo chi vince la finale per il 3° posto (o, dove non c'è, chi perde in semifinale). Le categorie in cui la finale non è riconoscibile nei dati (alcuni tornei di boxe) contano solo per gli incontri. Asterisco = rating provvisorio alla vigilia.</p>
   </details>
 </main>
@@ -190,7 +191,7 @@ function prepare(sp){
     if(dt<o.from)o.from=dt;if(dt>o.to)o.to=dt;return o};
   HOOK=V?(s_,i,S,pre)=>{const e=d.events[i],o=tor(e[2],e[0]);
       o.cats.set("e"+i,{p:e[1],lab:e[4]||"",ev:true,part:S.map(([s,pos],x)=>({a:s.a,r0:pre[x],n0:s.n,pos})),M:[]})}
-    :(s_,i,a,b)=>{const m=d.matches[i],o=tor(m[2],m[0]);let c=o.cats.get(m[1]);
+    :(s_,i,a,b)=>{const m=d.matches[i];if(sp==="tennis"&&d.pools[m[1]].includes(" "))return;const o=tor(m[2],m[0]);let c=o.cats.get(m[1]);
       if(!c){c={p:m[1],lab:"",part:new Map(),M:[]};o.cats.set(m[1],c)}
       for(const s of [a,b])if(!c.part.has(s.a))c.part.set(s.a,{a:s.a,r0:s.r,n0:s.n,out:"",pos:0});
       const fa=c.part.get(a.a).r0,fb=c.part.get(b.a).r0,rd=(d.rounds[m[3]]||"").trim();
@@ -234,7 +235,7 @@ function nm(a){const A=DATA.sports[sport].athletes[a]||["?",""];return `${flag(A
 function catName(c){return esc(fullPool(sport,DATA.sports[sport].pools[c.p]))+(c.lab?" · "+esc(c.lab):"")}
 function render(){
   document.body.dataset.sport=sport;
-  const CORTO={beachvolley:"Beach Volley",bmx:"BMX",mtb:"MTB",canoe:"Canoe",pentathlon:"Pentathlon",climbing:"Climbing"},LS=Object.entries(SPORTS).filter(([k])=>k!=="tennis"&&has(k));
+  const CORTO={beachvolley:"Beach Volley",bmx:"BMX",mtb:"MTB",canoe:"Canoe",pentathlon:"Pentathlon",climbing:"Climbing"},LS=Object.entries(SPORTS).filter(([k])=>has(k));
   $("tabs").innerHTML=LS.map(([k,v])=>`<button class="tab" role="tab" aria-selected="${k===sport}" data-s="${k}" title="${v}">${CORTO[k]||v}</button>`).join("");
   $("sportsel").innerHTML=LS.map(([k,v])=>`<option value="${k}"${k===sport?" selected":""}>${v}</option>`).join("");
   const T=prepare(sport),S=stats(T),V=EV(sport),L=T.filter(keep);
@@ -278,7 +279,7 @@ try{
   DATA=JSON.parse($("elo-data").textContent);
   try{const RN=new Intl.DisplayNames(["en"],{type:"region"});for(const sp of Object.values(DATA.sports))for(const a of sp.athletes||[])if(a[0]===a[1]&&ISO[a[1]]&&!ISO[a[1]].includes("-"))a[0]=RN.of(ISO[a[1]].toUpperCase())||a[0];}catch(e){}
   let s0="judo";try{s0=localStorage.getItem("prev-sport")||s0}catch(e){}
-  sport=has(s0)&&s0!=="tennis"?s0:Object.keys(SPORTS).find(k=>k!=="tennis"&&has(k));
+  sport=has(s0)&&true?s0:Object.keys(SPORTS).find(k=>has(k));
   render();
 }catch(e){$("meta").textContent="Impossibile caricare i dati: "+e.message;console.error(e)}
 }
