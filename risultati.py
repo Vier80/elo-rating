@@ -321,8 +321,11 @@ def _elabora(sport, righe):
 def scrivi(generato):
     """Scrive tutti i file JSON dell'app Results. Restituisce un breve riepilogo."""
     os.makedirs(CARTELLA, exist_ok=True)
-    indice = {"generated": generato, "sports": [], "athletes": []}
+    indice = {"generated": generato, "sports": [], "athletes": [], "latest": []}
     righe_tot = 0
+    sette = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+    oggi = datetime.date.today().isoformat()
+    ultimi = []
     for sport in sorted(_raccolta, key=lambda k: SPORT[k]["name"]):
         try:
             d = _elabora(sport, _raccolta[sport])
@@ -336,10 +339,36 @@ def scrivi(generato):
         date = [x[0] for x in d["x"] if x[0]]
         indice["sports"].append({"key": sport, "name": d["name"], "kind": d["kind"], "rows": len(d["rows"]),
                                  "athletes": len(d["athletes"]), "tournaments": len(d["tournaments"]),
-                                 "from": min(date) if date else "", "to": max(date) if date else ""})
+                                 "from": min(date) if date else "", "to": max(date) if date else "",
+                                 "last7": sum(1 for x in date if sette <= x <= oggi)})
+        # i risultati più recenti di ogni sport (per il riquadro "Latest" della home)
+        visti = set()
+        for i, x in enumerate(d["x"]):
+            if not x[0] or x[0] > oggi:
+                continue
+            k = (x[1], x[3], x[2])
+            if k in visti:
+                continue
+            visti.add(k)
+            A = d["athletes"]
+            if d["kind"] == "m":
+                a, b = (x[6], x[5]) if x[7] == 2 else (x[5], x[6])
+                if a < 0 or b < 0:
+                    continue
+                ultimi.append([x[0], sport, d["tournaments"][x[1]][0], " ".join(v for v in (x[2], x[3]) if v), x[4],
+                               A[a][0], A[a][1], a, A[b][0], A[b][1], b, x[8], x[7]])
+            else:
+                if x[5] < 0:
+                    continue
+                ultimi.append([x[0], sport, d["tournaments"][x[1]][0], " ".join(v for v in (x[2], x[3]) if v), x[4],
+                               A[x[5]][0], A[x[5]][1], x[5], "", "", -1, x[8] or x[10], -1])
+            if len(visti) >= 2:
+                break
         for j, (nome, noc, n) in enumerate(d["athletes"]):
             indice["athletes"].append([nome, noc, sport, j, n])
         print(f"  Results: {sport}: {len(d['rows'])} righe, {len(d['athletes'])} atleti")
+    ultimi.sort(key=lambda u: u[0], reverse=True)
+    indice["latest"] = ultimi[:8]
     with open(os.path.join(CARTELLA, "indice.json"), "w", encoding="utf-8") as f:
         json.dump(indice, f, ensure_ascii=False, separators=(",", ":"))
     return f"{len(indice['sports'])} sport, {righe_tot} righe"
