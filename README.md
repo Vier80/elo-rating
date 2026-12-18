@@ -14,6 +14,21 @@ da Tennis Abstract, ricalcola tutto e ripubblica la pagina su **https://vier80.g
 | `tennis_atp.csv`, `tennis_wta.csv` | Ultime classifiche tennis salvate (servono se Tennis Abstract non risponde) |
 | `.github/workflows/aggiorna.yml` | Il "motore" che fa girare l'agente su GitHub |
 
+## App Results (archivio risultati)
+
+Stessa lettura di Notion, seconda app: **https://vier80.github.io/elo-rating/risultati/**
+Contiene tutte le righe dei 26 database "Risultati" della pagina "⚙️ Agenti" (tutte le colonne),
+con ricerca e filtri, scheda atleta, testa a testa (H2H) ed esportazione CSV.
+
+| File | A cosa serve |
+|---|---|
+| `risultati.py` | Prepara i dati dell'app Results (lo chiama `agente_elo.py`) |
+| `risultati/index.html` | L'app Results (grafica; non contiene dati) |
+| `risultati/data/*.json` | I dati, uno per sport, rigenerati ogni giorno dall'agente |
+
+Se si aggiunge un nuovo agente risultati: aggiungere il database in `DB` di `agente_elo.py`
+e le colonne in `SPORT` di `risultati.py`.
+
 ## Secret necessari
 
 - `NOTION_TOKEN`: token dell'integrazione Notion "Agente ELO", collegata alla pagina "⚙️ Agenti".

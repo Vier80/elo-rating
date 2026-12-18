@@ -1,0 +1,345 @@
+"""App Results – esportazione dei risultati degli agenti.
+
+Questo modulo NON legge Notion da solo: riceve le righe che agente_elo.py ha già letto
+(una sola lettura per entrambe le app) e scrive i file dell'app Results:
+
+    risultati/data/<sport>.json   tutti i risultati di uno sport (tutte le colonne Notion)
+    risultati/data/indice.json    elenco sport + indice atleti per la ricerca globale
+
+L'app (risultati/index.html) carica questi file e permette ricerca, filtri, scheda atleta e H2H.
+Se qualcosa va storto qui, l'app ELO viene aggiornata lo stesso (gli errori sono solo segnalati).
+"""
+import collections, datetime, json, os, re, unicodedata
+
+CARTELLA = os.path.join("risultati", "data")
+
+# Proprietà Notion che non contengono dati utili da mostrare
+TIPI_ESCLUSI = {"relation", "rollup", "people", "files", "created_by", "last_edited_by", "button",
+                "created_time", "last_edited_time", "verification"}
+
+# ------------------------------------------------------------------ ruoli delle colonne per sport
+# t = "m" incontri (vincitore/sconfitto)  |  t = "r" classifiche (posizione)
+# Una stringa = una colonna; una lista = colonne unite con uno spazio; una tupla = la prima non vuota.
+M = "m"
+R = "r"
+SPORT = {
+    "archery":      dict(t=M, name="Archery", lvl="Livello", ev=["Tipo", "Categoria"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID WA 1", "ID WA 2"),
+                         sc=["Score", "Decisione"], win="P1"),
+    "badminton":    dict(t=M, name="Badminton", lvl="Categoria", ev=["Disciplina"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID BWF 1", "ID BWF 2"),
+                         sc=["Score"], win=None),
+    "beachvolley":  dict(t=M, name="Beach Volleyball", lvl="Livello", ev=[], rd="Turno",
+                         p=("Coppia 1", "Coppia 2"), n=("NOC 1", "NOC 2"), i=("ID VIS 1", "ID VIS 2"),
+                         sc=["Score", "Esito"], win="P1"),
+    "bmx":          dict(t=R, name="BMX Racing", lvl="Livello", ev=[], ph=[], a="Corridore", i="ID UCI",
+                         pos="Posizione", st="Stato"),
+    "boxing":       dict(t=M, name="Boxing", lvl="Livello", ev=["Categoria"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=(None, None),
+                         sc=["Decisione", "Score", "Round"], win="P1"),
+    "canoe":        dict(t=R, name="Canoe Slalom", lvl="Livello", ev=["Specialità"], ph=["Turno"], a="Atleta",
+                         i="ID ICF", pos="Piazzamento finale", st="Stato"),
+    "climbing":     dict(t=R, name="Sport Climbing", lvl="Livello", ev=["Disciplina"], ph=["Turno"], a="Player",
+                         i="ID WC", pos="Posizione turno", fin="Piazzamento"),
+    "road":         dict(t=R, name="Cycling Road", lvl="Livello", ev=["Specialità"], ph=["Tappa"], a="Corridore",
+                         i="ID UCI", pos="Posizione", st="Stato", gara_fase=True),
+    "track":        dict(t=R, name="Cycling Track", lvl="Livello", ev=["Specialità"], ph=[], a="Corridore",
+                         i="ID UCI", pos="Posizione", st="Stato"),
+    "equestrian":   dict(t=R, name="Equestrian", lvl="Livello", gen=None, ev=["Disciplina", "Tipo"], ph=["Prova"],
+                         a="Cavaliere", i="ID FEI", pos="Posizione", st="Stato", extra="Cavallo", gara_fase=True),
+    "scherma":      dict(t=M, name="Fencing", lvl="Livello", ev=["Arma", "Gara"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID FIE 1", "ID FIE 2"),
+                         sc=["Score"], win=None),
+    "judo":         dict(t=M, name="Judo", lvl="Tipo Torneo", ev=["Categoria"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID IJF 1", "ID IJF 2"),
+                         sc=["Score"], win="Winner"),
+    "pentathlon":   dict(t=R, name="Modern Pentathlon", lvl="Livello", ev=[], ph=["Fase", "Gruppo"], a="Player",
+                         i="ID UIPM", pos="Posizione", res="Totale"),
+    "vela":         dict(t=R, name="Sailing", date=("Data fine", "Data inizio"), tour="Evento", lvl="Tipo Evento",
+                         gen=None, ev=["Classe"], ph=[], a="Timoniere", a2="Prodiere", i="ID WS 1", i2="ID WS 2",
+                         pos="Posizione", res="Punti netti", extra="Barca"),
+    "shooting":     dict(t=R, name="Shooting", lvl="Livello", ev=["Disciplina"], ph=["Fase"], a="Nome",
+                         i="ID ISSF", pos="Pos", res="Punteggio", extra="Membri"),
+    "squash":       dict(t=M, name="Squash", lvl=None, ev=[], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=(None, None),
+                         sc=["Score"], win=None),
+    "surfing":      dict(t=R, name="Surfing", lvl="Livello", ev=[], ph=["Turno", "Heat"], a="Surfista",
+                         i=None, pos="Posizione", res="Punteggio", st="Stato", fin=None, ordine="Ordine turno"),
+    "tennistavolo": dict(t=M, name="Table Tennis", lvl="Categoria", ev=["Disciplina"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID ITTF 1", "ID ITTF 2"),
+                         sc=["Score"], win="P1"),
+    "taekwondo":    dict(t=M, name="Taekwondo", lvl="Livello", ev=["Categoria"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=(None, None),
+                         sc=["Decisione", "Score"], win="P1"),
+    "tennis":       dict(t=M, name="Tennis", lvl="Livello", gen="Tour", ev=["Superficie"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"),
+                         i=(("ID ATP 1", "ID TML 1"), ("ID ATP 2", "ID TML 2")),
+                         sc=[("Set", "Score"), "Esito"], win="P1"),
+    "trampoline":   dict(t=R, name="Trampoline", lvl="Livello", ev=[], ph=[], a="Ginnasta", i="ID FIG",
+                         pos="Posizione"),
+    "triathlon":    dict(t=R, name="Triathlon", lvl="Livello", ev=["Disciplina", "Distanza"], ph=[], a="Atleta",
+                         i="Codice WT", pos="Posizione", st="Stato"),
+    "mtb":          dict(t=R, name="Mountain Bike", lvl="Livello", ev=[], ph=[], a="Corridore", i="ID UCI",
+                         pos="Posizione", st="Stato"),
+    "weightlifting": dict(t=R, name="Weightlifting", lvl="Livello", ev=["Categoria"], ph=["Fascia"], a="Atleta",
+                          i=None, pos="Posizione", res="Totale"),
+    "wrestling":    dict(t=M, name="Wrestling", lvl="Tipo Torneo", ev=["Stile", "Categoria"], rd="Turno",
+                         p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID UWW 1", "ID UWW 2"),
+                         sc=["Score"], win="Vincitore"),
+}
+# colonne di risultato cercate se lo sport non ne indica una
+RES_AUTO = ["Tempo", "Time", "Punteggio", "Totale", "Punti", "Score", "Risultato", "Distacco"]
+TRADUZIONI_EV = {"Fioretto": "Foil", "Spada": "Épée", "Sciabola": "Sabre", "Individuale": "Individual",
+                 "Squadre": "Team", "Cemento": "Hard", "Terra battuta": "Clay", "Erba": "Grass"}
+
+_raccolta = collections.defaultdict(list)   # sport -> lista di righe {colonna: valore}
+_ordine_col = collections.defaultdict(list)  # sport -> colonne nell'ordine in cui compaiono
+
+
+# ------------------------------------------------------------------ lettura delle pagine Notion
+
+def _testo(p):
+    """Valore di una proprietà Notion come testo (tutti i tipi utili)."""
+    t = p.get("type")
+    v = p.get(t)
+    if t in ("title", "rich_text"):
+        return "".join(x.get("plain_text", "") for x in v or []).strip()
+    if t in ("select", "status"):
+        return (v or {}).get("name", "")
+    if t == "multi_select":
+        return ", ".join(x.get("name", "") for x in v or [])
+    if t == "number":
+        if v is None:
+            return ""
+        return str(int(v)) if float(v).is_integer() else str(v)
+    if t == "date":
+        v = v or {}
+        a, b = (v.get("start") or "")[:10], (v.get("end") or "")[:10]
+        return f"{a} → {b}" if a and b and b != a else a
+    if t in ("url", "email", "phone_number"):
+        return v or ""
+    if t == "checkbox":
+        return "✓" if v else ""
+    if t == "unique_id":
+        v = v or {}
+        return f"{v.get('prefix') or ''}{'-' if v.get('prefix') else ''}{v.get('number') or ''}"
+    if t == "formula":
+        f = v or {}
+        x = f.get(f.get("type"))
+        if isinstance(x, dict):
+            return (x.get("start") or "")[:10]
+        if isinstance(x, bool):
+            return "✓" if x else ""
+        if isinstance(x, float) and x.is_integer():
+            x = int(x)
+        return "" if x is None else str(x)
+    return ""
+
+
+def aggiungi(sport_db, pages):
+    """Da chiamare per ogni database letto da agente_elo.py (sport_db = chiave del dizionario DB)."""
+    sport = "tennis" if sport_db.startswith("tennis_") else sport_db
+    if sport not in SPORT:
+        return
+    tour = {"tennis_atp": "ATP", "tennis_wta": "WTA"}.get(sport_db)
+    ordine = _ordine_col[sport]
+    visti = set(ordine)
+    for pg in pages:
+        riga = {}
+        if tour:
+            riga["Tour"] = tour
+        for nome, p in (pg.get("properties") or {}).items():
+            if p.get("type") in TIPI_ESCLUSI:
+                continue
+            riga[nome] = _testo(p)
+            if nome not in visti:
+                visti.add(nome)
+                ordine.append(nome)
+        _raccolta[sport].append(riga)
+    if tour and "Tour" not in visti:
+        ordine.insert(0, "Tour")
+
+
+# ------------------------------------------------------------------ elaborazione
+
+def _g(riga, spec):
+    if not spec:
+        return ""
+    if isinstance(spec, str):
+        return (riga.get(spec) or "").strip()
+    if isinstance(spec, tuple):
+        for s in spec:
+            v = _g(riga, s)
+            if v:
+                return v
+        return ""
+    return " ".join(v for v in (_g(riga, s) for s in spec) if v)
+
+
+def _norm(nome):
+    n = unicodedata.normalize("NFKD", nome or "")
+    n = "".join(c for c in n if not unicodedata.combining(c))
+    return re.sub(r"[^A-Z0-9]+", " ", n.upper()).strip()
+
+
+def _con_anno(nome, data):
+    nome = (nome or "").strip()
+    if not nome or re.search(r"(19|20)\d\d", nome) or len(data) < 4:
+        return nome
+    return f"{nome} {data[:4]}"
+
+
+_PAIR = re.compile(r"(\d+)\s*[-–:]\s*(\d+)")
+_WO = re.compile(r"\b(w/?o|walkover|walk over|forfeit|fusen|kiken|dns|vfo|wdr)\b", re.I)
+
+
+def _vincitore_da_score(score):
+    """1 se ha vinto Player 1, 2 se Player 2, 0 se non si capisce. Con più set conta i set vinti."""
+    if not score or _WO.search(score):
+        return 0
+    coppie = [(int(a), int(b)) for a, b in _PAIR.findall(score)]
+    if not coppie:
+        return 0
+    if len(coppie) == 1:
+        a, b = coppie[0]
+    else:
+        a = sum(1 for x, y in coppie if x > y)
+        b = sum(1 for x, y in coppie if y > x)
+    return 1 if a > b else 2 if b > a else 0
+
+
+def _num(s):
+    m = re.search(r"\d+", s or "")
+    return int(m.group()) if m else None
+
+
+def _rango_fase(f):
+    f = (f or "").lower()
+    if re.search(r"semi|1/2|half", f):
+        return 2
+    if re.search(r"quart|1/4", f):
+        return 1.5
+    if re.search(r"final", f):
+        return 3
+    return 1
+
+
+class _Entita:
+    def __init__(self):
+        self.idx, self.lista, self.nomi, self.noc, self.n = {}, [], [], [], []
+
+    def get(self, nome, noc, id_):
+        nome, noc, id_ = (nome or "").strip(), (noc or "").strip(), (id_ or "").strip()
+        if not nome and not id_:
+            return -1
+        ids = "/".join(sorted(x.strip() for x in re.split(r"[,/]", id_) if x.strip()))
+        k = ("id:" + ids) if ids else ("nm:" + _norm(nome) + "|" + noc)
+        if k not in self.idx:
+            self.idx[k] = len(self.lista)
+            self.lista.append(k)
+            self.nomi.append(collections.Counter())
+            self.noc.append(collections.Counter())
+            self.n.append(0)
+        j = self.idx[k]
+        if nome:
+            self.nomi[j][nome] += 1
+        if noc:
+            self.noc[j][noc] += 1
+        self.n[j] += 1
+        return j
+
+    def tabella(self):
+        return [[(c.most_common(1)[0][0] if c else ""), (d.most_common(1)[0][0] if d else ""), n]
+                for c, d, n in zip(self.nomi, self.noc, self.n)]
+
+
+def _elabora(sport, righe):
+    s = SPORT[sport]
+    cols = list(_ordine_col[sport])
+    ent = _Entita()
+    tornei, t_idx = [], {}
+    res_col = s.get("res")
+    if s["t"] == R and not res_col:
+        res_col = next((c for c in RES_AUTO if c in cols), None)
+    out = []
+    oggi = datetime.date.today().isoformat()
+    for r in righe:
+        data = _g(r, s.get("date", "Data"))[:10]
+        torneo = _g(r, s.get("tour", "Torneo"))
+        lvl = _g(r, s.get("lvl"))
+        tk = (_con_anno(torneo, data), lvl)
+        if tk not in t_idx:
+            t_idx[tk] = len(tornei)
+            tornei.append(list(tk))
+        gen = _g(r, s.get("gen", "Gender"))
+        ev = " ".join(TRADUZIONI_EV.get(x, x) for x in _g(r, s["ev"]).split(" ") if x) if s["ev"] else ""
+        if s["t"] == M:
+            p1, p2 = _g(r, s["p"][0]), _g(r, s["p"][1])
+            n1, n2 = _g(r, s["n"][0]), _g(r, s["n"][1])
+            if not p1 and n1:   # prove a squadre (es. scherma): la squadra è la nazione
+                p1 = n1
+            if not p2 and n2:
+                p2 = n2
+            e1 = ent.get(p1, n1, _g(r, s["i"][0]))
+            e2 = ent.get(p2, n2, _g(r, s["i"][1]))
+            score = _g(r, s["sc"])
+            w = s.get("win")
+            if w == "P1":
+                vinc = 1 if e1 >= 0 else 0
+            elif w:
+                wv = _norm(_g(r, w))
+                vinc = 1 if wv and wv == _norm(p1) else 2 if wv and wv == _norm(p2) else _vincitore_da_score(score)
+            else:
+                vinc = _vincitore_da_score(score)
+            x = [data, t_idx[tk], gen, ev, _g(r, s.get("rd")), e1, e2, vinc, score]
+        else:
+            n = _g(r, s.get("n", "NOC"))
+            e1 = ent.get(_g(r, s["a"]), n, _g(r, s.get("i")))
+            e2 = ent.get(_g(r, s.get("a2")), n, _g(r, s.get("i2"))) if s.get("a2") else -1
+            if e1 < 0 and e2 >= 0:
+                e1, e2 = e2, -1
+            pos_t = _g(r, s.get("pos"))
+            fin = s.get("fin", s.get("pos"))
+            fase = _g(r, s.get("ph"))
+            st = _g(r, s.get("st"))
+            res = _g(r, res_col)
+            x = [data, t_idx[tk], gen, ev, fase, e1, e2, _num(pos_t), pos_t, res, st,
+                 _num(_g(r, fin)) if fin else None, _g(r, s.get("extra")), _num(_g(r, s.get("ordine")))]
+        out.append(([r.get(c, "") for c in cols], x))
+    # ordine: data più recente prima
+    out.sort(key=lambda t: (t[1][0] or ""), reverse=True)
+    tab = ent.tabella()
+    # Gare per le classifiche: posizione "finale" di ogni atleta in ogni gara
+    return {
+        "key": sport, "name": s["name"], "kind": s["t"], "generated": "",
+        "cols": cols, "rows": [o[0] for o in out], "x": [o[1] for o in out],
+        "tournaments": tornei, "athletes": tab, "res": res_col or "",
+        "garaFase": bool(s.get("gara_fase")),
+    }
+
+
+def scrivi(generato):
+    """Scrive tutti i file JSON dell'app Results. Restituisce un breve riepilogo."""
+    os.makedirs(CARTELLA, exist_ok=True)
+    indice = {"generated": generato, "sports": [], "athletes": []}
+    righe_tot = 0
+    for sport in sorted(_raccolta, key=lambda k: SPORT[k]["name"]):
+        try:
+            d = _elabora(sport, _raccolta[sport])
+        except Exception as e:  # uno sport con problemi non blocca gli altri
+            print(f"  Results: ERRORE su {sport}: {e}")
+            continue
+        d["generated"] = generato
+        with open(os.path.join(CARTELLA, f"{sport}.json"), "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+        righe_tot += len(d["rows"])
+        date = [x[0] for x in d["x"] if x[0]]
+        indice["sports"].append({"key": sport, "name": d["name"], "kind": d["kind"], "rows": len(d["rows"]),
+                                 "athletes": len(d["athletes"]), "tournaments": len(d["tournaments"]),
+                                 "from": min(date) if date else "", "to": max(date) if date else ""})
+        for j, (nome, noc, n) in enumerate(d["athletes"]):
+            indice["athletes"].append([nome, noc, sport, j, n])
+        print(f"  Results: {sport}: {len(d['rows'])} righe, {len(d['athletes'])} atleti")
+    with open(os.path.join(CARTELLA, "indice.json"), "w", encoding="utf-8") as f:
+        json.dump(indice, f, ensure_ascii=False, separators=(",", ":"))
+    return f"{len(indice['sports'])} sport, {righe_tot} righe"

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results</title>
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta name="apple-mobile-web-app-title" content="Results">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Results – archivio dei risultati degli agenti. Stessa grafica dell'app ELO Rating. */
+:root{color-scheme:light;--bg:#f1ede3;--ink:#2b2a26;--mute:#6f6a5d;--line:#dbd3c1;--card:#e9e3d4;--paper:#f8f5ee;--sp:#6b6b3a;--spl:#ecebd9;--up:#1d7a4a;--dn:#b23a3a}
+body[data-sport=badminton]{--sp:light-dark(#139a7a,#4fd1ad);--spl:light-dark(#e2f6f0,#123a31)}
+body[data-sport=scherma]{--sp:light-dark(#2f5d9e,#7fa8e6);--spl:light-dark(#e6edf8,#18273d)}
+body[data-sport=judo]{--sp:light-dark(#c94a4a,#f08a8a);--spl:light-dark(#fbe9e9,#3a1d1f)}
+body[data-sport=tennistavolo]{--sp:light-dark(#6a3fa0,#b99be6);--spl:light-dark(#efe8f8,#2a1d3d)}
+body[data-sport=beachvolley]{--sp:light-dark(#c98a06,#f2c14e);--spl:light-dark(#fbf0d2,#3a2e10)}
+body[data-sport=surfing]{--sp:light-dark(#0b7d8c,#4fc8d6);--spl:light-dark(#d9f1f3,#0f3034)}
+body[data-sport=road]{--sp:light-dark(#d9480f,#ffa94d);--spl:light-dark(#fde8dc,#3a2010)}
+body[data-sport=mtb]{--sp:light-dark(#5b7d1e,#a3cf5a);--spl:light-dark(#ebf2dc,#26311a)}
+body[data-sport=track]{--sp:light-dark(#c2255c,#f783ac);--spl:light-dark(#fbe3ec,#3a1424)}
+body[data-sport=triathlon]{--sp:light-dark(#1864ab,#74b6f0);--spl:light-dark(#dfeaf7,#13263a)}
+body[data-sport=trampoline]{--sp:light-dark(#7048e8,#b197fc);--spl:light-dark(#ece6fd,#241a40)}
+body[data-sport=squash]{--sp:light-dark(#c8620f,#f5a35c);--spl:light-dark(#fcecdd,#3a2414)}
+body[data-sport=tennis]{--sp:light-dark(#5f7d00,#bcd94a);--spl:light-dark(#f0f6dc,#25300c)}
+body[data-sport=canoe]{--sp:light-dark(#2f6f8f,#8cc7e3);--spl:light-dark(#e3eff5,#14283a)}
+body[data-sport=bmx]{--sp:light-dark(#c2410c,#fb9a5f);--spl:light-dark(#fdebe0,#3a1d0e)}
+body[data-sport=weightlifting]{--sp:light-dark(#4b5563,#b6bfcc);--spl:light-dark(#edeff2,#22262c)}
+body[data-sport=equestrian]{--sp:light-dark(#7a4a24,#e0b48c);--spl:light-dark(#f4e9de,#33220f)}
+body[data-sport=archery]{--sp:light-dark(#b0233a,#f29aa8);--spl:light-dark(#fbe6ea,#3a1219)}
+body[data-sport=pentathlon]{--sp:light-dark(#0f7c8c,#7fd3de);--spl:light-dark(#e1f3f5,#10333a)}
+body[data-sport=climbing]{--sp:light-dark(#b4531a,#f2a46a);--spl:light-dark(#fbeadf,#3a2214)}
+body[data-sport=taekwondo]{--sp:light-dark(#a3247a,#e98fcb);--spl:light-dark(#f8e6f1,#3a1530)}
+body[data-sport=boxing]{--sp:light-dark(#3b4252,#aab4c8);--spl:light-dark(#eceff4,#1f242d)}
+body[data-sport=shooting]{--sp:light-dark(#8a6d1f,#e0c46c);--spl:light-dark(#f6f0dd,#332a10)}
+body[data-sport=vela]{--sp:light-dark(#0b6fa8,#6cc4f0);--spl:light-dark(#e3f1fa,#10283a)}
+body[data-sport=wrestling]{--sp:light-dark(#3f7d2c,#8fd174);--spl:light-dark(#e9f4e4,#1d3316)}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,.tab{font-family:"Barlow Condensed",Barlow,sans-serif}
+header{--hd:#5f5f46;background-color:var(--hd);background-image:linear-gradient(90deg,var(--hd) 0,var(--hd) 38%,rgba(95,95,70,.35) 100%),repeating-conic-gradient(#6f6f55 0 25%,#55553d 0 50%);background-size:auto,64px 64px;color:#fff;padding:22px max(4vw,16px) 14px;border-bottom:5px solid var(--sp)}
+header .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;max-width:1240px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;cursor:pointer}
+.logo{height:40px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:800;letter-spacing:.01em}
+.meta{font-size:14px;opacity:.9}
+.gs{position:relative;flex:1 1 300px;max-width:440px}
+.gs input{width:100%;font:16px Barlow,sans-serif;padding:9px 12px;min-height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.95);color:var(--ink)}
+.gsr{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--paper);color:var(--ink);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);max-height:60vh;overflow:auto;z-index:20;display:none}
+.gsr.on{display:block}
+.gsr button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:8px 12px;font:15px Barlow,sans-serif;color:var(--ink);cursor:pointer;border-top:1px solid var(--line)}
+.gsr button:first-child{border-top:0}.gsr button:hover,.gsr button.k{background:var(--spl)}
+.gsr small{margin-left:auto;color:var(--mute);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;max-width:1240px;margin:16px auto 0}
+.tab{flex:1 0 auto;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:15.5px;font-weight:700;padding:6px 9px;min-height:36px;border-radius:8px;cursor:pointer}
+.tab:hover{background:rgba(255,255,255,.24)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--sp)}
+.sportsel{display:none;width:100%;margin-top:14px;font:700 18px "Barlow Condensed",Barlow,sans-serif;background:var(--bg);color:var(--sp);border:0;min-height:44px;border-radius:8px;padding:0 10px}
+@media(max-width:700px){.tabs{display:none}.sportsel{display:block}}
+:focus-visible{outline:3px solid var(--sp);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:18px max(4vw,16px) 48px}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Barlow,sans-serif;padding:7px 12px;min-height:38px;border-radius:20px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sp);border-color:var(--sp);color:#fff}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.tools .wide{grid-column:span 2}
+@media(max-width:520px){.tools .wide{grid-column:auto}}
+input[type=search],select{font:16px Barlow,sans-serif;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+.bar0{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:4px 0 8px;font-size:15px}
+.cnt{font-weight:600;color:var(--sp)}
+.btn{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:20px;font:600 14px Barlow,sans-serif;padding:7px 14px;min-height:38px;cursor:pointer}.btn:hover{background:var(--spl)}
+.btn.p{background:var(--sp);border-color:var(--sp);color:#fff}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px Barlow,sans-serif;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap;background:rgba(90,70,30,.08)}
+td{padding:5px 8px;border-bottom:1px solid var(--line);line-height:1.25;vertical-align:top}
+tbody tr:nth-child(even){background:rgba(90,70,30,.045)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+td.d{white-space:nowrap;color:var(--mute);font-size:14px}
+td.t small,td.ev small{display:block;color:var(--mute);font-size:12.5px}
+td.sc{white-space:nowrap;font:600 15px "Barlow Condensed",Barlow,sans-serif;text-align:center}
+td.pos{font:800 18px "Barlow Condensed";text-align:right;color:var(--sp);white-space:nowrap}
+.nm{color:inherit;text-decoration:none;font-weight:600;border-bottom:1px dotted transparent}.nm:hover{border-bottom-color:currentColor;color:var(--sp)}
+.wn{font-weight:700}.ls{color:var(--mute)}.ls .nm{font-weight:500}
+.ita .nm{color:var(--sp)}
+.noc{font:600 12px Barlow,sans-serif;color:var(--mute);margin-left:5px}
+.flag{width:20px;height:14px;object-fit:cover;vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+h2 .flag{width:30px;height:21px;vertical-align:0}
+.more{margin:12px 0;width:100%}
+.empty{color:var(--mute);padding:30px 0}
+.home h2{font-size:28px;margin:6px 0 4px}
+.home p.sub{color:var(--mute);margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.sc-card{text-align:left;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--paper);border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;color:inherit}
+.sc-card:hover{background:var(--card)}
+.sc-card b{display:block;font:800 21px "Barlow Condensed";color:var(--c)}
+.sc-card span{font-size:13px;color:var(--mute)}
+.back{margin-bottom:12px}
+.card{background:var(--card);border-radius:14px;padding:18px 22px;margin-bottom:16px}
+.card h2{margin:0;font-size:32px;line-height:1.05}
+.card .sub{color:var(--mute);font-size:14px;margin-top:2px}
+.big{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 4px}
+.big div{font-size:13px;color:var(--mute)}.big b{display:block;font:800 30px "Barlow Condensed";color:var(--ink)}
+.big b.sp{color:var(--sp)}
+.cols2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.box h3{margin:0 0 8px;font-size:19px}
+.tg{margin-top:14px}.tg:first-of-type{margin-top:0}
+.tg h4{margin:0 0 2px;font-size:15.5px;display:flex;justify-content:space-between;gap:8px}.tg h4 small{color:var(--mute);font-weight:500;white-space:nowrap}
+.ml{list-style:none;margin:0;padding:0;font-size:14.5px}
+.ml li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:5px 0;border-top:1px solid var(--line);align-items:baseline}
+.ml li.rk{grid-template-columns:44px minmax(0,1fr) auto}
+.ml small{color:var(--mute)}
+.res{font:800 15px "Barlow Condensed";text-align:center;border-radius:5px;color:#fff;padding:1px 0}
+.res.W{background:var(--up)}.res.L{background:var(--dn)}.res.N{background:var(--mute)}
+.pl{font:800 18px "Barlow Condensed";color:var(--sp);text-align:right}
+.med1{color:#b8860b}.med2{color:#7d8790}.med3{color:#a0592b}
+.opp{width:100%;font-size:14.5px}.opp td{padding:4px 6px}
+.hsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}
+.hsel .vs{font:800 22px "Barlow Condensed";color:var(--mute)}
+.pick{position:relative}.pick .gsr{top:calc(100% + 2px)}
+.h2hhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center;margin:8px 0}
+.h2hhead h2{font-size:26px;margin:0;line-height:1.1}.h2hhead .score{font:800 52px "Barlow Condensed";color:var(--sp);white-space:nowrap}
+.hbar{display:flex;height:34px;border-radius:8px;overflow:hidden;font:700 16px "Barlow Condensed";color:#fff;margin:8px 0 14px}
+.hbar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap}.hbar .a{background:var(--sp)}.hbar .b{background:#6b7a80;justify-content:flex-end}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,28,20,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--sp);color:#fff}
+.dh h3{margin:0;font-size:20px}.dh button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:8px;font:700 16px Barlow;min-width:36px;min-height:36px;cursor:pointer}
+.db{padding:10px 16px 16px;max-height:70vh;overflow:auto}
+.kv{width:100%;font-size:14.5px}.kv th{width:38%;background:none;border-bottom:1px solid var(--line);white-space:normal;vertical-align:top;padding:5px 8px 5px 0}
+.kv td{border-bottom:1px solid var(--line);word-break:break-word}
+.kv a{color:var(--sp)}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.load{padding:40px 0;color:var(--mute);font-size:17px}
+.foot{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:flex;justify-content:flex-end}.foot .logo{height:48px}
+@media(max-width:600px){.logo{height:30px}.foot .logo{height:36px}td{padding:4px 6px}table{font-size:14px}.card{padding:14px 16px}.h2hhead h2{font-size:20px}.h2hhead .score{font-size:38px}}
+@media(max-width:700px){.hide-s{display:none}.tools{grid-template-columns:1fr 1fr;gap:8px}.tools .wide{grid-column:1/-1}.tools select{font-size:15px;padding:7px 8px;min-height:40px}}
+.show-s{display:none}@media(max-width:700px){.show-s{display:block}td.d{display:none}th.d{display:none}}
+</style>
+</head>
+<body data-sport="">
+<header>
+  <div class="row">
+    <div class="brand" id="home" title="Home"><h1>Results</h1><img class="logo" src="../logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.remove()"></div>
+    <div class="gs"><input type="search" id="gsearch" placeholder="Search an athlete in every sport…" autocomplete="off" aria-label="Search athlete"><div class="gsr" id="gsr" role="listbox"></div></div>
+  </div>
+  <div class="row" style="margin-top:6px"><span class="meta" id="meta">Loading…</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <select class="sportsel" id="sportsel" aria-label="Sport"></select>
+</header>
+<main id="main"><div class="load">Loading…</div></main>
+<dialog id="dlg"><div class="dh"><h3 id="dlgt"></h3><button type="button" onclick="dlg.close()" aria-label="Close">✕</button></div><div class="db" id="dlgb"></div></dialog>
+<footer class="foot"><img class="logo" src="../logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.parentNode.remove()"></footer>
+<script>
+"use strict";
+const ISO={"AFG":"af","ALB":"al","ALG":"dz","AND":"ad","ANG":"ao","ANT":"ag","ARG":"ar","ARM":"am","ARU":"aw","ASA":"as","AUS":"au","AUT":"at","AZE":"az","BAH":"bs","BAN":"bd","BAR":"bb","BDI":"bi","BEL":"be","BEN":"bj","BER":"bm","BHU":"bt","BIH":"ba","BLR":"by","BOL":"bo","BOT":"bw","BRA":"br","BRN":"bh","BUL":"bg","BUR":"bf","CAF":"cf","CAM":"kh","CAN":"ca","CAY":"ky","CGO":"cg","CHA":"td","CHI":"cl","CHN":"cn","CIV":"ci","CMR":"cm","COD":"cd","COL":"co","COM":"km","CPV":"cv","CRC":"cr","CRO":"hr","CUB":"cu","CUW":"cw","CYP":"cy","CZE":"cz","DEN":"dk","DJI":"dj","DMA":"dm","DOM":"do","ECU":"ec","EGY":"eg","ENG":"gb-eng","ESA":"sv","ESP":"es","EST":"ee","ETH":"et","FIJ":"fj","FIN":"fi","FRA":"fr","FRO":"fo","GAB":"ga","GAM":"gm","GBR":"gb","GBS":"gw","GEO":"ge","GER":"de","GGY":"gg","GHA":"gh","GIB":"gi","GLP":"gp","GRE":"gr","GUA":"gt","GUI":"gn","GUM":"gu","GUY":"gy","HAI":"ht","HKG":"hk","HON":"hn","HUN":"hu","INA":"id","IND":"in","IRI":"ir","IRL":"ie","IRQ":"iq","ISL":"is","ISR":"il","ISV":"vi","ITA":"it","IVB":"vg","JAM":"jm","JEY":"je","JOR":"jo","JPN":"jp","KAZ":"kz","KEN":"ke","KGZ":"kg","KIR":"ki","KOR":"kr","KOS":"xk","KSA":"sa","KUW":"kw","LAO":"la","LAT":"lv","LBA":"ly","LBN":"lb","LCA":"lc","LES":"ls","LIE":"li","LTU":"lt","LUX":"lu","MAC":"mo","MAD":"mg","MAR":"ma","MAS":"my","MAW":"mw","MDA":"md","MDV":"mv","MEX":"mx","MGL":"mn","MKD":"mk","MLI":"ml","MLT":"mt","MNE":"me","MON":"mc","MOZ":"mz","MRI":"mu","MTN":"mr","MTQ":"mq","MYA":"mm","NAM":"na","NCA":"ni","NCL":"nc","NED":"nl","NEP":"np","NGR":"ng","NIG":"ne","NIR":"gb-nir","NIU":"nu","NOR":"no","NRU":"nr","NZL":"nz","OMA":"om","PAK":"pk","PAN":"pa","PAR":"py","PER":"pe","PHI":"ph","PLE":"ps","PNG":"pg","POL":"pl","POR":"pt","PRK":"kp","PUR":"pr","PYF":"pf","QAT":"qa","ROU":"ro","RSA":"za","RUS":"ru","RWA":"rw","SAM":"ws","SCO":"gb-sct","SEN":"sn","SEY":"sc","SGP":"sg","SLE":"sl","SLO":"si","SMR":"sm","SOL":"sb","SRB":"rs","SRI":"lk","STP":"st","SUD":"sd","SUI":"ch","SUR":"sr","SVK":"sk","SWE":"se","SWZ":"sz","SXM":"sx","SYR":"sy","TAN":"tz","TGA":"to","THA":"th","TJK":"tj","TKM":"tm","TLS":"tl","TOG":"tg","TPE":"tw","TTO":"tt","TUN":"tn","TUR":"tr","TUV":"tv","UAE":"ae","UGA":"ug","UKR":"ua","URU":"uy","USA":"us","UZB":"uz","VAN":"vu","VEN":"ve","VIE":"vn","WAL":"gb-wls","YEM":"ye","ZAM":"zm","ZIM":"zw"}
+;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+const flag=noc=>String(noc||"").split("/").map(c=>ISO[c.trim()]).filter(Boolean).map(i=>`<img class="flag" src="https://flagcdn.com/w40/${i}.png" alt="" loading="lazy" onerror="this.remove()">`).join("");
+const fmtD=d=>d?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"";
+const nf=n=>Number(n).toLocaleString("it-IT");
+const COLORS={};
+let IDX=null;const DATA={};
+// x per incontri: [data, torneo, gender, evento, turno, e1, e2, vincitore(1/2/0), score]
+// x per classifiche: [data, torneo, gender, evento, fase, e1, e2, pos, posTesto, risultato, stato, posGara, extra, ordine]
+
+async function loadIdx(){const r=await fetch("data/indice.json",{cache:"no-cache"});if(!r.ok)throw new Error("indice.json "+r.status);IDX=await r.json();
+  IDX.byKey={};IDX.sports.forEach(s=>IDX.byKey[s.key]=s);IDX.nk=IDX.athletes.map(a=>norm(a[0]))}
+async function loadSport(k){
+  if(DATA[k])return DATA[k];
+  const r=await fetch(`data/${k}.json`,{cache:"no-cache"});if(!r.ok)throw new Error(k+".json "+r.status);
+  const D=await r.json();
+  D.byA=D.athletes.map(()=>[]);
+  D.x.forEach((x,i)=>{if(x[5]>=0)D.byA[x[5]].push(i);if(x[6]>=0)D.byA[x[6]].push(i)});
+  D.tLast=D.tournaments.map(()=>"");D.x.forEach(x=>{if(x[0]>D.tLast[x[1]])D.tLast[x[1]]=x[0]});
+  D.an=D.athletes.map(a=>norm(a[0]));
+  D.rowText=null;
+  DATA[k]=D;return D}
+
+/* ---------------------------------------------------------------- navigazione */
+function go(h){if(location.hash!=="#"+h)location.hash=h;else route()}
+window.addEventListener("hashchange",route);
+let cur={sport:""};
+async function route(){
+  const p=decodeURIComponent(location.hash.slice(1)).split("/");
+  const sport=p[0]||"";
+  if(sport&&!IDX.byKey[sport]){go("");return}
+  setSport(sport);
+  if(!sport){viewHome();return}
+  $("main").innerHTML='<div class="load">Loading '+esc(IDX.byKey[sport].name)+'…</div>';
+  let D;try{D=await loadSport(sport)}catch(e){$("main").innerHTML='<p class="empty">Data not available ('+esc(e.message)+').</p>';return}
+  if(p[1]==="a")viewAthlete(D,+p[2]);
+  else if(p[1]==="h")viewH2H(D,p[2]===""||p[2]==null?-1:+p[2],p[3]===""||p[3]==null?-1:+p[3]);
+  else viewList(D,p[1]==="q"?p.slice(2).join("/"):"");
+  window.scrollTo(0,0)}
+function setSport(k){
+  document.body.dataset.sport=k;cur.sport=k;
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+  $("sportsel").value=k}
+
+/* ---------------------------------------------------------------- home */
+function viewHome(){
+  const tot=IDX.sports.reduce((a,s)=>a+s.rows,0);
+  $("main").innerHTML=`<section class="home"><h2>All the results from your agents</h2>
+  <p class="sub">${nf(tot)} results in ${IDX.sports.length} sports · search an athlete above or open a sport.</p>
+  <div class="cards">${IDX.sports.map(s=>`<button class="sc-card" style="--c:${COLORS[s.key]||"var(--sp)"}" data-k="${s.key}"><b>${esc(s.name)}</b>
+  <span>${nf(s.rows)} ${s.kind==="m"?"matches":"results"} · ${nf(s.athletes)} athletes<br>${s.from?fmtD(s.from)+" – "+fmtD(s.to):""}</span></button>`).join("")}</div></section>`;
+  $("main").querySelectorAll(".sc-card").forEach(b=>b.onclick=()=>go(b.dataset.k))}
+
+/* ---------------------------------------------------------------- elenco risultati */
+const F={};   // filtri per sport
+function athLink(D,e,cls=""){if(e<0)return"";const a=D.athletes[e];
+  return `<span class="${a[1]==="ITA"?"ita ":""}${cls}">${flag(a[1])}<a class="nm" href="#${D.key}/a/${e}">${esc(a[0])}</a><span class="noc">${esc(a[1])}</span></span>`}
+function tName(D,t){return D.tournaments[t][0]}
+function opts(list,sel,all){return `<option value="">${all}</option>`+list.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(l)}</option>`).join("")}
+function distinct(D,f){const c=new Map();D.x.forEach(x=>{const v=f(x);if(v!==""&&v!=null)c.set(v,(c.get(v)||0)+1)});return c}
+
+function viewList(D,q){
+  const k=D.key,M=D.kind==="m";
+  const st=F[k]||(F[k]={q:"",gen:"",ev:"",t:"",y:"",noc:"",rd:"",n:100});
+  if(q){st.q=q}
+  if(!D.opt){
+    const gens=[...distinct(D,x=>x[2]).keys()].sort();
+    const evs=[...distinct(D,x=>x[3]).keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    const ts=D.tournaments.map((t,i)=>i).sort((a,b)=>D.tLast[b].localeCompare(D.tLast[a]));
+    const ys=[...distinct(D,x=>x[0].slice(0,4)).keys()].sort().reverse();
+    const nocs=new Set();D.athletes.forEach(a=>a[1]&&a[1].split("/").forEach(n=>nocs.add(n.trim())));
+    const rds=[...distinct(D,x=>x[4]).keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    D.opt={gens,evs,ts,ys,nocs:[...nocs].sort(),rds}}
+  const o=D.opt;
+  $("main").innerHTML=`
+  ${o.gens.length>1?`<div class="chiprow" id="gch">${["",...o.gens].map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${st.gen===g}">${g?esc(g):"All"}</button>`).join("")}</div>`:""}
+  <div class="tools">
+    <input type="search" id="fq" class="wide" placeholder="Search athlete, tournament, score, any column…" value="${esc(st.q)}">
+    ${o.evs.length>1?`<select id="fev" aria-label="Event">${opts(o.evs.map(v=>[v,v]),st.ev,"All events")}</select>`:""}
+    <select id="ft" aria-label="Tournament">${opts(o.ts.map(i=>[i,D.tournaments[i][0]+(D.tournaments[i][1]?" · "+D.tournaments[i][1]:"")]),st.t,"All tournaments")}</select>
+    ${o.ys.length>1?`<select id="fy" aria-label="Year">${opts(o.ys.map(v=>[v,v]),st.y,"All years")}</select>`:""}
+    <select id="fn" aria-label="NOC">${opts(o.nocs.map(v=>[v,v]),st.noc,"All NOCs")}</select>
+    ${o.rds.length>1?`<select id="frd" aria-label="${M?"Round":"Phase"}">${opts(o.rds.map(v=>[v,v]),st.rd,M?"All rounds":"All phases")}</select>`:""}
+  </div>
+  <div class="bar0"><span class="cnt" id="cnt"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="reset">Clear filters</button><button class="btn" id="h2hb">Head-to-head</button><button class="btn" id="csv">Download CSV</button></span></div>
+  <div class="scroll"><table><thead><tr>${M?`<th class="d">Date</th><th>Tournament</th><th>Event</th><th class="hide-s">Round</th><th>Winner</th><th style="text-align:center">Score</th><th>Loser</th>`
+    :`<th class="d">Date</th><th>Tournament</th><th>Event</th><th class="hide-s">Phase</th><th style="text-align:right">Pos</th><th>Athlete</th><th>Result</th>`}</tr></thead><tbody id="tb"></tbody></table></div>
+  <button class="btn more" id="more" hidden>Show more</button>
+  <p class="note">Click a row to see every column stored in Notion · click a name for the athlete page.</p>`;
+  const sel=()=>{
+    const qn=norm(st.q),words=qn?qn.split(" "):[];
+    if(words.length&&!D.rowText)D.rowText=D.rows.map((r,i)=>{const x=D.x[i];return norm(r.join(" ")+" "+tName(D,x[1])+" "+(x[5]>=0?D.athletes[x[5]][0]:"")+" "+(x[6]>=0?D.athletes[x[6]][0]:""))});
+    const out=[];
+    for(let i=0;i<D.x.length;i++){const x=D.x[i];
+      if(st.gen&&x[2]!==st.gen)continue;if(st.ev&&x[3]!==st.ev)continue;if(st.t!==""&&x[1]!==+st.t)continue;
+      if(st.y&&x[0].slice(0,4)!==st.y)continue;if(st.rd&&x[4]!==st.rd)continue;
+      if(st.noc){const a=x[5]>=0?D.athletes[x[5]][1]:"",b=x[6]>=0?D.athletes[x[6]][1]:"";if(!(a.split("/").includes(st.noc)||b.split("/").includes(st.noc)))continue}
+      if(words.length){const t=D.rowText[i];if(!words.every(w=>t.includes(w)))continue}
+      out.push(i)}
+    return out};
+  let list=[];
+  const draw=()=>{
+    $("cnt").textContent=nf(list.length)+(M?" matches":" results");
+    $("tb").innerHTML=list.length?list.slice(0,st.n).map(i=>rowHTML(D,i)).join(""):`<tr><td colspan="7" class="empty">No results with these filters.</td></tr>`;
+    $("more").hidden=list.length<=st.n;$("more").textContent=`Show more (${nf(list.length-st.n)} left)`};
+  const upd=()=>{st.n=100;list=sel();draw()};
+  let tmo;$("fq").oninput=e=>{st.q=e.target.value;clearTimeout(tmo);tmo=setTimeout(upd,160)};
+  [["fev","ev"],["ft","t"],["fy","y"],["fn","noc"],["frd","rd"]].forEach(([id,f])=>{if($(id))$(id).onchange=e=>{st[f]=e.target.value;upd()}});
+  if($("gch"))$("gch").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;st.gen=b.dataset.g;$("gch").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));upd()};
+  $("more").onclick=()=>{st.n+=200;draw()};
+  $("reset").onclick=()=>{F[k]=null;viewList(D,"")};
+  $("h2hb").onclick=()=>go(`${k}/h//`);
+  $("csv").onclick=()=>csv(D,list);
+  $("tb").onclick=e=>{if(e.target.closest("a"))return;const tr=e.target.closest("tr[data-i]");if(tr)detail(D,+tr.dataset.i)};
+  upd()}
+
+function rowHTML(D,i){
+  const x=D.x[i],t=D.tournaments[x[1]];
+  const tc=`<td class="d">${fmtD(x[0])}</td><td class="t">${esc(t[0])}${t[1]?`<small>${esc(t[1])}</small>`:""}<small class="show-s">${fmtD(x[0])}${x[4]?" · "+esc(x[4]):""}</small></td><td class="ev">${esc(x[3]||"")}${x[2]?`<small>${esc(x[2])}</small>`:""}</td><td class="hide-s">${esc(x[4])}</td>`;
+  if(D.kind==="m"){
+    const [a,b]=x[7]===2?[x[6],x[5]]:[x[5],x[6]];
+    const sc=x[7]===2?flipScore(x[8]):x[8];
+    return `<tr data-i="${i}">${tc}<td class="${x[7]?"wn":""}">${athLink(D,a)}</td><td class="sc">${esc(sc)||(x[7]?"":"–")}</td><td class="${x[7]?"ls":""}">${athLink(D,b)}</td></tr>`}
+  const p=x[7],cls=p===1?"med1":p===2?"med2":p===3?"med3":"";
+  return `<tr data-i="${i}">${tc}<td class="pos ${cls}">${esc(x[8]||x[10])}</td><td>${athLink(D,x[5])}${x[6]>=0?"<br>"+athLink(D,x[6]):""}${x[12]?`<br><small class="ls">${esc(x[12])}</small>`:""}</td><td>${esc(x[9])}${x[10]&&x[8]?` <small class="ls">${esc(x[10])}</small>`:""}</td></tr>`}
+function flipScore(s){ // il vincitore è Player 2: mostro il punteggio dal suo lato quando è una semplice serie di coppie
+  if(!s)return s;if(!/^[\s\d\-–:,()\/]+$/.test(s))return s;
+  return s.replace(/(\d+)\s*([-–:])\s*(\d+)/g,(m,a,c,b)=>b+c+a)}
+
+function detail(D,i){
+  const x=D.x[i];
+  $("dlgt").textContent=`${D.name} · ${fmtD(x[0])}`;
+  const rows=D.cols.map((c,j)=>[c,D.rows[i][j]]).filter(r=>r[1]!=="");
+  const links=[x[5],x[6]].filter(e=>e>=0).map(e=>`<a class="btn" href="#${D.key}/a/${e}" onclick="dlg.close()">${esc(D.athletes[e][0])}</a>`).join(" ");
+  const h2h=D.kind==="m"&&x[5]>=0&&x[6]>=0?` <a class="btn p" href="#${D.key}/h/${x[5]}/${x[6]}" onclick="dlg.close()">Head-to-head</a>`:"";
+  $("dlgb").innerHTML=`<table class="kv"><tbody>${rows.map(([c,v])=>`<tr><th>${esc(c)}</th><td>${/^https?:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</td></tr>`).join("")}</tbody></table><p style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0">${links}${h2h}</p>`;
+  $("dlg").showModal()}
+
+function csv(D,list){
+  const q=v=>{v=String(v??"");return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const lines=[D.cols.map(q).join(";"),...list.map(i=>D.rows[i].map(q).join(";"))];
+  const b=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`results_${D.key}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+/* ---------------------------------------------------------------- scheda atleta */
+const isFinal=r=>/^(final|finale|final 1-2|gold medal|gold|1\/1 final)$/i.test(String(r||"").trim());
+function garaKey(D,x){return x[1]+"|"+x[3]+"|"+x[2]+(D.garaFase?"|"+x[4]:"")}
+function gareOf(D,e){ // classifiche: una voce per gara con la posizione finale
+  const g=new Map();
+  for(const i of D.byA[e]){const x=D.x[i],k=garaKey(D,x);
+    if(!g.has(k))g.set(k,{k,t:x[1],ev:x[3],gen:x[2],ph:D.garaFase?x[4]:"",d:x[0],rows:[],fin:null});
+    const G=g.get(k);G.rows.push(i);if(x[0]>G.d)G.d=x[0]}
+  for(const G of g.values()){
+    let best=null,br=-1;
+    for(const i of G.rows){const x=D.x[i];const pf=x[11];if(pf==null)continue;
+      const rk=D.garaFase?1:phaseRank(x[4]);if(rk>br||(rk===br&&pf<best)){br=rk;best=pf}}
+    G.fin=best}
+  return [...g.values()].sort((a,b)=>b.d.localeCompare(a.d))}
+function phaseRank(f){f=String(f||"").toLowerCase();if(/semi|1\/2|half/.test(f))return 2;if(/quart|1\/4/.test(f))return 1.5;if(/final/.test(f))return 3;return 1}
+
+function viewAthlete(D,e){
+  if(!(e>=0&&e<D.athletes.length)){go(D.key);return}
+  const a=D.athletes[e],M=D.kind==="m",rows=D.byA[e];
+  const evs=[...new Set(rows.map(i=>D.x[i][3]).filter(Boolean))];
+  const tset=new Set(rows.map(i=>D.x[i][1]));
+  let stats="",body="",side="";
+  if(M){
+    let W=0,L=0,titles=0;const opp=new Map();
+    rows.forEach(i=>{const x=D.x[i],me=x[5]===e?1:2,o=me===1?x[6]:x[5];
+      const r=x[7]===0?0:x[7]===me?1:-1;if(r>0)W++;if(r<0)L++;if(r>0&&isFinal(x[4]))titles++;
+      if(o>=0){const s=opp.get(o)||[0,0];if(r>0)s[0]++;if(r<0)s[1]++;opp.set(o,s)}});
+    stats=`<div><b class="sp">${nf(rows.length)}</b>Matches</div><div><b>${W}</b>Won</div><div><b>${L}</b>Lost</div><div><b>${W+L?Math.round(W*100/(W+L)):0}%</b>Win rate</div><div><b>${tset.size}</b>Tournaments</div><div><b>${titles}</b>Finals won</div>`;
+    // per torneo
+    const byT=new Map();rows.forEach(i=>{const t=D.x[i][1];if(!byT.has(t))byT.set(t,[]);byT.get(t).push(i)});
+    const ts=[...byT.keys()].sort((p,q)=>{const dp=Math.max(...byT.get(p).map(i=>D.x[i][0]).map(Date.parse).filter(n=>!isNaN(n)),0),dq=Math.max(...byT.get(q).map(i=>D.x[i][0]).map(Date.parse).filter(n=>!isNaN(n)),0);return dq-dp});
+    body=ts.map(t=>{const L2=byT.get(t);const d=L2.map(i=>D.x[i][0]).sort().pop();
+      return `<div class="tg"><h4><span>${esc(D.tournaments[t][0])}</span><small>${fmtD(d)}</small></h4><ul class="ml">${L2.map(i=>{const x=D.x[i],me=x[5]===e?1:2,o=me===1?x[6]:x[5];
+        const r=x[7]===0?"N":x[7]===me?"W":"L";const sc=me===2?flipScore(x[8]):x[8];
+        return `<li data-i="${i}"><span class="res ${r}">${r==="N"?"–":r}</span><span>${o>=0?athLink(D,o):"<i>—</i>"}<br><small>${esc([x[4],x[3]].filter(Boolean).join(" · "))}</small></span><span class="sc" style="font:600 14px 'Barlow Condensed'">${esc(sc)}</span></li>`}).join("")}</ul></div>`}).join("");
+    const top=[...opp.entries()].sort((p,q)=>(q[1][0]+q[1][1])-(p[1][0]+p[1][1])).slice(0,15);
+    side=`<div class="box"><h3>Most frequent opponents</h3>${top.length?`<table class="opp"><tbody>${top.map(([o,s])=>`<tr><td>${athLink(D,o)}</td><td style="text-align:right;white-space:nowrap"><a class="nm" href="#${D.key}/h/${e}/${o}">${s[0]}–${s[1]}</a></td></tr>`).join("")}</tbody></table>`:'<p class="note">No opponents.</p>'}</div>`;
+  }else{
+    const G=gareOf(D,e);const fins=G.map(g=>g.fin).filter(v=>v!=null);
+    const n1=fins.filter(v=>v===1).length,pod=fins.filter(v=>v<=3).length,best=fins.length?Math.min(...fins):null;
+    stats=`<div><b class="sp">${G.length}</b>${D.garaFase?"Races/stages":"Competitions"}</div><div><b>${n1}</b>Wins</div><div><b>${pod}</b>Podiums</div><div><b>${best??"–"}</b>Best</div><div><b>${tset.size}</b>Tournaments</div>`;
+    body=G.map(g=>{const cls=g.fin===1?"med1":g.fin===2?"med2":g.fin===3?"med3":"";
+      const det=g.rows.length>1||D.key==="surfing"?`<br><small>${g.rows.map(i=>{const x=D.x[i];return esc([x[4],x[8]&&("pos "+x[8]),x[9]].filter(Boolean).join(" "))}).join(" · ")}</small>`:(D.x[g.rows[0]][9]?`<br><small>${esc(D.x[g.rows[0]][9])}</small>`:"");
+      return `<ul class="ml"><li class="rk" data-i="${g.rows[0]}"><span class="pl ${cls}">${g.fin??esc(D.x[g.rows[0]][10]||"–")}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([g.ev,g.gen,g.ph].filter(Boolean).join(" · "))}</small>${det}</span><small>${fmtD(g.d)}</small></li></ul>`}).join("");
+    // compagni / avversari più frequenti nelle stesse gare
+    const mates=new Map();rows.forEach(i=>{const x=D.x[i],o=x[5]===e?x[6]:x[5];if(o>=0)mates.set(o,(mates.get(o)||0)+1)});
+    side=(mates.size?`<div class="box"><h3>Partners</h3><table class="opp"><tbody>${[...mates.entries()].sort((p,q)=>q[1]-p[1]).slice(0,6).map(([o,n])=>`<tr><td>${athLink(D,o)}</td><td style="text-align:right">${n}</td></tr>`).join("")}</tbody></table></div>`:"")+
+      `<div class="box"><h3>Head-to-head</h3><p class="note" style="margin:0 0 8px">Compare final placements in the competitions where both took part.</p><a class="btn p" href="#${D.key}/h/${e}/">Choose an opponent</a></div>`;
+  }
+  $("main").innerHTML=`<button class="btn back" onclick="history.length>1?history.back():go('${D.key}')">← Back</button>
+  <div class="card"><h2>${flag(a[1])}${esc(a[0])}</h2><div class="sub">${esc(D.name)}${a[1]?" · "+esc(a[1]):""}${evs.length?" · "+esc(evs.slice(0,6).join(", "))+(evs.length>6?"…":""):""}</div><div class="big">${stats}</div></div>
+  <div class="cols2"><div class="box"><h3>${M?"All matches":"All results"}</h3>${body||'<p class="note">No results.</p>'}</div><div>
+  ${M?`<div class="box"><h3>Head-to-head</h3><a class="btn p" href="#${D.key}/h/${e}/">Choose an opponent</a></div>`:""}${side}
+  <div class="box"><h3>Other sports</h3><div id="others" class="note">–</div></div></div></div>`;
+  $("main").querySelectorAll(".ml").forEach(u=>u.onclick=ev=>{if(ev.target.closest("a"))return;const li=ev.target.closest("li[data-i]");if(li)detail(D,+li.dataset.i)});
+  // stesso nome in altri sport (es. atleti multi-sport)
+  const nn=norm(a[0]);const oth=IDX.athletes.filter((r,j)=>r[2]!==D.key&&IDX.nk[j]===nn);
+  $("others").innerHTML=oth.length?oth.map(r=>`<a class="btn" href="#${r[2]}/a/${r[3]}">${esc(IDX.byKey[r[2]].name)} (${r[4]})</a>`).join(" "):"Not found in other sports.";
+}
+
+/* ---------------------------------------------------------------- testa a testa */
+function picker(D,id,val,onpick){
+  const w=$(id);w.innerHTML=`<input type="search" placeholder="Type a name…" autocomplete="off" value="${val>=0?esc(D.athletes[val][0]):""}"><div class="gsr"></div>`;
+  const inp=w.querySelector("input"),box=w.querySelector(".gsr");
+  inp.oninput=()=>{const q=norm(inp.value);if(q.length<2){box.classList.remove("on");return}
+    const ws=q.split(" ");const hits=[];for(let j=0;j<D.an.length&&hits.length<40;j++)if(ws.every(x=>D.an[j].includes(x)))hits.push(j);
+    hits.sort((p,q2)=>D.athletes[q2][2]-D.athletes[p][2]);
+    box.innerHTML=hits.length?hits.map(j=>`<button data-j="${j}">${flag(D.athletes[j][1])}${esc(D.athletes[j][0])}<small>${esc(D.athletes[j][1])} · ${D.athletes[j][2]}</small></button>`).join(""):'<button disabled>No athlete found</button>';box.classList.add("on")};
+  box.onclick=e=>{const b=e.target.closest("button[data-j]");if(b){box.classList.remove("on");onpick(+b.dataset.j)}};
+  inp.onblur=()=>setTimeout(()=>box.classList.remove("on"),200)}
+
+function viewH2H(D,A,B){
+  const M=D.kind==="m";
+  $("main").innerHTML=`<button class="btn back" onclick="go('${D.key}')">← ${esc(D.name)}</button>
+  <div class="box"><h3>Head-to-head · ${esc(D.name)}</h3><div class="hsel"><div class="pick" id="pa"></div><span class="vs">vs</span><div class="pick" id="pb"></div></div><div id="hres"></div></div>`;
+  picker(D,"pa",A,j=>go(`${D.key}/h/${j}/${B>=0?B:""}`));
+  picker(D,"pb",B,j=>go(`${D.key}/h/${A>=0?A:""}/${j}`));
+  if(!(A>=0&&B>=0)){$("hres").innerHTML='<p class="note">Choose two athletes.</p>';
+    if(A>=0&&M){ // suggerisce gli avversari affrontati
+      const opp=new Map();D.byA[A].forEach(i=>{const x=D.x[i],o=x[5]===A?x[6]:x[5];if(o>=0)opp.set(o,(opp.get(o)||0)+1)});
+      const top=[...opp.entries()].sort((p,q)=>q[1]-p[1]).slice(0,12);
+      if(top.length)$("hres").innerHTML+=`<p class="note">Opponents faced by ${esc(D.athletes[A][0])}:</p><p style="display:flex;flex-wrap:wrap;gap:6px">${top.map(([o,n])=>`<a class="btn" href="#${D.key}/h/${A}/${o}">${esc(D.athletes[o][0])} (${n})</a>`).join("")}</p>`}
+    return}
+  const a=D.athletes[A],b=D.athletes[B];let wa=0,wb=0,list="";
+  if(M){
+    const sB=new Set(D.byA[B]);const ms=D.byA[A].filter(i=>sB.has(i));
+    ms.forEach(i=>{const x=D.x[i],sa=x[5]===A?1:2;if(x[7]===sa)wa++;else if(x[7])wb++});
+    list=ms.length?`<ul class="ml">${ms.map(i=>{const x=D.x[i],sa=x[5]===A?1:2,r=x[7]===0?"N":x[7]===sa?"W":"L";
+      return `<li data-i="${i}"><span class="res ${r}">${r==="N"?"–":r==="W"?"A":"B"}</span><span><b>${esc(D.tournaments[x[1]][0])}</b><br><small>${esc([x[4],x[3]].filter(Boolean).join(" · "))} · ${fmtD(x[0])}</small></span><span style="font:600 15px 'Barlow Condensed'">${esc(sa===2?flipScore(x[8]):x[8])}</span></li>`}).join("")}</ul>`:'<p class="empty">They have never met.</p>';
+  }else{
+    const ga=new Map(gareOf(D,A).map(g=>[g.k,g]));const common=gareOf(D,B).filter(g=>ga.has(g.k)&&g.fin!=null&&ga.get(g.k).fin!=null);
+    common.forEach(g=>{const fa=ga.get(g.k).fin;if(fa<g.fin)wa++;else if(g.fin<fa)wb++});
+    list=common.length?`<ul class="ml">${common.map(g=>{const fa=ga.get(g.k).fin,r=fa<g.fin?"W":g.fin<fa?"L":"N";
+      return `<li data-i="${g.rows[0]}"><span class="res ${r}">${r==="N"?"=":r==="W"?"A":"B"}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([g.ev,g.gen,g.ph].filter(Boolean).join(" · "))} · ${fmtD(g.d)}</small></span><span style="font:600 15px 'Barlow Condensed';white-space:nowrap">${fa} – ${g.fin}</span></li>`}).join("")}</ul>`:'<p class="empty">No competition with both athletes placed.</p>';
+  }
+  const tot=wa+wb;
+  $("hres").innerHTML=`<div class="h2hhead"><h2>${flag(a[1])}<a class="nm" href="#${D.key}/a/${A}">${esc(a[0])}</a></h2><div class="score">${wa}–${wb}</div><h2>${flag(b[1])}<a class="nm" href="#${D.key}/a/${B}">${esc(b[0])}</a></h2></div>
+  ${tot?`<div class="hbar"><span class="a" style="width:${Math.max(wa/tot*100,wa?12:0)}%">${wa?Math.round(wa/tot*100)+"%":""}</span><span class="b" style="width:${Math.max(wb/tot*100,wb?12:0)}%">${wb?Math.round(wb/tot*100)+"%":""}</span></div>`:""}
+  <p class="note">${M?"A = win for "+esc(a[0])+", B = win for "+esc(b[0])+".":"A = "+esc(a[0])+" finished ahead, B = "+esc(b[0])+" finished ahead (final placements)."}</p>${list}`;
+  $("hres").querySelectorAll(".ml").forEach(u=>u.onclick=ev=>{if(ev.target.closest("a"))return;const li=ev.target.closest("li[data-i]");if(li)detail(D,+li.dataset.i)})}
+
+/* ---------------------------------------------------------------- ricerca globale */
+function globalSearch(){
+  const inp=$("gsearch"),box=$("gsr");let k=-1;
+  const run=()=>{const q=norm(inp.value);k=-1;if(q.length<2){box.classList.remove("on");return}
+    const ws=q.split(" "),hits=[];
+    for(let j=0;j<IDX.nk.length;j++)if(ws.every(w=>IDX.nk[j].includes(w)))hits.push(j);
+    hits.sort((p,q2)=>IDX.athletes[q2][4]-IDX.athletes[p][4]);
+    box.innerHTML=hits.length?hits.slice(0,50).map(j=>{const r=IDX.athletes[j];return `<button data-j="${j}">${flag(r[1])}${esc(r[0])}<span class="noc">${esc(r[1])}</span><small>${esc(IDX.byKey[r[2]].name)} · ${r[4]}</small></button>`}).join(""):'<button disabled>No athlete found</button>';
+    box.classList.add("on")};
+  let t;inp.oninput=()=>{clearTimeout(t);t=setTimeout(run,120)};
+  inp.onfocus=run;
+  inp.onkeydown=e=>{const bs=[...box.querySelectorAll("button[data-j]")];if(!bs.length)return;
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();k=(k+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle("k",i===k));bs[k].scrollIntoView({block:"nearest"})}
+    if(e.key==="Enter"){(bs[k]||bs[0]).click()}if(e.key==="Escape")box.classList.remove("on")};
+  box.onclick=e=>{const b=e.target.closest("button[data-j]");if(!b)return;const r=IDX.athletes[+b.dataset.j];box.classList.remove("on");inp.value="";inp.blur();go(`${r[2]}/a/${r[3]}`)};
+  document.addEventListener("click",e=>{if(!e.target.closest(".gs"))box.classList.remove("on")})}
+
+/* ---------------------------------------------------------------- avvio */
+(async()=>{
+  try{await loadIdx()}catch(e){$("main").innerHTML='<p class="empty">Data not available yet: the agent has not created the files. ('+esc(e.message)+')</p>';$("meta").textContent="";return}
+  const probe=document.createElement("div");document.body.appendChild(probe);
+  IDX.sports.forEach(s=>{document.body.dataset.sport=s.key;COLORS[s.key]=getComputedStyle(document.body).getPropertyValue("--sp").trim()});
+  probe.remove();document.body.dataset.sport="";
+  const tot=IDX.sports.reduce((a,s)=>a+s.rows,0);
+  $("meta").textContent=`Updated ${IDX.generated} · ${nf(tot)} results · ${IDX.sports.length} sports`;
+  $("tabs").innerHTML=IDX.sports.map(s=>`<button class="tab" role="tab" data-k="${s.key}">${esc(s.name)}</button>`).join("");
+  $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.k)};
+  $("sportsel").innerHTML=`<option value="">Home – all sports</option>`+IDX.sports.map(s=>`<option value="${s.key}">${esc(s.name)}</option>`).join("");
+  $("sportsel").onchange=e=>go(e.target.value);
+  $("home").onclick=()=>go("");
+  globalSearch();route()})();
+</script>
+</body>
+</html>
