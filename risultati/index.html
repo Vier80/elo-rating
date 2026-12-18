@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Results</title>
-<link rel="icon" type="image/png" href="../icon.png">
-<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Results">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@ header{background:var(--bg);border-bottom:2px solid var(--ink);padding:0 max(4vw
 header .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;max-width:1260px;margin:auto;min-height:60px;padding:8px 0}
 .brand{display:flex;align-items:center;gap:12px;cursor:pointer}
 .brand h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1}
-.brand .cake{font-size:26px}
+.brand .cake{width:40px;height:40px;margin:-4px -4px -4px -6px}
 .logo{height:34px;width:auto;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 7px}
 .meta{font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -202,7 +202,7 @@ dialog::backdrop{background:rgba(42,29,21,.4)}
 <body data-sport="">
 <header>
   <div class="row">
-    <div class="brand" id="home" title="Home"><span class="cake" aria-hidden="true">🏅</span><h1>Results</h1><img class="logo" src="../logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.remove()"></div>
+    <div class="brand" id="home" title="Home"><img class="cake" src="icon.png" alt="" aria-hidden="true"><h1>Results</h1><img class="logo" src="../logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.remove()"></div>
     <nav class="nav">
       <a class="navb" id="nhome" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Dashboard</span></a>
       <a class="navb" id="nlist" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Results</span></a>
