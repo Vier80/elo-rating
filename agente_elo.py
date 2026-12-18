@@ -44,6 +44,7 @@ DB = {
     "track":        "437f48c9aad9815eba66dd9cb821f464",
     "triathlon":    "437f48c9aad98191bb62fca629b279f2",
     "trampoline":   "438f48c9aad98107a30ccaaee203293d",
+    "road":         "439f48c9aad98121be00fe3f47541ac7",
     "tennis_atp":   "438f48c9aad981cf96f1fa74d55b3e9a",   # ATP e WTA insieme formano lo sport "tennis"
     "tennis_wta":   "438f48c9aad9810b8740dd498722b99a",
 }
@@ -239,6 +240,9 @@ def righe_incontri(sport, pages):
         elif sport == "track":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), "", g("Corridore"),
                  g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
+        elif sport == "road":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), g("Tappa"), g("Corridore"),
+                 g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
         elif sport == "trampoline":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), "", "", g("Ginnasta"),
                  g("NOC"), g("ID FIG"), g("Posizione"), "", "", "", ""]
@@ -248,7 +252,8 @@ def righe_incontri(sport, pages):
             tour = "ATP" if sport == "tennis_atp" else "WTA"
             ida = "ID ATP" if tour == "ATP" else "ID TML"
             base = [g("Data"), g("Torneo"), g("Livello"), tour, tour, g("Turno"), g("Player 1"),
-                    g("Player 1"), g("NOC 1"), g(ida + " 1"), g("Player 2"), g("NOC 2"), g(ida + " 2"), g("Score")]
+                    g("Player 1"), g("NOC 1"), g(ida + " 1"), g("Player 2"), g("NOC 2"), g(ida + " 2"),
+                    (g("Set") or g("Score")) + (" rit." if g("Esito") == "Ritiro" else "")]
             out.append(base)
             sup = {"Cemento": "Hard", "Terra battuta": "Clay", "Erba": "Grass"}.get(g("Superficie"))
             if not sup:
@@ -723,10 +728,17 @@ def build_classifica(sport, rows):
         st = f[10].strip().upper()
         if (not f[0] or not f[6].strip() or st in ("DNS", "DSQ")
                 or re.search(r"\b(U1\d|U2[0-3]|youth|junior)\b", f[1], re.I)
-                or (f[9] in ("", None) and st not in ("DNF", "LAP", "REL", "ABD", "OVL", "NC"))):
+                or (f[9] in ("", None) and st not in ("DNF", "LAP", "REL", "ABD", "OVL", "NC", "OTL"))):
             scart += 1
             continue
-        if sport == "track":
+        lvl = f[2].strip()
+        if sport == "road":
+            # prove olimpiche: Road Race (gare di un giorno + classifiche generali delle corse a tappe) e Time Trial
+            # (cronometro di un giorno + tappe a cronometro); le classifiche generali dei grandi giri pesano di più
+            pool = f"{f[3]}'s {'Time Trial' if f[4] == 'Time Trial' else 'Road Race'}"
+            if f[4] == "General Classification" and re.search(r"Tour de France|Giro d.Italia|Vuelta", f[1]):
+                lvl = "Grande Giro"
+        elif sport == "track":
             pool = f"{f[3]}'s {f[4]}"
         elif sport == "triathlon":
             pool = "Mixed Relay" if "staffetta" in f[4].lower() else f[3]
@@ -736,7 +748,9 @@ def build_classifica(sport, rows):
         k = ("T:" + _tok_nome(f[6])) if squadra else (f[8].strip() or "nm:" + f[7].strip() + ":" + _tok_nome(f[6]))
         p = int(float(f[9])) if f[9] not in ("", None) else None
         lab = f[5] if sport == "triathlon" and f[5] and f[5] != "Standard" and pool != "Mixed Relay" else ""
-        gare[(f[0][:10], pool, f[1].strip(), f[2].strip(), lab)][k] = (p, f[6].strip(), f[7].strip())
+        if sport == "road":
+            lab = "General Classification" if f[4] == "General Classification" else f[5].strip()
+        gare[(f[0][:10], pool, f[1].strip(), lvl, lab)][k] = (p, f[6].strip(), f[7].strip())
     print(f"  {sport}: scartati {scart}")
     return _eventi(gare, sport)
 
@@ -1163,7 +1177,7 @@ def main():
                                 else build_bmx(rows) if sport == "bmx"
                                 else build_canoe(rows) if sport == "canoe"
                                 else build_weightlifting(rows) if sport == "weightlifting"
-                                else build_classifica(sport, rows) if sport in ("mtb", "track", "triathlon", "trampoline")
+                                else build_classifica(sport, rows) if sport in ("mtb", "road", "track", "triathlon", "trampoline")
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")

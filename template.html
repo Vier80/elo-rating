@@ -22,6 +22,7 @@ body[data-sport=judo]{--sp:light-dark(#c94a4a,#f08a8a);--spl:light-dark(#fbe9e9,
 body[data-sport=tennistavolo]{--sp:light-dark(#6a3fa0,#b99be6);--spl:light-dark(#efe8f8,#2a1d3d)}
 body[data-sport=beachvolley]{--sp:light-dark(#c98a06,#f2c14e);--spl:light-dark(#fbf0d2,#3a2e10)}
 body[data-sport=surfing]{--sp:light-dark(#0b7d8c,#4fc8d6);--spl:light-dark(#d9f1f3,#0f3034)}
+body[data-sport=road]{--sp:light-dark(#d9480f,#ffa94d);--spl:light-dark(#fde8dc,#3a2010)}
 body[data-sport=mtb]{--sp:light-dark(#5b7d1e,#a3cf5a);--spl:light-dark(#ebf2dc,#26311a)}
 body[data-sport=track]{--sp:light-dark(#c2255c,#f783ac);--spl:light-dark(#fbe3ec,#3a1424)}
 body[data-sport=triathlon]{--sp:light-dark(#1864ab,#74b6f0);--spl:light-dark(#dfeaf7,#13263a)}
@@ -67,6 +68,20 @@ input[type=search]{flex:1 1 220px}
 label.t{display:flex;align-items:center;gap:6px;white-space:nowrap}
 input[type=range]{accent-color:var(--sp);width:110px}
 .grid{display:block}
+.pdfbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:20px;font:600 14px Barlow,sans-serif;padding:7px 14px;min-height:38px;cursor:pointer}.pdfbtn:hover{background:var(--spl)}
+#ptitle{display:none}
+@media print{
+  @page{size:A4 portrait;margin:11mm 10mm}
+  html,body{background:#fff!important;color:#222}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header{padding:10px 14px 8px;border-bottom-width:3px}
+  header .tabs,header .sportsel,.tools,#pools,#rf,#dup,#more,#vcard,main>details,#atd,.hide-s.hide-m{display:none!important}
+  #ptitle{display:block;margin:6px 0 8px}
+  #ptitle h2{margin:0;font-size:20px;color:var(--sp)}#ptitle p{margin:2px 0 0;font-size:11.5px;color:#666}
+  table{font-size:10.5px;width:100%}td{padding:1px 5px!important;line-height:1.2}#tb tr{break-inside:avoid}#tb td:nth-child(3){white-space:normal!important}#tb svg{height:16px;width:56px}.scroll{overflow:visible!important}
+  .num{font-size:12px}
+  .foot{margin-top:6px}
+}
 .chead{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:flex-start}.chead>div:first-child{flex:1 1 280px;min-width:0}
 .cright{flex:0 1 460px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:0}
 .tit{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:100%;box-sizing:border-box}
@@ -153,10 +168,12 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
     <label class="t" id="lmin">Min. incontri <select id="minm"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
     <label class="t" id="ldt" title="Mostra la classifica com'era a una data del passato">Classifica al <input type="date" id="dt"><button class="kreset" id="dtx" type="button" hidden title="Torna a oggi">✕</button></label>
     <label class="t" id="lord">Ordina per <select id="ord"><option value="elo">ELO</option><option value="peak">ELO Peak</option><option value="br">Miglior posizione</option><option value="tot">Miglior Totale</option></select></label>
+    <button class="pdfbtn" id="pdf" type="button" title="Stampa o salva in PDF i primi 50 della classifica">⬇ PDF</button>
     <label class="t" id="lk">K <input type="range" id="k" min="16" max="96" step="8" value="48"><span id="kv" class="num">48</span><button class="kreset" id="kr" type="button" hidden title="Torna al valore consigliato">↺</button></label>
   </div>
   <div class="grid">
     <section aria-label="Classifica" id="lista">
+      <div id="ptitle"></div>
       <p id="atd" hidden></p>
       <div class="scroll"><table>
         <thead id="th"><tr><th class="r">#</th><th class="mv" title="Posizioni guadagnate o perse rispetto a 30 giorni prima">↑↓</th><th>Atleta</th><th class="r">ELO</th><th class="r" title="Variazione rispetto a 30 giorni prima">1 mese</th><th>Trend</th><th class="r hide-s">Picco</th><th class="r" id="thwl">V–S</th><th class="r" title="Variazione dell'ELO negli ultimi 12 mesi">Delta 12m</th><th class="r hide-s hide-m">Ultimo</th></tr></thead>
@@ -208,7 +225,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 {
 //<<CORE (questa parte è condivisa con previsioni.html: l'agente la copia lì)
 let HOOK=null;
-const SPORTS={archery:"Archery",badminton:"Badminton",beachvolley:"Beach Volleyball",bmx:"BMX Racing",mtb:"Mountain Bike",track:"Cycling Track",boxing:"Boxing",canoe:"Canoe Slalom",equestrian:"Equestrian",scherma:"Fencing",judo:"Judo",pentathlon:"Modern Pentathlon",vela:"Sailing",shooting:"Shooting",climbing:"Sport Climbing",squash:"Squash",surfing:"Surfing",tennistavolo:"Table Tennis",taekwondo:"Taekwondo",tennis:"Tennis",trampoline:"Trampoline",triathlon:"Triathlon",weightlifting:"Weightlifting",wrestling:"Wrestling"};
+const SPORTS={archery:"Archery",badminton:"Badminton",beachvolley:"Beach Volleyball",bmx:"BMX Racing",mtb:"Mountain Bike",road:"Cycling Road",track:"Cycling Track",boxing:"Boxing",canoe:"Canoe Slalom",equestrian:"Equestrian",scherma:"Fencing",judo:"Judo",pentathlon:"Modern Pentathlon",vela:"Sailing",shooting:"Shooting",climbing:"Sport Climbing",squash:"Squash",surfing:"Surfing",tennistavolo:"Table Tennis",taekwondo:"Taekwondo",tennis:"Tennis",trampoline:"Trampoline",triathlon:"Triathlon",weightlifting:"Weightlifting",wrestling:"Wrestling"};
 const ARMA={Fioretto:"Foil",Spada:"Épée",Sciabola:"Sabre"};
 const SHOOT={"Carabina 10m":"10m Air Rifle","Carabina 50m 3 posizioni":"50m Rifle 3 Positions","Pistola 10m":"10m Air Pistol","Pistola 25m automatica":"25m Rapid Fire Pistol","Pistola 25m":"25m Pistol","Trap":"Trap","Skeet":"Skeet"};
 const GEN={M:"Men's",F:"Women's",X:"Mixed"};
@@ -228,8 +245,8 @@ function fullPool(sp,n){
   if(sp==="squash")return {Maschile:"Men",Femminile:"Women"}[n]||n;
   return n;
 }
-const EV=s=>s==="trampoline"||s==="mtb"||s==="track"||s==="triathlon"||s==="vela"||s==="shooting"||s==="climbing"||s==="pentathlon"||s==="equestrian"||s==="bmx"||s==="weightlifting"||s==="canoe";
-const VOC={vela:{ev:"regate",Ev:"Regate",ent:"barche"},shooting:{ev:"gare",Ev:"Gare",ent:"tiratori"},climbing:{ev:"gare",Ev:"Gare",ent:"atleti"},pentathlon:{ev:"gare",Ev:"Gare",ent:"atleti"},equestrian:{ev:"gare",Ev:"Gare",ent:"cavalieri"},bmx:{ev:"gare",Ev:"Gare",ent:"corridori"},mtb:{ev:"gare",Ev:"Gare",ent:"corridori"},track:{ev:"gare",Ev:"Gare",ent:"corridori/squadre"},triathlon:{ev:"gare",Ev:"Gare",ent:"atleti/squadre"},trampoline:{ev:"gare",Ev:"Gare",ent:"ginnasti"},canoe:{ev:"gare",Ev:"Gare",ent:"atleti"},weightlifting:{ev:"gare",Ev:"Gare",ent:"atleti"},boxing:{ev:"tornei",Ev:"Tornei",ent:"pugili"}};
+const EV=s=>s==="road"||s==="trampoline"||s==="mtb"||s==="track"||s==="triathlon"||s==="vela"||s==="shooting"||s==="climbing"||s==="pentathlon"||s==="equestrian"||s==="bmx"||s==="weightlifting"||s==="canoe";
+const VOC={vela:{ev:"regate",Ev:"Regate",ent:"barche"},shooting:{ev:"gare",Ev:"Gare",ent:"tiratori"},climbing:{ev:"gare",Ev:"Gare",ent:"atleti"},pentathlon:{ev:"gare",Ev:"Gare",ent:"atleti"},equestrian:{ev:"gare",Ev:"Gare",ent:"cavalieri"},bmx:{ev:"gare",Ev:"Gare",ent:"corridori"},mtb:{ev:"gare",Ev:"Gare",ent:"corridori"},road:{ev:"gare",Ev:"Gare",ent:"corridori"},track:{ev:"gare",Ev:"Gare",ent:"corridori/squadre"},triathlon:{ev:"gare",Ev:"Gare",ent:"atleti/squadre"},trampoline:{ev:"gare",Ev:"Gare",ent:"ginnasti"},canoe:{ev:"gare",Ev:"Gare",ent:"atleti"},weightlifting:{ev:"gare",Ev:"Gare",ent:"atleti"},boxing:{ev:"tornei",Ev:"Tornei",ent:"pugili"}};
 const W={
   archery:{"Giochi Olimpici":1.4,"Campionati del Mondo":1.3,"Finale Coppa del Mondo":1.2,"Campionati continentali":1.05,"Coppa del Mondo":1,"Giochi multisport":1},
   badminton:{"Mondiali":1.3,"Super 1000":1.2,"Super 750":1.15,"Super 500":1.05,"Super 300":1},
@@ -240,6 +257,7 @@ const W={
   squash:{"Mondiali":1.3,"Tour Finals":1.2,"PSA World Tour":1},
   tennis:{"Grande Slam":1.3,"ATP Finals":1.25,"WTA Finals":1.25,"Masters 1000":1.1,"WTA 1000":1.1,"ATP 500":1,"WTA 500":1,"ATP 250":.9,"WTA 250":.9,"United Cup":.85,"Davis Cup Finals":.9,"Davis Cup Qualifiers 1st Round":.85,"Davis Cup Qualifiers 2nd Round":.85,"BJK Cup Finals":.9,"BJK Cup Play-offs":.85,"BJK Cup Qualifiers":.85},
   trampoline:{"Giochi Olimpici":1.4,"Campionati del Mondo":1.3,"Coppa del Mondo":1.1,"Campionati continentali":1,"Giochi multisport":.9,"Campionati regionali":.85},
+  road:{"Giochi Olimpici":1.4,"Campionati del Mondo":1.3,"Grande Giro":1.25,"WorldTour":1,"Campionati continentali":.95,"Giochi multisport":.8},
   mtb:{"Giochi Olimpici":1.4,"Campionati del Mondo":1.3,"Coppa del Mondo":1.1,"Campionati continentali":1,"Giochi multisport":.9},
   track:{"Giochi Olimpici":1.4,"Campionati del Mondo":1.3,"Coppa del Mondo":1.1,"Campionati continentali":1,"Giochi multisport":.9},
   triathlon:{"Giochi Olimpici":1.4,"Finale WTCS":1.3,"Campionati del Mondo":1.3,"WTCS":1.15,"Coppa del Mondo":1,"Campionati continentali":.95,"Giochi multisport":.9},
@@ -370,10 +388,10 @@ function renderTabs(){
   const d=DATA.sports[sport];
   const WL={"Freestyle":"Freestyle","Greco-Roman":"Greco-Roman","Women's Wrestling":"Women's"};
   const VL={"Men's Laser ILCA 7":"ILCA 7","Men's iQFOIL":"iQFOiL","Men's 49er":"49er","Men's Kite":"Formula Kite","Women's Laser Radial ILCA 6":"ILCA 6","Women's iQFOIL":"iQFOiL","Women's 49er FX":"49er FX","Women's Kite":"Formula Kite","Mixed 470":"470","Nacra 17":"Nacra 17"};
-  const lab=n=>sport==="tennis"?(n.split(" ")[1]||"Overall"):sport==="track"?n.replace(/^\S+ /,""):sport==="wrestling"?n.replace(/^.*?(\d+ kg)$/,"$1"):sport==="vela"?(VL[n]||n):sport==="shooting"?(SHOOT[n.replace(/^. · /,"").replace(" squadra mista","")]||n):sport==="boxing"||sport==="taekwondo"||sport==="weightlifting"?n.replace(/^\S+ /,"").replace(/kg$/," kg"):sport==="judo"?n.replace(/^M /,"").replace(/^F /,""):sport==="scherma"?(ARMA[n.split(" ")[0]]||n)+(n.includes(" Team")?" Team":""):sport==="climbing"||sport==="canoe"?n.replace(/^\S+ /,""):sport==="archery"?n.replace(/ (Men|Women|Mixed)( Team)?$/,(m,g,t)=>t?" Team":""):fullPool(sport,n);
+  const lab=n=>sport==="tennis"?(n.split(" ")[1]||"Overall"):sport==="track"||sport==="road"?n.replace(/^\S+ /,""):sport==="wrestling"?n.replace(/^.*?(\d+ kg)$/,"$1"):sport==="vela"?(VL[n]||n):sport==="shooting"?(SHOOT[n.replace(/^. · /,"").replace(" squadra mista","")]||n):sport==="boxing"||sport==="taekwondo"||sport==="weightlifting"?n.replace(/^\S+ /,"").replace(/kg$/," kg"):sport==="judo"?n.replace(/^M /,"").replace(/^F /,""):sport==="scherma"?(ARMA[n.split(" ")[0]]||n)+(n.includes(" Team")?" Team":""):sport==="climbing"||sport==="canoe"?n.replace(/^\S+ /,""):sport==="archery"?n.replace(/ (Men|Women|Mixed)( Team)?$/,(m,g,t)=>t?" Team":""):fullPool(sport,n);
   const rh=t=>`<span class="rowlab">${t}</span>`;
   const head=r=>{const n=d.pools[r[0]];
-    if(sport==="taekwondo"||sport==="boxing"||sport==="climbing"||sport==="weightlifting"||sport==="canoe"||sport==="track")return rh(n.startsWith("Men")?"Men":"Women");
+    if(sport==="taekwondo"||sport==="boxing"||sport==="climbing"||sport==="weightlifting"||sport==="canoe"||sport==="track"||sport==="road")return rh(n.startsWith("Men")?"Men":"Women");
     if(sport==="equestrian")return rh(n.includes("Team")?"Team":"Individual");
     if(sport==="tennis")return rh(n.slice(0,3));
     if(sport==="archery")return rh(n.includes("Mixed")?"Mixed":n.includes("Women")?"Women":"Men");
@@ -397,7 +415,7 @@ function renderTabs(){
   $("thwl").textContent=V?vo.Ev:"V–S";$("lmin").firstChild.textContent=V?`Min. ${vo.ev} `:"Min. incontri ";
 }
 
-const ORDER={tennis:[["ATP","ATP Hard","ATP Clay","ATP Grass"],["WTA","WTA Hard","WTA Clay","WTA Grass"]],trampoline:[["Men","Women"]],track:[["Men's Sprint","Men's Keirin","Men's Team Sprint","Men's Team Pursuit","Men's Omnium","Men's Madison"],["Women's Sprint","Women's Keirin","Women's Team Sprint","Women's Team Pursuit","Women's Omnium","Women's Madison"]],triathlon:[["Men","Women","Mixed Relay"]],mtb:[["Men","Women"]],canoe:[["Men's K1","Men's C1","Men's Kayak Cross"],["Women's K1","Women's C1","Women's Kayak Cross"]],bmx:[["Men","Women"]],equestrian:[["Dressage","Eventing","Jumping"],["Dressage Team","Eventing Team","Jumping Team"]],archery:[["Recurve Men","Compound Men","Recurve Men Team","Compound Men Team"],["Recurve Women","Compound Women","Recurve Women Team","Compound Women Team"],["Recurve Mixed Team","Compound Mixed Team"]],pentathlon:[["Men","Women"]],climbing:[["Men's Boulder","Men's Lead","Men's Speed"],["Women's Boulder","Women's Lead","Women's Speed"]],scherma:[["Spada M","Fioretto M","Sciabola M","Spada Team M","Fioretto Team M","Sciabola Team M"],["Spada F","Fioretto F","Sciabola F","Spada Team F","Fioretto Team F","Sciabola Team F"]],badminton:[["MS","WS","MD","WD","XD"]],tennistavolo:[["MS","WS","MD","WD","XD"]],
+const ORDER={road:[["Men's Road Race","Men's Time Trial"],["Women's Road Race","Women's Time Trial"]],tennis:[["ATP","ATP Hard","ATP Clay","ATP Grass"],["WTA","WTA Hard","WTA Clay","WTA Grass"]],trampoline:[["Men","Women"]],track:[["Men's Sprint","Men's Keirin","Men's Team Sprint","Men's Team Pursuit","Men's Omnium","Men's Madison"],["Women's Sprint","Women's Keirin","Women's Team Sprint","Women's Team Pursuit","Women's Omnium","Women's Madison"]],triathlon:[["Men","Women","Mixed Relay"]],mtb:[["Men","Women"]],canoe:[["Men's K1","Men's C1","Men's Kayak Cross"],["Women's K1","Women's C1","Women's Kayak Cross"]],bmx:[["Men","Women"]],equestrian:[["Dressage","Eventing","Jumping"],["Dressage Team","Eventing Team","Jumping Team"]],archery:[["Recurve Men","Compound Men","Recurve Men Team","Compound Men Team"],["Recurve Women","Compound Women","Recurve Women Team","Compound Women Team"],["Recurve Mixed Team","Compound Mixed Team"]],pentathlon:[["Men","Women"]],climbing:[["Men's Boulder","Men's Lead","Men's Speed"],["Women's Boulder","Women's Lead","Women's Speed"]],scherma:[["Spada M","Fioretto M","Sciabola M","Spada Team M","Fioretto Team M","Sciabola Team M"],["Spada F","Fioretto F","Sciabola F","Spada Team F","Fioretto Team F","Sciabola Team F"]],badminton:[["MS","WS","MD","WD","XD"]],tennistavolo:[["MS","WS","MD","WD","XD"]],
   shooting:[["M · Carabina 10m","M · Carabina 50m 3 posizioni","M · Pistola 10m","M · Pistola 25m automatica","M · Trap","M · Skeet"],["F · Carabina 10m","F · Carabina 50m 3 posizioni","F · Pistola 10m","F · Pistola 25m","F · Trap","F · Skeet"],["X · Carabina 10m squadra mista","X · Pistola 10m squadra mista","X · Trap squadra mista","X · Skeet squadra mista"]],squash:[["Men","Women"],["Maschile","Femminile"]],vela:[["Men's Laser ILCA 7","Men's iQFOIL","Men's 49er","Men's Kite"],["Women's Laser Radial ILCA 6","Women's iQFOIL","Women's 49er FX","Women's Kite"],["Mixed 470","Nacra 17"]],judo:[["M -60 kg","M -66 kg","M -73 kg","M -81 kg","M -90 kg","M -100 kg","M +100 kg"],["F -48 kg","F -52 kg","F -57 kg","F -63 kg","F -70 kg","F -78 kg","F +78 kg"]]};
 const dIt=x=>x?`${x.slice(8,10)}/${x.slice(5,7)}/${x.slice(0,4)}`:"–";
 function lastEv(sp){const d=DATA.sports[sp];if(!d)return null;const L=EV(sp)?d.events:d.matches;if(!L||!L.length)return null;
@@ -459,7 +477,8 @@ function winners(sp){
   for(const [k,x] of (V?d.events:d.matches||[]).entries()){const T=d.tournaments[x[2]];if(!T)continue;
     const key=x[2]+":"+x[1];let g=G.get(key);if(!g)G.set(key,g={t:x[2],p:x[1],to:"",L:[]});g.L.push(x);if(x[0]>g.to)g.to=x[0]}
   for(const g of G.values()){let a=null;
-    if(V){const last=g.L.filter(e=>e[0]===g.to),fin=last.filter(e=>/final/i.test(e[4]||"")),e=fin.find(e=>/individual/i.test(e[4]))||fin[fin.length-1]||last[last.length-1],w=e[3].find(r=>r[1]===1);a=w?w[0]:null}
+    if(V){const last=g.L.filter(e=>e[0]===g.to),fin=last.filter(e=>/final/i.test(e[4]||"")),e=fin.find(e=>/individual/i.test(e[4]))||fin[fin.length-1]||last[last.length-1],w=e[3].find(r=>r[1]===1);a=w?w[0]:null
+      if(sp==="road"&&/stage|prologue/i.test(e[4]||""))a=null}
     else{
       // il campione è il vincitore della finale; se i turni non hanno nome (boxe), è l'unico atleta rimasto imbattuto.
       // Se il Mondiale è ancora in corso (finale non ancora disputata, più imbattuti) non cambia nulla: resta il campione precedente.
@@ -550,7 +569,7 @@ function renderTable(){
     $("more").hidden=L.length<=shown;return}
   $("tb").innerHTML=L.slice(0,shown).map(s=>{
     const [nm,noc]=A[s.a],dl=Math.round(s.r-rAt(s,dAgo(REFD(),365)));
-    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td class="mv">${crown(s.a,pool)||mv(s)}</td><td>${flag(noc)}${esc(nm)}${slams(s.a)}<span class="noc">${esc(noc)}</span></td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span></td><td class="r">${m1(s)}</td><td class="tr">${spark(s.hist,s.r0)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pdi">${mese(s.peakDt).replace(/ 20/," ")}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s hide-m">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
+    return `<tr data-a="${s.a}" class="${s.a===sel?"sel":""} ${noc==="ITA"?"ita":""}"><td class="r">${s.rank}</td><td class="mv">${crown(s.a,pool)||mv(s)}</td><td>${flag(noc)}${esc(nm)}<span class="noc">${esc(noc)}</span>${slams(s.a)}</td><td class="r num"><span class="${prov(s)?"prov":""}"${prov(s)?` title="Rating provvisorio: ${s.n} ${EV(sport)?"gare":"incontri"} su ${NB(sport)}"`:""}>${Math.round(s.r)}</span></td><td class="r">${m1(s)}</td><td class="tr">${spark(s.hist,s.r0)}</td>${sport==="weightlifting"?`<td class="r num">${s.bt?s.bt+'<span class="noc">kg</span>':"–"}</td>`:""}<td class="r hide-s">${Math.round(s.peak)}<small class="pdi">${mese(s.peakDt).replace(/ 20/," ")}</small></td><td class="r">${EV(sport)?s.n:s.w+"–"+s.l}</td><td class="r ${dl>0?"up":dl<0?"dn":""}">${dl>0?"+":""}${dl||"·"}</td><td class="r hide-s hide-m">${s.last.slice(8,10)}/${s.last.slice(5,7)}/${s.last.slice(2,4)}</td></tr>`}).join("");
   $("more").hidden=L.length<=shown;
   const np=L.slice(0,shown).some(prov);$("leg").hidden=!np;
   $("leg").textContent=`* Rating provvisorio: meno di ${NB(sport)} ${EV(sport)?"gare":"incontri"}, ancora poco affidabile.`;
@@ -766,6 +785,15 @@ $("k").onchange=e=>{const v=+e.target.value;if(v===kDef(sport))delete KU[sport];
 $("kr").onclick=()=>{delete KU[sport];save();delete CALC[sport];all()};
 $("dt").onchange=e=>{DT=e.target.value||"";if(DT&&DT>=REF())DT="";e.target.value=DT;$("dtx").hidden=!DT;shown=50;renderTable()};
 $("dtx").onclick=()=>{DT="";$("dt").value="";$("dtx").hidden=true;shown=50;renderTable()};
+// stampa / PDF: la classifica attuale (con i filtri scelti), primi 50
+$("pdf").onclick=()=>{
+  const d=DATA.sports[sport],cat=fullPool(sport,d.pools[pool]),old=shown,n=Math.min(50,list().length);
+  const filtri=[$("att").checked?"solo attivi":"",$("ita").checked?"solo ITA":"",+$("minm").value>1?"min. "+$("minm").value+" "+(EV(sport)?"gare":"incontri"):"",$("q").value.trim()?"ricerca: "+$("q").value.trim():""].filter(Boolean).join(" · ");
+  shown=50;renderTable();
+  $("ptitle").innerHTML=`<h2>${esc(SPORTS[sport])} · ${esc(cat)}</h2><p>Classifica ELO al ${dIt(REFD())} · primi ${n}${filtri?" · "+esc(filtri):""} · vier80.github.io/elo-rating</p>`;
+  const t=document.title;document.title=`ELO ${SPORTS[sport]} ${cat} ${REFD()}`;
+  const fine=()=>{document.title=t;shown=old;renderTable();removeEventListener("afterprint",fine)};
+  addEventListener("afterprint",fine);window.print()};
 $("att").onchange=()=>{save();shown=50;renderTable();renderCard()};
 $("weights").innerHTML="Pesi torneo — "+Object.entries(W).map(([s,o])=>`<b>${SPORTS[s]}</b>: `+Object.entries(o).map(([k,v])=>`${k} ×${String(v).replace(".",",")}`).join(", ")).join(" · ");
 
