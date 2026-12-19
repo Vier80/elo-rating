@@ -715,8 +715,12 @@ function sheetHTML(m,L,SR0){
 /* ---------------------------------------------------------------- PDF (A4 verticale, un tabellone per pagina) */
 // Fino a 64 atleti + ripescaggi/bronzi su UNA facciata A4 verticale; oltre (tennis 128) si tolgono i primi turni.
 // Il foglio viene rimpicciolito con transform (funziona uguale in Safari e Chrome) dentro un'area di misura fissa.
-const PAGE_W=748,PAGE_BODY_H=960;   // 198 mm × circa 254 mm a 96 dpi (pagina 198 × 285 mm meno intestazione e piè di pagina)
+// Safari (e l'app nel Dock) stampa con margini suoi (circa 12,7 mm) e ignora quelli della pagina: lì uso un'area più piccola.
+const IS_SAFARI=/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|Edg|OPR|Firefox/.test(navigator.userAgent);
+const MM=96/25.4;
 function printDraws(models){
+  const PWmm=IS_SAFARI?182:198,PHmm=IS_SAFARI?262:283;          // area della pagina in mm
+  const PAGE_W=Math.floor(PWmm*MM)-2,PAGE_BODY_H=Math.floor(PHmm*MM)-68-22-8;
   let html="";
   models.forEach(m=>{
     const D=m.D,tn=D.tournaments[m.t];
@@ -730,7 +734,7 @@ function printDraws(models){
     const z=Math.min(zw,PAGE_BODY_H/Hm);
     const ds=m.rows.map(i=>D.x[i][0]).filter(Boolean).sort(),dd=ds.length?(ds[0]===ds[ds.length-1]?fmtD(ds[0]):fmtD(ds[0])+" – "+fmtD(ds[ds.length-1])):"";
     const nA=new Set();m.rows.forEach(i=>{const x=D.x[i];if(x[5]>=0)nA.add(x[5]);if(x[6]>=0)nA.add(x[6])});
-    html+=`<section class="ppage">
+    html+=`<section class="ppage" style="width:${PWmm}mm;height:${PHmm}mm">
       <div class="phd"><img src="icon.png" alt=""><div class="pt"><b>${esc(tn[0])}</b><span>${esc([D.name+(D.hl||""),tn[1],dd].filter(Boolean).join(" · "))}</span></div>
         <div class="pe"><b>${esc(m.ev||m.gen||"Draw")}</b><span>${esc(m.ev?m.gen:"")} (${nA.size})</span></div></div>
       <div class="pbd"><div class="pscale" style="width:${Math.ceil(Wm*z)}px;height:${Math.ceil(Hm*z)}px"><div style="width:${Wm}px;height:${Hm}px;transform:scale(${z.toFixed(4)});transform-origin:0 0">${sh}</div></div></div>
