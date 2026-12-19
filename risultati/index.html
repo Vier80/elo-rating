@@ -198,22 +198,41 @@ button.tile:hover,a.tile:hover{background:#fff;box-shadow:var(--sh);transform:tr
 .stand{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
 .stand div{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--soft)}
 .stand .pl{min-width:38px;text-align:center}
+/* foglio tabellone */
+.sheet{position:relative;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+.sheet svg{position:absolute;left:0;top:0;fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
+.sh{position:absolute;top:0;font:600 12.5px Fredoka,ui-rounded,sans-serif;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spool{position:absolute;left:0;width:22px;border:1.6px solid var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.spool span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 12px Fredoka,ui-rounded,sans-serif;letter-spacing:.06em;white-space:nowrap}
+.sbox{position:absolute;left:26px;width:194px;border:1.6px solid var(--ink);border-radius:7px;background:#fff}
+.sent{position:absolute;left:28px;width:190px;height:22px;display:flex;align-items:center;padding:0 6px;font-size:12.5px;border-bottom:1px solid var(--soft);white-space:nowrap;overflow:hidden}
+.sent .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis}.sent .c{margin-left:auto;padding-left:4px;font:700 10.5px Nunito,sans-serif;color:var(--mute)}
+.sent .flag{width:17px;height:12px;margin-right:5px;flex:none}.sent.ita .nm{color:var(--blue)}
+.swl{position:absolute;font-size:10.8px;line-height:14px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.swl.ita{color:var(--blue)}.swl.champ{font:700 13px/14px Fredoka,ui-rounded,sans-serif;color:var(--pink)}
+.sws{position:absolute;font:600 10px/12px Fredoka,ui-rounded,sans-serif;color:var(--orange);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.sjc{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border-radius:50%;background:var(--pinkl);border:1.5px solid var(--ink);font:600 9px/16px Fredoka,ui-rounded,sans-serif;text-align:center;cursor:pointer}
+.sjc:hover{background:var(--pink)}
+.srb{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 12px 8px;font-size:12.5px;box-shadow:3px 3px 0 var(--ink)}
+.srb h4{margin:0 0 4px;font:600 15px Fredoka,ui-rounded,sans-serif;border-bottom:3px solid var(--pink);padding-bottom:2px}
+.srb div{display:flex;align-items:center;gap:6px;line-height:19px;white-space:nowrap}.srb .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis}.srb .c{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--mute)}.srb .flag{margin:0}
+.drawc .scroll{padding:14px 16px}
 #printarea{display:none}
 @media print{
-  @page{size:A4 landscape;margin:8mm}
-  body{background:#fff}
+  @page{size:A4 portrait;margin:6mm}
+  html,body{background:#fff}
   body>header,body>main,body>footer,dialog{display:none!important}
   #printarea{display:block}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ppage{break-after:page;page-break-after:always;padding:0}
+  .ppage{break-after:page;page-break-after:always;height:284mm;overflow:hidden;display:flex;flex-direction:column}
   .ppage:last-child{break-after:auto;page-break-after:auto}
-  .phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:8px;font:15px Fredoka,ui-rounded,sans-serif}
-  .phead small,.pmeta{color:var(--mute);font-size:11px}
-  .pst{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11.5px;margin-bottom:8px}.pst small{color:var(--mute)}
-  .pbody .bracket{overflow:hidden}
-  .pex{margin-top:8px;font:13px Fredoka,ui-rounded,sans-serif}.pex .mbl{margin-top:4px;gap:8px}
-  .mb:hover{box-shadow:none}
-  .mb .nm{border:0}
+  .phd{display:flex;align-items:center;gap:12px;background:var(--pinkl);border:2px solid var(--ink);border-radius:14px;padding:8px 14px;margin-bottom:8px}
+  .phd img{width:40px;height:40px}
+  .phd .pt{flex:1;min-width:0}.phd .pt b{display:block;font:700 22px/1.1 Fredoka,ui-rounded,sans-serif}.phd .pt span{font:600 12px Nunito,sans-serif;color:var(--mute)}
+  .phd .pe{text-align:right;border-left:2px solid var(--ink);padding-left:14px}.phd .pe b{display:block;font:700 24px/1.05 Fredoka,ui-rounded,sans-serif}.phd .pe span{font:700 11px Nunito,sans-serif}
+  .pbd{flex:1;overflow:hidden}
+  .pft{display:flex;justify-content:space-between;border-top:1.5px solid var(--ink);padding-top:3px;font:10px Nunito,sans-serif;color:var(--mute)}
+  .srb{box-shadow:none}.sheet .nm{border:0}
 }
 dialog{border:2.5px solid var(--ink);border-radius:22px;padding:0;max-width:min(640px,94vw);width:100%;background:#fffaf2;color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
 dialog::backdrop{background:rgba(42,29,21,.4)}
@@ -378,7 +397,7 @@ function viewList(D,q){
     <select id="fn" aria-label="NOC">${opts(o.nocs.map(v=>[v,v]),st.noc,"All NOCs")}</select>
     ${o.rds.length>1?`<select id="frd" aria-label="${M?"Round":"Phase"}">${opts(o.rds.map(v=>[v,v]),st.rd,M?"All rounds":"All phases")}</select>`:""}
   </div></div>
-  <div class="bar0"><span class="cnt" id="cnt"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="reset">Clear filters</button>${canDraw(D)?`<button class="btn" id="drawb">🏆 Draw${M?"":" (Speed)"}</button>`:""}<button class="btn p" id="h2hb">⇄ Head-to-head</button><button class="btn" id="csv">Download CSV</button></span></div>
+  <div class="bar0"><span class="cnt" id="cnt"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="reset">Clear filters</button>${canDraw(D)?`<button class="btn" id="drawb">🏆 Draw${M?"":k==="climbing"?" (Speed)":""}</button>`:""}<button class="btn p" id="h2hb">⇄ Head-to-head</button><button class="btn" id="csv">Download CSV</button></span></div>
   <div class="tcard"><div class="scroll"><table><thead><tr>${M?`<th class="d">Date</th><th>Tournament</th><th>Event</th><th class="hide-s">Round</th><th>Winner</th><th style="text-align:center">Score</th><th>Loser</th>`
     :`<th class="d">Date</th><th>Tournament</th><th>Event</th><th class="hide-s">Phase</th><th style="text-align:right">Pos</th><th>Athlete</th><th>Result</th>`}</tr></thead><tbody id="tb"></tbody></table></div></div>
   <button class="btn more" id="more" hidden>Show more</button>
@@ -528,7 +547,7 @@ function dHash(k,t,gen,ev){return `${k}/d/${t===""||t==null?"":t}/${encodeURICom
 function heatView(D){
   if(D.hv)return D.hv;
   const H=D.heats||[],A=D.athletes;
-  const hv={key:D.key,name:D.name,kind:"m",heatOf:true,athletes:A,tournaments:D.tournaments,
+  const hv={key:D.key,name:D.name,kind:"m",heatOf:true,hl:D.key==="climbing"?" · Speed":"",athletes:A,tournaments:D.tournaments,
     cols:["Date","Tournament","Gender","Event","Round","Heat","Winner","Winner NOC","Winner time","Loser","Loser NOC","Loser time"],
     x:H.map(h=>h.slice(0,10)),
     rows:H.map(h=>{const [ta,tb]=String(h[8]||"").split(" – ");return [h[0],D.tournaments[h[1]][0],h[2],h[3],h[4],"#"+h[10],
@@ -571,7 +590,7 @@ function drawModel(D,t,gen,ev){
   // classifica finale dell'evento
   const ath=new Map();rows.forEach(i=>{const x=D.x[i];[x[5],x[6]].forEach(e=>{if(e>=0){if(!ath.has(e))ath.set(e,[]);ath.get(e).push(i)}})});
   const st=[...ath.entries()].map(([e,L])=>({e,p:placeOf(D,L,e).p})).filter(o=>o.p&&o.p<=8).sort((a,b)=>a.p-b.p);
-  return {D,k,t,gen,ev,key,evs,rows,rep,br,cname,all,svg,W,H,st}}
+  return {D,k,t,gen,ev,key,evs,rows,rep,br,cname,all,roots,svg,W,H,st}}
 
 function mbox(D,i,abs,y,c){const x=D.x[i],k=D.key;
   const line=(e,w)=>e<0?`<div class="pr"><i>—</i></div>`:`<div class="pr ${w?"w":"l"}${D.athletes[e][1]==="ITA"?" ita":""}">${flag(D.athletes[e][1])}<a class="nm" href="#${k}/a/${e}">${esc(D.athletes[e][0])}</a><span class="noc">${esc(D.athletes[e][1])}</span></div>`;
@@ -587,56 +606,127 @@ const evLabel=e=>{const [g,v]=e.split("|");return [g,v].filter(Boolean).join(" "
 function viewDraw(D0,t,gen,ev){
   const D=drawSrc(D0),m=drawModel(D,t,gen,ev),k=D.key;t=m.t;
   const tsorted=D.tournaments.map((_,j)=>j).filter(j=>D.tLast[j]).sort((a,b)=>D.tLast[b].localeCompare(D.tLast[a]));
-  $("main").innerHTML=`<div class="ptitle"><h2><i></i>Draw${D.heatOf?" · Speed":""}</h2><a class="pill dk" href="#${k}" style="text-decoration:none">← ${esc(D0.name)} results</a></div>
+  $("main").innerHTML=`<div class="ptitle"><h2><i></i>Draw${D.hl||""}</h2><a class="pill dk" href="#${k}" style="text-decoration:none">← ${esc(D0.name)} results</a></div>
   <div class="panel">
     <div class="tools"><select id="dt" class="wide" aria-label="Tournament">${tsorted.map(j=>`<option value="${j}"${j===t?" selected":""}>${esc(D.tournaments[j][0])}${D.tournaments[j][1]?" · "+esc(D.tournaments[j][1]):""}</option>`).join("")}</select></div>
     <div class="chiprow" id="dev" style="margin:10px 0 0">${m.evs.map(e=>`<button class="chip" data-e="${esc(e)}" aria-pressed="${e===m.key}">${esc(evLabel(e))}</button>`).join("")}</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn p" id="pdf1">⬇ PDF – this draw</button>${m.evs.length>1?`<button class="btn" id="pdfall">⬇ PDF – all ${m.evs.length} draws of this tournament</button>`:""}</div>
   </div>
-  ${standHTML(m)}
-  <div class="tcard drawc"><div class="scroll">${bracketHTML(m)}</div></div>
-  ${extraHTML(m)}
-  <p class="note">${nf(m.rows.length)} ${D.heatOf?"heats":"matches"} · ${D.heatOf?"rebuilt from the heats stored in the “Dettaglio” column of Notion.":"the draw is rebuilt from the matches stored in Notion: rounds that are missing in the database (e.g. judo early rounds) are not shown."} Click a match for every column.</p>`;
+  <div class="tcard drawc"><div class="scroll">${sheetHTML(m,sheetLayout(m,0))}</div></div>
+  <p class="note">${nf(m.rows.length)} ${D.heatOf?"heats":"matches"} · ${D.heatOf?(D.key==="climbing"?"rebuilt from the heats stored in the “Dettaglio” column of Notion.":"rebuilt from the man-on-man heats (2 surfers): heats with 3–4 surfers are not part of the draw."):"the draw is rebuilt from the matches stored in Notion: rounds that are missing in the database (e.g. judo early rounds) are not shown."} Click a match for every column.</p>`;
   $("dt").onchange=e=>go(dHash(k,+e.target.value,m.gen,m.ev));
   $("dev").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const [g,v]=b.dataset.e.split("|");go(dHash(k,t,g,v))};
   $("pdf1").onclick=()=>printDraws([m]);
   if($("pdfall"))$("pdfall").onclick=()=>printDraws(m.evs.map(e=>{const [g,v]=e.split("|");return drawModel(D,t,g,v)}));
-  $("main").querySelectorAll(".mb").forEach(b=>b.onclick=e=>{if(e.target.closest("a"))return;detail(D,+b.dataset.i)})}
+  $("main").querySelectorAll(".sheet [data-i]").forEach(b=>b.onclick=e=>{if(e.target.closest("a"))return;detail(D,+b.dataset.i)});
+  // il foglio si adatta alla larghezza della finestra (fino al 60%), oltre resta lo scorrimento laterale
+  const fit=()=>{const sc=$("main").querySelector(".drawc .scroll"),sh=sc&&sc.querySelector(".sheet");if(!sh)return;
+    const r=(sc.clientWidth-34)/parseFloat(sh.style.width);sh.style.zoom=r<1?Math.max(.6,r).toFixed(3):""};
+  fit();window.onresize=fit}
 
-/* ---------------------------------------------------------------- PDF dei tabelloni (stampa → Salva come PDF) */
-// Pagina A4 orizzontale: il tabellone viene ridotto alla larghezza della pagina e, se è molto lungo, diviso su più pagine.
+/* ---------------------------------------------------------------- foglio del tabellone (stile IJF) */
+// Elenco atleti a sinistra (diviso in 4 pool colorate), ogni incontro è un incrocio di linee con il numero nel cerchio,
+// sulla linea in uscita il vincitore e sotto il punteggio; in basso ripescaggi/bronzi e classifica finale.
+const SR=22,STOP=24,SPW=26,SEW=198,SCW=140,SGAP=30,SCH=60;
+const winnerOf=(D,i)=>{const x=D.x[i];return x[7]===1?x[5]:x[7]===2?x[6]:-1};
+function shortNm(n){const t=String(n||"").trim().split(/\s+/);let k=0;
+  while(k<t.length&&/[A-Z]/.test(t[k])&&t[k]===t[k].toUpperCase())k++;
+  if(k>0&&k<t.length)return t.slice(0,k).join(" ")+" "+t[k][0]+".";
+  if(k===t.length||t.length<2)return t.join(" ");
+  return t[t.length-1].toUpperCase()+" "+t[0][0]+"."}
+function layTree(D,roots){ // posiziona le sfide: ogni lato viene da una sfida precedente o entra dall'elenco
+  const rows=[],nodes=[];
+  const lay=n=>{nodes.push(n);const x=D.x[n.i],used=new Set();n.inp=[];
+    for(const e of [x[5],x[6]]){
+      const kid=e<0?null:(n.kids.find(k=>!used.has(k)&&winnerOf(D,k.i)===e)||n.kids.find(k=>!used.has(k)&&(D.x[k.i][5]===e||D.x[k.i][6]===e)));
+      if(kid){used.add(kid);kid.par=n;lay(kid);n.inp.push({y:kid.yo,kid})}
+      else{n.inp.push({y:rows.length,entry:true});rows.push({e,n})}}
+    n.yo=(n.inp[0].y+n.inp[1].y)/2};
+  roots.forEach((r,j)=>{if(j)rows.push(null);lay(r)});
+  return {rows,nodes,roots}}
+function sheetLayout(m,c0){
+  const D=m.D,cp=n=>n.c<c0?null:{i:n.i,c:n.c-c0,kids:n.kids.map(cp).filter(Boolean)};
+  const L=layTree(D,m.roots.map(cp).filter(Boolean));
+  L.ncol=Math.max(1,m.cname.length-c0);L.cname=m.cname.slice(c0);L.c0=c0;
+  // ripescaggi -> finali per il bronzo
+  const hasRep=m.rep.length>0,rn=m.rep.map(i=>({i,c:0,kids:[]})),bn=m.br.map(i=>({i,c:hasRep?1:0,kids:[]}));
+  bn.forEach(b=>{const x=D.x[b.i];[x[5],x[6]].forEach(e=>{const k=rn.find(r=>!r.p&&e>=0&&winnerOf(D,r.i)===e);if(k){k.p=1;b.kids.push(k)}})});
+  L.R=(rn.length||bn.length)?layTree(D,[...bn,...rn.filter(r=>!r.p)]):null;
+  return L}
+function sheetHTML(m,L,SR0){
+  const SR=SR0||22;   // altezza riga: nel PDF cresce per riempire il foglio
+  const D=m.D,k=D.key,judo=k==="judo",PL=judo?SPW:0;   // pool A–D solo nel judo
+  const X=c=>PL+SEW+(c+1)*SCW,yc=r=>STOP+r*SR+SR/2;
+  const nR=L.rows.length,mainH=STOP+nR*SR,W=X(L.ncol-1)+SCW+SCH;
+  const nm=e=>e>=0?`${esc(shortNm(D.athletes[e][0]))}${D.athletes[e][1]?" ("+esc(D.athletes[e][1])+")":""}`:"—";
+  let h="",svg="",num=0;
+  // intestazioni dei turni
+  L.cname.forEach((n,c)=>{h+=`<div class="sh" style="left:${X(c)-SCW+4}px;width:${SCW-8}px">${esc(n)}</div>`});
+  // pool colorate ed elenco atleti
+  const POOLC=["#f9b4c1","#a9c6f3","#f8c39f","#a8dcc0"];
+  const q=judo&&nR>=8?Math.ceil(nR/4):nR;
+  for(let j=0;j*q<nR;j++){const a=j*q,b=Math.min(nR,a+q);
+    if(judo)h+=`<div class="spool" style="top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px;background:${nR>=8?POOLC[j]:"var(--soft)"}"><span>${nR>=8?"POOL "+"ABCD"[j]:""}</span></div>`;
+    h+=`<div class="sbox" style="left:${PL}px;top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px"></div>`}
+  L.rows.forEach((r,j)=>{if(!r)return;const a=D.athletes[r.e]||["—",""];
+    h+=`<div class="sent${a[1]==="ITA"?" ita":""}" style="left:${PL+2}px;top:${STOP+j*SR+(SR-22)/2}px">${r.e>=0?flag(a[1])+`<a class="nm" href="#${k}/a/${r.e}">${esc(a[0])}</a><span class="c">${esc(a[1])}</span>`:"<i>bye</i>"}</div>`});
+  // linee, cerchi, vincitori
+  const draw=(T,yoff,entryX,labels)=>{
+    const ycc=r=>yc(r)+yoff,nodes=[...T.nodes].sort((a,b)=>a.c-b.c||a.yo-b.yo);
+    nodes.forEach(n=>{const xn=X(n.c),x=D.x[n.i];num++;
+      n.inp.forEach((p,j)=>{const x0=p.entry?entryX:X(p.kid.c);svg+=`<path d="M${x0} ${ycc(p.y)}H${xn}"/>`;
+        if(p.entry&&labels){const e=j===0?x[5]:x[6];h+=`<div class="swl" style="left:${x0+2}px;top:${ycc(p.y)-15}px;width:${xn-x0-12}px;text-align:left">${nm(e)}</div>`}});
+      svg+=`<path d="M${xn} ${ycc(n.inp[0].y)}V${ycc(n.inp[1].y)}"/>`;
+      const xe=n.par?X(n.par.c):xn+SCW+(T===L?SCH-10:0),w=winnerOf(D,n.i),sc=x[7]===2?flipScore(x[8]):x[8];
+      if(!n.par)svg+=`<path d="M${xn} ${ycc(n.yo)}H${n.par?xe:xn+SCW}"/>`;
+      h+=`<div class="swl${w>=0&&D.athletes[w][1]==="ITA"?" ita":""}${!n.par&&T===L?" champ":""}" data-i="${n.i}" style="left:${xn+12}px;top:${ycc(n.yo)-15}px;width:${xe-xn-16}px">${nm(w)}</div>`;
+      if(sc)h+=`<div class="sws" data-i="${n.i}" style="left:${xn+12}px;top:${ycc(n.yo)+2}px;width:${xe-xn-16}px" title="${esc(sc)}">${esc(sc)}</div>`;
+      h+=`<div class="sjc" data-i="${n.i}" style="left:${xn}px;top:${ycc(n.yo)}px">${num}</div>`})};
+  draw(L,0,PL+SEW-6,false);
+  let bottom=mainH;
+  if(L.R){const y0=mainH+SGAP,nr=L.R.rows.length,hh=nr*SR;
+    const t1=m.rep.length?esc(D.x[m.rep[0]][4]||"Repechage"):"",t2=m.br.length?esc(D.x[m.br[0]][4]||"Bronze"):"";
+    if(judo)h+=`<div class="spool" style="top:${y0+STOP-SR/2+1}px;height:${hh-2+SR/2}px;background:var(--soft)"><span>REPECHAGE</span></div>`;
+    else h+=`<div class="sh" style="left:${PL}px;top:${y0}px;width:${SEW}px;text-align:left">${[t1,t2].filter(Boolean).join(" · ")}</div>`;
+    draw(L.R,y0,PL+10,true);
+    bottom=y0+STOP+hh}
+  // classifica finale
+  if(m.st.length){const rw=260,rh=38+m.st.length*19;let top=L.R?mainH+SGAP+STOP-4:bottom+14;
+    if(!L.R&&L.roots.length===1){ // spazio libero in basso a destra, sotto la semifinale bassa
+      const f=L.roots[0],lo=f.kids.length?Math.max(...f.kids.map(c=>c.yo)):f.yo,y=yc(lo)+30;
+      if(L.ncol>=3&&W-X(L.ncol-2)-8>=rw&&y+rh<=mainH)top=y}
+    h+=`<div class="srb" style="left:${W-rw-8}px;top:${top}px;width:${rw}px"><h4>Final results</h4>${m.st.map(o=>`<div><b>${o.p}.</b><a class="nm" href="#${k}/a/${o.e}">${esc(D.athletes[o.e][0])}</a><span class="c">${esc(D.athletes[o.e][1])}</span>${flag(D.athletes[o.e][1])}</div>`).join("")}</div>`;
+    bottom=Math.max(bottom,top+rh)}
+  return `<div class="sheet" style="width:${W}px;height:${bottom+8}px"><svg width="${W}" height="${bottom+8}">${svg}</svg>${h}</div>`}
+
+/* ---------------------------------------------------------------- PDF (A4 verticale, un tabellone per pagina) */
+// Fino a 64 atleti + ripescaggi/bronzi su una facciata A4 verticale; oltre (tennis 128) si tolgono i primi turni.
 function printDraws(models){
-  const PW=1040,PH=690,TOP=70;
+  const PW=740,PH=950;
   let html="";
   models.forEach(m=>{
-    const D=m.D,tn=D.tournaments[m.t][0],title=`${esc(D.name)}${D.heatOf?" · Speed":""} — ${esc(tn)} — ${esc(evLabel(m.key))}`;
-    const z=Math.min(1,PW/m.W);                          // riduzione per stare in larghezza
-    const avail=(PH-TOP)/z;                               // altezza utile in coordinate del tabellone
-    const per=Math.max(1,Math.floor((avail-HD)/SH))*SH;   // pagine a multipli di riga
-    const total=m.H+HD,pages=Math.max(1,Math.ceil((total-HD)/per));
-    const stand=m.st.length?`<div class="pst">${m.st.map(o=>`<span><b>${medal(o.p)||ORD(o.p)}</b> ${esc(D.athletes[o.e][0])} <small>${esc(D.athletes[o.e][1])}</small></span>`).join("")}</div>`:"";
-    const ex=[...m.rep,...m.br];
-    const exTitle=`${m.rep.length?esc(D.x[m.rep[0]][4]||"Repechage"):""}${m.rep.length&&m.br.length?" & ":""}${m.br.length?esc(D.x[m.br[0]][4]||"Bronze"):""}`;
-    const exH=ex.length?Math.ceil(ex.length/Math.floor(PW/(BW+10)))*(BH+10)+34:0;
-    let exDone=false;
-    for(let pg=0;pg<pages;pg++){
-      const off=pg?HD+pg*per:0,h=pg?Math.min(per,total-off):Math.min(per+HD,total);
-      // ripescaggi/finali per il bronzo sotto il tabellone, se nell'ultima pagina c'è spazio
-      const fit=pg===pages-1&&ex.length&&(TOP+h*z+exH<=PH);
-      const exHtml=fit?`<div class="pex"><b>${exTitle}</b><div class="mbl">${ex.map(i=>mbox(D,i)).join("")}</div></div>`:"";
-      if(fit)exDone=true;
-      html+=`<section class="ppage"><div class="phead"><div><b>${title}</b>${pages>1?` <small>(${pg+1}/${pages})</small>`:""}</div><div class="pmeta">Results · VIERSTATICS · ${esc(IDX.generated)}</div></div>
-        ${pg===0?stand:""}<div class="pbody" style="zoom:${z.toFixed(3)}">${bracketHTML(m,off,h)}</div>${exHtml}</section>`}
-    if(ex.length&&!exDone){
-      html+=`<section class="ppage"><div class="phead"><div><b>${title}</b> <small>· ${m.rep.length?esc(D.x[m.rep[0]][4]||"Repechage"):""}${m.rep.length&&m.br.length?" & ":""}${m.br.length?esc(D.x[m.br[0]][4]||"Bronze"):""}</small></div><div class="pmeta">Results · VIERSTATICS</div></div>
-        <div class="mbl">${[...m.rep,...m.br].map(i=>mbox(D,i)).join("")}</div></section>`}
-  });
+    const D=m.D,tn=D.tournaments[m.t];
+    let c0=0,L=sheetLayout(m,0);
+    while(L.rows.length>66&&c0<m.cname.length-1){c0++;L=sheetLayout(m,c0)}
+    const size=h=>{const r=h.match(/class="sheet" style="width:([\d.]+)px;height:([\d.]+)px/);return [+r[1],+r[2]]};
+    let sr=22,sh=sheetHTML(m,L,sr),[Wm,Hm]=size(sh);
+    const zw=Math.min(1.15,PW/Wm);
+    // righe più alte finché il foglio, ridotto alla larghezza della pagina, non riempie l'altezza
+    while(sr<42){const s2=sheetHTML(m,L,sr+1),[,h2]=size(s2);if(h2*zw>PH)break;sr++;sh=s2;Hm=h2}
+    const z=Math.min(zw,PH/Hm);
+    const ds=m.rows.map(i=>D.x[i][0]).filter(Boolean).sort(),dd=ds.length?(ds[0]===ds[ds.length-1]?fmtD(ds[0]):fmtD(ds[0])+" – "+fmtD(ds[ds.length-1])):"";
+    const nA=new Set();m.rows.forEach(i=>{const x=D.x[i];if(x[5]>=0)nA.add(x[5]);if(x[6]>=0)nA.add(x[6])});
+    html+=`<section class="ppage">
+      <div class="phd"><img src="icon.png" alt=""><div class="pt"><b>${esc(tn[0])}</b><span>${esc([D.name+(D.hl||""),tn[1],dd].filter(Boolean).join(" · "))}</span></div>
+        <div class="pe"><b>${esc(m.ev||m.gen||"Draw")}</b><span>${esc(m.ev?m.gen:"")} (${nA.size})</span></div></div>
+      <div class="pbd"><div style="zoom:${z.toFixed(3)}">${sh}</div></div>
+      <div class="pft"><span>${fmtD(IDX.generated.slice(0,10))} · data from Notion${c0?` · ${m.cname.slice(0,c0).map(esc).join(", ")} not shown`:""}</span><span>Results · VIERSTATICS powered by CLAUDE</span></div>
+    </section>`});
   let pa=$("printarea");if(!pa){pa=document.createElement("div");pa.id="printarea";document.body.appendChild(pa)}
   pa.innerHTML=html;
   const old=document.title;document.title=models.length===1?`Draw ${models[0].D.tournaments[models[0].t][0]} ${evLabel(models[0].key)}`:`Draws ${models[0].D.tournaments[models[0].t][0]}`;
   const done=()=>{document.title=old;pa.innerHTML="";window.removeEventListener("afterprint",done)};
   window.addEventListener("afterprint",done);
-  // aspetto le bandiere (max 1,5 s) e poi apro la finestra di stampa
   const imgs=[...pa.querySelectorAll("img")].filter(i=>!i.complete);
   Promise.race([Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,1500))]).then(()=>window.print())}
 
