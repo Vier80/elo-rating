@@ -183,6 +183,21 @@ button.tile:hover,a.tile:hover{background:#fff;box-shadow:var(--sh);transform:tr
 .hbar span{display:block}.hbar .a{background:var(--orange)}.hbar .b{background:var(--blue)}
 .hleg{display:flex;justify-content:space-between;font:600 15px Fredoka,ui-rounded,system-ui,sans-serif;margin-bottom:12px}
 .hleg span{display:flex;align-items:center;gap:6px}
+.drawc{margin-bottom:18px}.drawc .scroll{padding:16px 18px}
+.bracket{position:relative}
+.bracket svg{position:absolute;left:0;top:0;fill:none;stroke:var(--ink);stroke-width:2;pointer-events:none}
+.rh{position:absolute;top:0;font:600 14px Fredoka,ui-rounded,sans-serif;color:var(--mute);text-align:center;border-bottom:2px solid var(--soft);padding-bottom:4px}
+.mb{width:236px;height:62px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:3px 9px;cursor:pointer;font-size:13.5px;line-height:18px;overflow:hidden}
+.mb.abs{position:absolute}
+.mb:hover{box-shadow:3px 3px 0 var(--ink)}
+.mb .pr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb .pr.w .nm{font-weight:800}.mb .pr.l{color:var(--mute)}.mb .pr.l .nm{font-weight:600}
+.mb .pr .flag{width:16px;height:11px;margin-right:4px}.mb .noc{font-size:10.5px;margin-left:4px}
+.mb .ms{font:600 12px Fredoka,ui-rounded,sans-serif;color:var(--orange);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbl{display:flex;flex-wrap:wrap;gap:10px}
+.stand{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
+.stand div{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--soft)}
+.stand .pl{min-width:38px;text-align:center}
 dialog{border:2.5px solid var(--ink);border-radius:22px;padding:0;max-width:min(640px,94vw);width:100%;background:#fffaf2;color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
 dialog::backdrop{background:rgba(42,29,21,.4)}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--pinkl);border-bottom:2px solid var(--ink)}
@@ -207,6 +222,7 @@ td.t small.show-s,.show-s{display:none}@media(max-width:700px){td.t small.show-s
       <a class="navb" id="nhome" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Dashboard</span></a>
       <a class="navb" id="nlist" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Results</span></a>
       <a class="navb" id="nh2h" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>Head-to-head</span></a>
+      <a class="navb" id="ndraw" href="#" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h5v6H3M3 14h5v6H3M8 7h4v10H8M12 12h4M16 9h5v6h-5"/></svg><span>Draw</span></a>
     </nav>
     <div class="gs"><input type="search" id="gsearch" placeholder="Search an athlete in every sport…" autocomplete="off" aria-label="Search athlete"><div class="gsr" id="gsr" role="listbox"></div></div>
   </div>
@@ -249,22 +265,24 @@ function go(h){if(location.hash!=="#"+h)location.hash=h;else route()}
 window.addEventListener("hashchange",route);
 let cur={sport:""};
 async function route(){
-  const p=decodeURIComponent(location.hash.slice(1)).split("/");
+  const p=location.hash.slice(1).split("/").map(v=>{try{return decodeURIComponent(v)}catch(e){return v}});
   const sport=p[0]||"";
   if(sport&&!IDX.byKey[sport]){go("");return}
   setSport(sport);
   if(!sport){setNav("home");viewHome();return}
   $("main").innerHTML='<div class="load">Loading '+esc(IDX.byKey[sport].name)+'…</div>';
   let D;try{D=await loadSport(sport)}catch(e){$("main").innerHTML='<p class="empty">Data not available ('+esc(e.message)+').</p>';return}
-  setNav(p[1]==="h"?"h2h":"list");
-  if(p[1]==="a")viewAthlete(D,+p[2]);
+  setNav(p[1]==="h"?"h2h":p[1]==="d"?"draw":"list");
+  if(p[1]==="d"){if(D.kind==="m")viewDraw(D,p[2]===""||p[2]==null?-1:+p[2],p[3],p[4]);else go(D.key)}
+  else if(p[1]==="a")viewAthlete(D,+p[2]);
   else if(p[1]==="h")viewH2H(D,p[2]===""||p[2]==null?-1:+p[2],p[3]===""||p[3]==null?-1:+p[3]);
   else viewList(D,p[1]==="q"?p.slice(2).join("/"):"");
   window.scrollTo(0,0)}
 function setNav(w){
   const k=cur.sport||IDX.sports[0].key;
   $("nhome").href="#";$("nlist").href="#"+k;$("nh2h").href="#"+k+"/h//";
-  [["nhome","home"],["nlist","list"],["nh2h","h2h"]].forEach(([id,v])=>$(id).classList.toggle("on",v===w))}
+  $("ndraw").hidden=!(cur.sport&&IDX.byKey[cur.sport].kind==="m");$("ndraw").href="#"+k+"/d";
+  [["nhome","home"],["nlist","list"],["nh2h","h2h"],["ndraw","draw"]].forEach(([id,v])=>$(id).classList.toggle("on",v===w))}
 function setSport(k){
   document.body.dataset.sport=k;cur.sport=k;
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
@@ -343,7 +361,7 @@ function viewList(D,q){
     <select id="fn" aria-label="NOC">${opts(o.nocs.map(v=>[v,v]),st.noc,"All NOCs")}</select>
     ${o.rds.length>1?`<select id="frd" aria-label="${M?"Round":"Phase"}">${opts(o.rds.map(v=>[v,v]),st.rd,M?"All rounds":"All phases")}</select>`:""}
   </div></div>
-  <div class="bar0"><span class="cnt" id="cnt"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="reset">Clear filters</button><button class="btn p" id="h2hb">⇄ Head-to-head</button><button class="btn" id="csv">Download CSV</button></span></div>
+  <div class="bar0"><span class="cnt" id="cnt"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="reset">Clear filters</button>${M?`<button class="btn" id="drawb">🏆 Draw</button>`:""}<button class="btn p" id="h2hb">⇄ Head-to-head</button><button class="btn" id="csv">Download CSV</button></span></div>
   <div class="tcard"><div class="scroll"><table><thead><tr>${M?`<th class="d">Date</th><th>Tournament</th><th>Event</th><th class="hide-s">Round</th><th>Winner</th><th style="text-align:center">Score</th><th>Loser</th>`
     :`<th class="d">Date</th><th>Tournament</th><th>Event</th><th class="hide-s">Phase</th><th style="text-align:right">Pos</th><th>Athlete</th><th>Result</th>`}</tr></thead><tbody id="tb"></tbody></table></div></div>
   <button class="btn more" id="more" hidden>Show more</button>
@@ -371,6 +389,7 @@ function viewList(D,q){
   $("more").onclick=()=>{st.n+=200;draw()};
   $("reset").onclick=()=>{F[k]=null;viewList(D,"")};
   $("h2hb").onclick=()=>go(`${k}/h//`);
+  if($("drawb"))$("drawb").onclick=()=>go(dHash(k,st.t,st.gen,st.ev));
   $("csv").onclick=()=>csv(D,list);
   $("tb").onclick=e=>{if(e.target.closest("a"))return;const tr=e.target.closest("tr[data-i]");if(tr)detail(D,+tr.dataset.i)};
   upd()}
@@ -394,7 +413,8 @@ function detail(D,i){
   const rows=D.cols.map((c,j)=>[c,D.rows[i][j]]).filter(r=>r[1]!=="");
   const links=[x[5],x[6]].filter(e=>e>=0).map(e=>`<a class="btn" href="#${D.key}/a/${e}" onclick="dlg.close()">${esc(D.athletes[e][0])}</a>`).join(" ");
   const h2h=D.kind==="m"&&x[5]>=0&&x[6]>=0?` <a class="btn p" href="#${D.key}/h/${x[5]}/${x[6]}" onclick="dlg.close()">Head-to-head</a>`:"";
-  $("dlgb").innerHTML=`<table class="kv"><tbody>${rows.map(([c,v])=>`<tr><th>${esc(c)}</th><td>${/^https?:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</td></tr>`).join("")}</tbody></table><p style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0">${links}${h2h}</p>`;
+  const drw=D.kind==="m"?` <a class="btn" href="#${dHash(D.key,x[1],x[2],x[3])}" onclick="dlg.close()">🏆 Draw</a>`:"";
+  $("dlgb").innerHTML=`<table class="kv"><tbody>${rows.map(([c,v])=>`<tr><th>${esc(c)}</th><td>${/^https?:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</td></tr>`).join("")}</tbody></table><p style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0">${links}${h2h}${drw}</p>`;
   $("dlg").showModal()}
 
 function csv(D,list){
@@ -451,7 +471,7 @@ function viewAthlete(D,e){
     const pls=G.map(g=>g.pl.p).filter(Boolean);
     stats=`<div><b class="sp">${G.length}</b>Tournaments</div><div><b>${pls.filter(p=>p===1).length}</b>Titles</div><div><b>${pls.filter(p=>p<=3).length}</b>Podiums</div><div><b>${nf(rows.length)}</b>Matches</div><div><b>${W}–${L}</b>Won–lost</div><div><b>${W+L?Math.round(W*100/(W+L)):0}%</b>Win rate</div>`;
     places=`<div class="box"><h3>Tournaments played · final placement</h3><ul class="ml">${G.map(g=>`<li class="rk" data-g="${esc(g.k)}"><span class="pl ${g.pl.p===1?"med1":g.pl.p===2?"med2":g.pl.p===3?"med3":""}">${g.pl.p?medal(g.pl.p).trim()||g.pl.p:"–"}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc(g.ev)}${g.pl.t?" · <b>"+esc(g.pl.t)+"</b>":""}</small></span><small>${fmtD(g.d)}</small></li>`).join("")}</ul></div>`;
-    body=G.map(g=>`<div class="tg" id="g-${esc(g.k.replace(/\|/g,"-"))}"><h4><span>${esc(D.tournaments[g.t][0])}${g.ev?` <small>· ${esc(g.ev)}</small>`:""}</span><small>${medal(g.pl.p)}${esc(g.pl.t)} · ${fmtD(g.d)}</small></h4><ul class="ml">${g.rows.map(i=>{const x=D.x[i],me=x[5]===e?1:2,o=me===1?x[6]:x[5];
+    body=G.map(g=>`<div class="tg" id="g-${esc(g.k.replace(/\|/g,"-"))}"><h4><span>${esc(D.tournaments[g.t][0])}${g.ev?` <small>· ${esc(g.ev)}</small>`:""}</span><small>${medal(g.pl.p)}${esc(g.pl.t)} · ${fmtD(g.d)} · <a class="nm" href="#${dHash(D.key,g.t,D.x[g.rows[0]][2],D.x[g.rows[0]][3])}">Draw</a></small></h4><ul class="ml">${g.rows.map(i=>{const x=D.x[i],me=x[5]===e?1:2,o=me===1?x[6]:x[5];
         const r=x[7]===0?"N":x[7]===me?"W":"L";const sc=me===2?flipScore(x[8]):x[8];
         return `<li data-i="${i}"><span class="res ${r}">${r==="N"?"–":r}</span><span>${o>=0?athLink(D,o):"<i>—</i>"}<br><small>${esc(x[4]||"")}</small></span><span class="sc" style="font:600 14px Fredoka,ui-rounded,sans-serif">${esc(sc)}</span></li>`}).join("")}</ul></div>`).join("");
     const top=[...opp.entries()].sort((p,q)=>(q[1][0]+q[1][1])-(p[1][0]+p[1][1])).slice(0,15);
@@ -480,6 +500,63 @@ function viewAthlete(D,e){
   const nn=norm(a[0]);const oth=IDX.athletes.filter((r,j)=>r[2]!==D.key&&IDX.nk[j]===nn);
   $("others").innerHTML=oth.length?oth.map(r=>`<a class="btn" href="#${r[2]}/a/${r[3]}">${esc(IDX.byKey[r[2]].name)} (${r[4]})</a>`).join(" "):"Not found in other sports.";
 }
+
+/* ---------------------------------------------------------------- tabellone (draw) */
+function dHash(k,t,gen,ev){return `${k}/d/${t===""||t==null?"":t}/${encodeURIComponent(gen||"")}/${encodeURIComponent(ev||"")}`}
+function viewDraw(D,t,gen,ev){
+  const k=D.key;
+  if(!(t>=0&&t<D.tournaments.length)){t=D.x.length?D.x[0][1]:0;gen=undefined;ev=undefined}
+  // eventi (genere + categoria) giocati in quel torneo
+  const evm=new Map();D.x.forEach(x=>{if(x[1]===t){const kk=x[2]+"|"+x[3];evm.set(kk,(evm.get(kk)||0)+1)}});
+  const evs=[...evm.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  let key=(gen??"")+"|"+(ev??"");
+  if(!evm.has(key)){ // se c'è solo il genere o solo la categoria, prendo il primo evento compatibile
+    key=evs.find(e=>{const [g,v]=e.split("|");return (!gen||g===gen)&&(!ev||v===ev)})||evs[0]||"|"}
+  [gen,ev]=key.split("|");
+  const rows=[];D.x.forEach((x,i)=>{if(x[1]===t&&x[2]===gen&&x[3]===ev)rows.push(i)});
+  const rk=i=>D.x[i][9]??-1;
+  const main=rows.filter(i=>rk(i)!==6&&rk(i)!==8),rep=rows.filter(i=>rk(i)===6),br=rows.filter(i=>rk(i)===8);
+  // colonne = turni del tabellone principale, dal primo alla finale (turni sconosciuti per primi, in ordine di data)
+  const ck=i=>rk(i)>=0?"r"+rk(i):"n:"+D.x[i][4];
+  const cols=[...new Set(main.map(ck))].sort((a,b)=>{const ra=a[0]==="r"?+a.slice(1):-1,rb=b[0]==="r"?+b.slice(1):-1;return ra-rb});
+  const ci=new Map(cols.map((c,j)=>[c,j]));const cname=cols.map(c=>{const i=main.find(j=>ck(j)===c);return D.x[i][4]||"Round"});
+  const byCol=cols.map(()=>[]);main.forEach(i=>byCol[ci.get(ck(i))].push(i));
+  const used=new Set();
+  const build=i=>{used.add(i);const x=D.x[i],c=ci.get(ck(i)),n={i,c,kids:[]};
+    for(const pl of [x[5],x[6]]){if(pl<0)continue;
+      for(let cc=c-1;cc>=0;cc--){const j=byCol[cc].find(j=>!used.has(j)&&(D.x[j][5]===pl||D.x[j][6]===pl));if(j!=null){n.kids.push(build(j));break}}}
+    return n};
+  const roots=[];[...main].sort((a,b)=>ci.get(ck(b))-ci.get(ck(a))).forEach(i=>{if(!used.has(i))roots.push(build(i))});
+  let slot=0;const all=[];
+  const place=n=>{all.push(n);if(!n.kids.length){n.y=slot++;return}n.kids.forEach(place);n.y=n.kids.reduce((a,c)=>a+c.y,0)/n.kids.length};
+  roots.forEach(r=>{place(r);slot+=.4});
+  const BW=236,GX=40,SH=74,BH=62,HD=34;
+  const W=Math.max(cols.length,1)*(BW+GX)-GX,H=Math.max(slot,1)*SH;
+  const box=(i,abs,y,c)=>{const x=D.x[i];
+    const line=(e,w)=>e<0?`<div class="pr"><i>—</i></div>`:`<div class="pr ${w?"w":"l"}${D.athletes[e][1]==="ITA"?" ita":""}">${flag(D.athletes[e][1])}<a class="nm" href="#${k}/a/${e}">${esc(D.athletes[e][0])}</a><span class="noc">${esc(D.athletes[e][1])}</span></div>`;
+    return `<div class="mb${abs?" abs":""}" data-i="${i}"${abs?` style="left:${c*(BW+GX)}px;top:${HD+y*SH}px"`:""}>${line(x[5],x[7]===1)}${line(x[6],x[7]===2)}<div class="ms" title="${esc(x[8])}">${esc(x[8]||"")}</div></div>`};
+  let svg="";all.forEach(n=>n.kids.forEach(c=>{const x1=c.c*(BW+GX)+BW,y1=HD+c.y*SH+BH/2,x2=n.c*(BW+GX),y2=HD+n.y*SH+BH/2,xm=x1+(x2-x1)/2;
+    svg+=`<path d="M${x1} ${y1}H${xm}V${y2}H${x2}"/>`}));
+  // classifica finale dell'evento
+  const ath=new Map();rows.forEach(i=>{const x=D.x[i];[x[5],x[6]].forEach(e=>{if(e>=0){if(!ath.has(e))ath.set(e,[]);ath.get(e).push(i)}})});
+  const st=[...ath.entries()].map(([e,L])=>({e,p:placeOf(D,L,e).p})).filter(o=>o.p&&o.p<=8).sort((a,b)=>a.p-b.p);
+  const tsorted=D.tournaments.map((_,j)=>j).filter(j=>D.tLast[j]).sort((a,b)=>D.tLast[b].localeCompare(D.tLast[a]));
+  $("main").innerHTML=`<div class="ptitle"><h2><i></i>Draw</h2><a class="pill dk" href="#${k}" style="text-decoration:none">← ${esc(D.name)} results</a></div>
+  <div class="panel">
+    <div class="tools"><select id="dt" class="wide" aria-label="Tournament">${tsorted.map(j=>`<option value="${j}"${j===t?" selected":""}>${esc(D.tournaments[j][0])}${D.tournaments[j][1]?" · "+esc(D.tournaments[j][1]):""}</option>`).join("")}</select></div>
+    <div class="chiprow" id="dev" style="margin:10px 0 0">${evs.map(e=>{const [g,v]=e.split("|");return `<button class="chip" data-e="${esc(e)}" aria-pressed="${e===key}">${esc([g,v].filter(Boolean).join(" ")||"Main draw")}</button>`}).join("")}</div>
+  </div>
+  ${st.length?`<div class="box"><h3>Final standings</h3><div class="stand">${st.map(o=>`<div><span class="pl ${o.p===1?"med1":o.p===2?"med2":o.p===3?"med3":""}">${medal(o.p)||ORD(o.p)}</span>${athLink(D,o.e)}</div>`).join("")}</div></div>`:""}
+  <div class="tcard drawc"><div class="scroll"><div class="bracket" style="width:${W}px;height:${H+HD}px">
+    ${cname.map((n,j)=>`<div class="rh" style="left:${j*(BW+GX)}px;width:${BW}px">${esc(n)}</div>`).join("")}
+    <svg width="${W}" height="${H+HD}">${svg}</svg>
+    ${all.map(n=>box(n.i,true,n.y,n.c)).join("")}
+  </div></div></div>
+  ${rep.length||br.length?`<div class="cols2 extra">${rep.length?`<div class="box"><h3>${esc(D.x[rep[0]][4]||"Repechage")}</h3><div class="mbl">${rep.map(i=>box(i)).join("")}</div></div>`:""}${br.length?`<div class="box"><h3>${esc(D.x[br[0]][4]||"Bronze")}</h3><div class="mbl">${br.map(i=>box(i)).join("")}</div></div>`:""}</div>`:""}
+  <p class="note">${nf(rows.length)} matches · the draw is rebuilt from the matches stored in Notion: rounds that are missing in the database (e.g. judo early rounds) are not shown. Click a match for every column.</p>`;
+  $("dt").onchange=e=>go(dHash(k,+e.target.value,gen,ev));
+  $("dev").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const [g,v]=b.dataset.e.split("|");go(dHash(k,t,g,v))};
+  $("main").querySelectorAll(".mb").forEach(m=>m.onclick=e=>{if(e.target.closest("a"))return;detail(D,+m.dataset.i)})}
 
 /* ---------------------------------------------------------------- testa a testa */
 function picker(D,id,val,onpick){
