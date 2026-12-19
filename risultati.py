@@ -40,7 +40,7 @@ SPORT = {
     "canoe":        dict(t=R, name="Canoe Slalom", lvl="Livello", ev=["Specialità"], ph=["Turno"], a="Atleta",
                          i="ID ICF", pos="Piazzamento finale", st="Stato"),
     "climbing":     dict(t=R, name="Sport Climbing", lvl="Livello", ev=["Disciplina"], ph=["Turno"], a="Player",
-                         i="ID WC", pos="Posizione turno", fin="Piazzamento"),
+                         i="ID WC", pos="Posizione turno", fin="Piazzamento", heats="Dettaglio"),
     "road":         dict(t=R, name="Cycling Road", lvl="Livello", ev=["Specialità"], ph=["Tappa"], a="Corridore",
                          i="ID UCI", pos="Posizione", st="Stato", gara_fase=True),
     "track":        dict(t=R, name="Cycling Track", lvl="Livello", ev=["Specialità"], ph=[], a="Corridore",
@@ -265,6 +265,26 @@ def rango_turno(turno):
     return -1
 
 
+# Speed (arrampicata): batterie a eliminazione diretta salvate nel campo "Dettaglio" di ogni atleta,
+# es. "1/8 6.35 V #86798 · 1/4 14.60 V #86806 · Finale 6.12 V #86813" (V vinta, P persa, #numero della sfida)
+_HEAT = re.compile(r"^\s*(1/\d+|Finale 3° posto|Finale 3|Finale|Final|Semifinale|Quarti di finale|Small final|Big final)\s+(.*?)\s+([VPWL])\s+#(\d+)\s*$", re.I)
+_NOMI_HEAT = {"1/16": "Round of 32", "1/8": "Round of 16", "1/4": "Quarter-final", "1/2": "Semi-final",
+              "finale": "Final", "final": "Final", "big final": "Final", "semifinale": "Semi-final",
+              "quarti di finale": "Quarter-final", "finale 3° posto": "Small final", "finale 3": "Small final",
+              "small final": "Small final"}
+
+
+def _batterie(testo):
+    out = []
+    for seg in (testo or "").split("·"):
+        m = _HEAT.match(seg)
+        if m:
+            t = m.group(1).lower()
+            nome = _NOMI_HEAT.get(t, m.group(1))
+            out.append((nome, m.group(2).strip(), m.group(3).upper() in ("V", "W"), m.group(4)))
+    return out
+
+
 class _Entita:
     def __init__(self):
         self.idx, self.lista, self.nomi, self.noc, self.n = {}, [], [], [], []
@@ -304,6 +324,7 @@ def _elabora(sport, righe):
         res_col = next((c for c in RES_AUTO if c in cols), None)
     out = []
     visti, doppi = set(), 0
+    batt = {}   # numero sfida -> lista di (atleta, tempo, vinta, turno, data, torneo, genere, evento)
     for r in righe:
         data = _g(r, s.get("date", "Data"))[:10]
         torneo = _g(r, s.get("tour", "Torneo"))
@@ -353,6 +374,9 @@ def _elabora(sport, righe):
             doppi += 1
             continue
         visti.add(chiave)
+        if s.get("heats") and s["t"] == R and e1 >= 0:
+            for nome, tempo, vinta, hid in _batterie(r.get(s["heats"], "")):
+                batt.setdefault((t_idx[tk], gen, ev, hid), []).append((e1, tempo, vinta, nome, data))
         out.append(([r.get(c, "") for c in cols], x))
     if doppi:
         print(f"  Results: {sport}: {doppi} righe doppie in Notion ignorate")
@@ -362,12 +386,26 @@ def _elabora(sport, righe):
     else:
         out.sort(key=lambda t: (t[1][0] or "", t[1][1], t[1][3], t[1][2], -(t[1][7] or 9999)), reverse=True)
     tab = ent.tabella()
+    # sfide ricostruite: [data, torneo, genere, evento, turno, vincitore, sconfitto, 1, "tempo – tempo", livello turno, n. sfida]
+    heats = []
+    for (ti, gen, ev, hid), L in batt.items():
+        L = list({a[0]: a for a in L}.values())   # un atleta una volta sola per sfida
+        if len(L) == 1:
+            L.append((-1, "", False, L[0][3], L[0][4]))
+        w = [a for a in L if a[2]] or L[:1]
+        l = [a for a in L if a is not w[0]]
+        a, b = w[0], l[0]
+        heats.append([a[4] or b[4], ti, gen, ev, a[3], a[0], b[0], 1 if a[0] >= 0 else 2,
+                      f"{a[1]} – {b[1]}" if b[0] >= 0 else a[1], rango_turno(
+                          {"Round of 32": "1/16", "Round of 16": "1/8", "Quarter-final": "1/4", "Semi-final": "1/2",
+                           "Final": "Finale", "Small final": "Finale 3° posto"}.get(a[3], a[3])), hid])
+    heats.sort(key=lambda h: (h[0], h[1], h[2], h[9]), reverse=True)
     # Gare per le classifiche: posizione "finale" di ogni atleta in ogni gara
     return {
         "key": sport, "name": s["name"], "kind": s["t"], "generated": "",
         "cols": cols, "rows": [o[0] for o in out], "x": [o[1] for o in out],
         "tournaments": tornei, "athletes": tab, "res": res_col or "",
-        "garaFase": bool(s.get("gara_fase")),
+        "garaFase": bool(s.get("gara_fase")), "heats": heats,
     }
 
 
@@ -393,7 +431,8 @@ def scrivi(generato):
         indice["sports"].append({"key": sport, "name": d["name"], "kind": d["kind"], "rows": len(d["rows"]),
                                  "athletes": len(d["athletes"]), "tournaments": len(d["tournaments"]),
                                  "from": min(date) if date else "", "to": max(date) if date else "",
-                                 "last7": sum(1 for x in date if sette <= x <= oggi)})
+                                 "last7": sum(1 for x in date if sette <= x <= oggi),
+                                 "draw": d["kind"] == M or bool(d.get("heats"))})
         # i risultati più recenti di ogni sport (per il riquadro "Latest" della home)
         visti = set()
         for i, x in enumerate(d["x"]):

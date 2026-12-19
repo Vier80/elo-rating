@@ -198,6 +198,23 @@ button.tile:hover,a.tile:hover{background:#fff;box-shadow:var(--sh);transform:tr
 .stand{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
 .stand div{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--soft)}
 .stand .pl{min-width:38px;text-align:center}
+#printarea{display:none}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff}
+  body>header,body>main,body>footer,dialog{display:none!important}
+  #printarea{display:block}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ppage{break-after:page;page-break-after:always;padding:0}
+  .ppage:last-child{break-after:auto;page-break-after:auto}
+  .phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:8px;font:15px Fredoka,ui-rounded,sans-serif}
+  .phead small,.pmeta{color:var(--mute);font-size:11px}
+  .pst{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11.5px;margin-bottom:8px}.pst small{color:var(--mute)}
+  .pbody .bracket{overflow:hidden}
+  .pex{margin-top:8px;font:13px Fredoka,ui-rounded,sans-serif}.pex .mbl{margin-top:4px;gap:8px}
+  .mb:hover{box-shadow:none}
+  .mb .nm{border:0}
+}
 dialog{border:2.5px solid var(--ink);border-radius:22px;padding:0;max-width:min(640px,94vw);width:100%;background:#fffaf2;color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
 dialog::backdrop{background:rgba(42,29,21,.4)}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--pinkl);border-bottom:2px solid var(--ink)}
@@ -273,7 +290,7 @@ async function route(){
   $("main").innerHTML='<div class="load">Loading '+esc(IDX.byKey[sport].name)+'…</div>';
   let D;try{D=await loadSport(sport)}catch(e){$("main").innerHTML='<p class="empty">Data not available ('+esc(e.message)+').</p>';return}
   setNav(p[1]==="h"?"h2h":p[1]==="d"?"draw":"list");
-  if(p[1]==="d"){if(D.kind==="m")viewDraw(D,p[2]===""||p[2]==null?-1:+p[2],p[3],p[4]);else go(D.key)}
+  if(p[1]==="d"){if(canDraw(D))viewDraw(D,p[2]===""||p[2]==null?-1:+p[2],p[3],p[4]);else go(D.key)}
   else if(p[1]==="a")viewAthlete(D,+p[2]);
   else if(p[1]==="h")viewH2H(D,p[2]===""||p[2]==null?-1:+p[2],p[3]===""||p[3]==null?-1:+p[3]);
   else viewList(D,p[1]==="q"?p.slice(2).join("/"):"");
@@ -281,7 +298,7 @@ async function route(){
 function setNav(w){
   const k=cur.sport||IDX.sports[0].key;
   $("nhome").href="#";$("nlist").href="#"+k;$("nh2h").href="#"+k+"/h//";
-  $("ndraw").hidden=!(cur.sport&&IDX.byKey[cur.sport].kind==="m");$("ndraw").href="#"+k+"/d";
+  $("ndraw").hidden=!(cur.sport&&(IDX.byKey[cur.sport].kind==="m"||IDX.byKey[cur.sport].draw));$("ndraw").href="#"+k+"/d";
   [["nhome","home"],["nlist","list"],["nh2h","h2h"],["ndraw","draw"]].forEach(([id,v])=>$(id).classList.toggle("on",v===w))}
 function setSport(k){
   document.body.dataset.sport=k;cur.sport=k;
@@ -361,7 +378,7 @@ function viewList(D,q){
     <select id="fn" aria-label="NOC">${opts(o.nocs.map(v=>[v,v]),st.noc,"All NOCs")}</select>
     ${o.rds.length>1?`<select id="frd" aria-label="${M?"Round":"Phase"}">${opts(o.rds.map(v=>[v,v]),st.rd,M?"All rounds":"All phases")}</select>`:""}
   </div></div>
-  <div class="bar0"><span class="cnt" id="cnt"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="reset">Clear filters</button>${M?`<button class="btn" id="drawb">🏆 Draw</button>`:""}<button class="btn p" id="h2hb">⇄ Head-to-head</button><button class="btn" id="csv">Download CSV</button></span></div>
+  <div class="bar0"><span class="cnt" id="cnt"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="reset">Clear filters</button>${canDraw(D)?`<button class="btn" id="drawb">🏆 Draw${M?"":" (Speed)"}</button>`:""}<button class="btn p" id="h2hb">⇄ Head-to-head</button><button class="btn" id="csv">Download CSV</button></span></div>
   <div class="tcard"><div class="scroll"><table><thead><tr>${M?`<th class="d">Date</th><th>Tournament</th><th>Event</th><th class="hide-s">Round</th><th>Winner</th><th style="text-align:center">Score</th><th>Loser</th>`
     :`<th class="d">Date</th><th>Tournament</th><th>Event</th><th class="hide-s">Phase</th><th style="text-align:right">Pos</th><th>Athlete</th><th>Result</th>`}</tr></thead><tbody id="tb"></tbody></table></div></div>
   <button class="btn more" id="more" hidden>Show more</button>
@@ -430,7 +447,10 @@ function placeOf(D,rows,e){
   let last=-1,lrk=-2;for(const i of rows){const rk=D.x[i][9]??-1;if(rk>lrk){lrk=rk;last=i}}
   if(last<0)return {p:null,t:""};
   const x=D.x[last],me=x[5]===e?1:2,won=x[7]===me,lost=x[7]&&x[7]!==me;
-  const M={9:won?1:lost?2:null,8:won?3:lost?5:null,7:lost?3:null,6:lost?7:null,5:lost?5:null,4:lost?9:null,3:lost?17:null,2:lost?33:null,1:lost?65:null};
+  // una sola finale per il bronzo (es. Speed, tennis olimpico) -> chi perde è 4°; due (judo, wrestling) -> 5°
+  const bk=x[1]+"|"+x[2]+"|"+x[3];D.brc=D.brc||{};
+  if(D.brc[bk]==null)D.brc[bk]=D.x.reduce((n,y)=>n+(y[9]===8&&y[1]===x[1]&&y[2]===x[2]&&y[3]===x[3]?1:0),0);
+  const M={9:won?1:lost?2:null,8:won?3:lost?(D.brc[bk]===1?4:5):null,7:lost?3:null,6:lost?7:null,5:lost?5:null,4:lost?9:null,3:lost?17:null,2:lost?33:null,1:lost?65:null};
   const p=M[lrk]??null;
   if(p)return {p,t:ORD(p)};
   if(lrk===0&&lost)return {p:null,t:"Qualifying"};
@@ -482,7 +502,8 @@ function viewAthlete(D,e){
     stats=`<div><b class="sp">${G.length}</b>${D.garaFase?"Races/stages":"Competitions"}</div><div><b>${n1}</b>Wins</div><div><b>${pod}</b>Podiums</div><div><b>${best??"–"}</b>Best</div><div><b>${tset.size}</b>Tournaments</div>`;
     body=G.map(g=>{const cls=g.fin===1?"med1":g.fin===2?"med2":g.fin===3?"med3":"";
       const det=g.rows.length>1||D.key==="surfing"?`<br><small>${g.rows.map(i=>{const x=D.x[i];return esc([x[4],x[8]&&("pos "+x[8]),x[9]].filter(Boolean).join(" "))}).join(" · ")}</small>`:(D.x[g.rows[0]][9]?`<br><small>${esc(D.x[g.rows[0]][9])}</small>`:"");
-      return `<ul class="ml"><li class="rk" data-i="${g.rows[0]}"><span class="pl ${cls}">${g.fin??esc(D.x[g.rows[0]][10]||"–")}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([g.ev,g.gen,g.ph].filter(Boolean).join(" · "))}</small>${det}</span><small>${fmtD(g.d)}</small></li></ul>`}).join("");
+      const hd=D.heats&&D.heats.some(h=>h[1]===g.t&&h[2]===g.gen&&h[3]===g.ev)?` · <a class="nm" href="#${dHash(D.key,g.t,g.gen,g.ev)}">Draw</a>`:"";
+      return `<ul class="ml"><li class="rk" data-i="${g.rows[0]}"><span class="pl ${cls}">${g.fin??esc(D.x[g.rows[0]][10]||"–")}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([g.ev,g.gen,g.ph].filter(Boolean).join(" · "))}</small>${det}</span><small>${fmtD(g.d)}${hd}</small></li></ul>`}).join("");
     // compagni / avversari più frequenti nelle stesse gare
     const mates=new Map();rows.forEach(i=>{const x=D.x[i],o=x[5]===e?x[6]:x[5];if(o>=0)mates.set(o,(mates.get(o)||0)+1)});
     side=(mates.size?`<div class="box"><h3>Partners</h3><table class="opp"><tbody>${[...mates.entries()].sort((p,q)=>q[1]-p[1]).slice(0,6).map(([o,n])=>`<tr><td>${athLink(D,o)}</td><td style="text-align:right">${n}</td></tr>`).join("")}</tbody></table></div>`:"")+
@@ -503,20 +524,34 @@ function viewAthlete(D,e){
 
 /* ---------------------------------------------------------------- tabellone (draw) */
 function dHash(k,t,gen,ev){return `${k}/d/${t===""||t==null?"":t}/${encodeURIComponent(gen||"")}/${encodeURIComponent(ev||"")}`}
-function viewDraw(D,t,gen,ev){
+// Speed (arrampicata): le sfide ricostruite dall'agente diventano un "sport a incontri" per il tabellone
+function heatView(D){
+  if(D.hv)return D.hv;
+  const H=D.heats||[],A=D.athletes;
+  const hv={key:D.key,name:D.name,kind:"m",heatOf:true,athletes:A,tournaments:D.tournaments,
+    cols:["Date","Tournament","Gender","Event","Round","Heat","Winner","Winner NOC","Winner time","Loser","Loser NOC","Loser time"],
+    x:H.map(h=>h.slice(0,10)),
+    rows:H.map(h=>{const [ta,tb]=String(h[8]||"").split(" – ");return [h[0],D.tournaments[h[1]][0],h[2],h[3],h[4],"#"+h[10],
+      h[5]>=0?A[h[5]][0]:"",h[5]>=0?A[h[5]][1]:"",ta||"",h[6]>=0?A[h[6]][0]:"",h[6]>=0?A[h[6]][1]:"",tb||""]})};
+  hv.tLast=hv.tournaments.map(()=>"");hv.x.forEach(x=>{if(x[0]>hv.tLast[x[1]])hv.tLast[x[1]]=x[0]});
+  return D.hv=hv}
+const canDraw=D=>D.kind==="m"||(D.heats&&D.heats.length>0);
+const drawSrc=D=>D.kind==="m"?D:heatView(D);
+
+const BW=236,GX=40,SH=74,BH=62,HD=34;
+function drawModel(D,t,gen,ev){
   const k=D.key;
-  if(!(t>=0&&t<D.tournaments.length)){t=D.x.length?D.x[0][1]:0;gen=undefined;ev=undefined}
+  if(!(t>=0&&t<D.tournaments.length&&D.tLast[t])){t=D.x.length?D.x[0][1]:0;gen=undefined;ev=undefined}
   // eventi (genere + categoria) giocati in quel torneo
   const evm=new Map();D.x.forEach(x=>{if(x[1]===t){const kk=x[2]+"|"+x[3];evm.set(kk,(evm.get(kk)||0)+1)}});
   const evs=[...evm.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   let key=(gen??"")+"|"+(ev??"");
-  if(!evm.has(key)){ // se c'è solo il genere o solo la categoria, prendo il primo evento compatibile
-    key=evs.find(e=>{const [g,v]=e.split("|");return (!gen||g===gen)&&(!ev||v===ev)})||evs[0]||"|"}
+  if(!evm.has(key))key=evs.find(e=>{const [g,v]=e.split("|");return (!gen||g===gen)&&(!ev||v===ev)})||evs[0]||"|";
   [gen,ev]=key.split("|");
   const rows=[];D.x.forEach((x,i)=>{if(x[1]===t&&x[2]===gen&&x[3]===ev)rows.push(i)});
   const rk=i=>D.x[i][9]??-1;
   const main=rows.filter(i=>rk(i)!==6&&rk(i)!==8),rep=rows.filter(i=>rk(i)===6),br=rows.filter(i=>rk(i)===8);
-  // colonne = turni del tabellone principale, dal primo alla finale (turni sconosciuti per primi, in ordine di data)
+  // colonne = turni del tabellone principale, dal primo alla finale
   const ck=i=>rk(i)>=0?"r"+rk(i):"n:"+D.x[i][4];
   const cols=[...new Set(main.map(ck))].sort((a,b)=>{const ra=a[0]==="r"?+a.slice(1):-1,rb=b[0]==="r"?+b.slice(1):-1;return ra-rb});
   const ci=new Map(cols.map((c,j)=>[c,j]));const cname=cols.map(c=>{const i=main.find(j=>ck(j)===c);return D.x[i][4]||"Round"});
@@ -530,33 +565,80 @@ function viewDraw(D,t,gen,ev){
   let slot=0;const all=[];
   const place=n=>{all.push(n);if(!n.kids.length){n.y=slot++;return}n.kids.forEach(place);n.y=n.kids.reduce((a,c)=>a+c.y,0)/n.kids.length};
   roots.forEach(r=>{place(r);slot+=.4});
-  const BW=236,GX=40,SH=74,BH=62,HD=34;
-  const W=Math.max(cols.length,1)*(BW+GX)-GX,H=Math.max(slot,1)*SH;
-  const box=(i,abs,y,c)=>{const x=D.x[i];
-    const line=(e,w)=>e<0?`<div class="pr"><i>—</i></div>`:`<div class="pr ${w?"w":"l"}${D.athletes[e][1]==="ITA"?" ita":""}">${flag(D.athletes[e][1])}<a class="nm" href="#${k}/a/${e}">${esc(D.athletes[e][0])}</a><span class="noc">${esc(D.athletes[e][1])}</span></div>`;
-    return `<div class="mb${abs?" abs":""}" data-i="${i}"${abs?` style="left:${c*(BW+GX)}px;top:${HD+y*SH}px"`:""}>${line(x[5],x[7]===1)}${line(x[6],x[7]===2)}<div class="ms" title="${esc(x[8])}">${esc(x[8]||"")}</div></div>`};
+  const W=Math.max(cols.length,1)*(BW+GX)-GX,H=Math.max(slot-.4,1)*SH;
   let svg="";all.forEach(n=>n.kids.forEach(c=>{const x1=c.c*(BW+GX)+BW,y1=HD+c.y*SH+BH/2,x2=n.c*(BW+GX),y2=HD+n.y*SH+BH/2,xm=x1+(x2-x1)/2;
     svg+=`<path d="M${x1} ${y1}H${xm}V${y2}H${x2}"/>`}));
   // classifica finale dell'evento
   const ath=new Map();rows.forEach(i=>{const x=D.x[i];[x[5],x[6]].forEach(e=>{if(e>=0){if(!ath.has(e))ath.set(e,[]);ath.get(e).push(i)}})});
   const st=[...ath.entries()].map(([e,L])=>({e,p:placeOf(D,L,e).p})).filter(o=>o.p&&o.p<=8).sort((a,b)=>a.p-b.p);
+  return {D,k,t,gen,ev,key,evs,rows,rep,br,cname,all,svg,W,H,st}}
+
+function mbox(D,i,abs,y,c){const x=D.x[i],k=D.key;
+  const line=(e,w)=>e<0?`<div class="pr"><i>—</i></div>`:`<div class="pr ${w?"w":"l"}${D.athletes[e][1]==="ITA"?" ita":""}">${flag(D.athletes[e][1])}<a class="nm" href="#${k}/a/${e}">${esc(D.athletes[e][0])}</a><span class="noc">${esc(D.athletes[e][1])}</span></div>`;
+  return `<div class="mb${abs?" abs":""}" data-i="${i}"${abs?` style="left:${c*(BW+GX)}px;top:${HD+y*SH}px"`:""}>${line(x[5],x[7]===1)}${line(x[6],x[7]===2)}<div class="ms" title="${esc(x[8])}">${esc(x[8]||"")}</div></div>`}
+function bracketHTML(m,offset=0,height=null){
+  return `<div class="bracket" style="width:${m.W}px;height:${height??m.H+HD}px"><div style="position:absolute;left:0;top:${-offset}px;width:${m.W}px;height:${m.H+HD}px">
+    ${m.cname.map((n,j)=>`<div class="rh" style="left:${j*(BW+GX)}px;width:${BW}px">${esc(n)}</div>`).join("")}
+    <svg width="${m.W}" height="${m.H+HD}">${m.svg}</svg>${m.all.map(n=>mbox(m.D,n.i,true,n.y,n.c)).join("")}</div></div>`}
+function standHTML(m){return m.st.length?`<div class="box"><h3>Final standings</h3><div class="stand">${m.st.map(o=>`<div><span class="pl ${o.p===1?"med1":o.p===2?"med2":o.p===3?"med3":""}">${medal(o.p)||ORD(o.p)}</span>${athLink(m.D,o.e)}</div>`).join("")}</div></div>`:""}
+function extraHTML(m){const D=m.D;return m.rep.length||m.br.length?`<div class="cols2 extra">${m.rep.length?`<div class="box"><h3>${esc(D.x[m.rep[0]][4]||"Repechage")}</h3><div class="mbl">${m.rep.map(i=>mbox(D,i)).join("")}</div></div>`:""}${m.br.length?`<div class="box"><h3>${esc(D.x[m.br[0]][4]||"Bronze")}</h3><div class="mbl">${m.br.map(i=>mbox(D,i)).join("")}</div></div>`:""}</div>`:""}
+const evLabel=e=>{const [g,v]=e.split("|");return [g,v].filter(Boolean).join(" ")||"Main draw"};
+
+function viewDraw(D0,t,gen,ev){
+  const D=drawSrc(D0),m=drawModel(D,t,gen,ev),k=D.key;t=m.t;
   const tsorted=D.tournaments.map((_,j)=>j).filter(j=>D.tLast[j]).sort((a,b)=>D.tLast[b].localeCompare(D.tLast[a]));
-  $("main").innerHTML=`<div class="ptitle"><h2><i></i>Draw</h2><a class="pill dk" href="#${k}" style="text-decoration:none">← ${esc(D.name)} results</a></div>
+  $("main").innerHTML=`<div class="ptitle"><h2><i></i>Draw${D.heatOf?" · Speed":""}</h2><a class="pill dk" href="#${k}" style="text-decoration:none">← ${esc(D0.name)} results</a></div>
   <div class="panel">
     <div class="tools"><select id="dt" class="wide" aria-label="Tournament">${tsorted.map(j=>`<option value="${j}"${j===t?" selected":""}>${esc(D.tournaments[j][0])}${D.tournaments[j][1]?" · "+esc(D.tournaments[j][1]):""}</option>`).join("")}</select></div>
-    <div class="chiprow" id="dev" style="margin:10px 0 0">${evs.map(e=>{const [g,v]=e.split("|");return `<button class="chip" data-e="${esc(e)}" aria-pressed="${e===key}">${esc([g,v].filter(Boolean).join(" ")||"Main draw")}</button>`}).join("")}</div>
+    <div class="chiprow" id="dev" style="margin:10px 0 0">${m.evs.map(e=>`<button class="chip" data-e="${esc(e)}" aria-pressed="${e===m.key}">${esc(evLabel(e))}</button>`).join("")}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn p" id="pdf1">⬇ PDF – this draw</button>${m.evs.length>1?`<button class="btn" id="pdfall">⬇ PDF – all ${m.evs.length} draws of this tournament</button>`:""}</div>
   </div>
-  ${st.length?`<div class="box"><h3>Final standings</h3><div class="stand">${st.map(o=>`<div><span class="pl ${o.p===1?"med1":o.p===2?"med2":o.p===3?"med3":""}">${medal(o.p)||ORD(o.p)}</span>${athLink(D,o.e)}</div>`).join("")}</div></div>`:""}
-  <div class="tcard drawc"><div class="scroll"><div class="bracket" style="width:${W}px;height:${H+HD}px">
-    ${cname.map((n,j)=>`<div class="rh" style="left:${j*(BW+GX)}px;width:${BW}px">${esc(n)}</div>`).join("")}
-    <svg width="${W}" height="${H+HD}">${svg}</svg>
-    ${all.map(n=>box(n.i,true,n.y,n.c)).join("")}
-  </div></div></div>
-  ${rep.length||br.length?`<div class="cols2 extra">${rep.length?`<div class="box"><h3>${esc(D.x[rep[0]][4]||"Repechage")}</h3><div class="mbl">${rep.map(i=>box(i)).join("")}</div></div>`:""}${br.length?`<div class="box"><h3>${esc(D.x[br[0]][4]||"Bronze")}</h3><div class="mbl">${br.map(i=>box(i)).join("")}</div></div>`:""}</div>`:""}
-  <p class="note">${nf(rows.length)} matches · the draw is rebuilt from the matches stored in Notion: rounds that are missing in the database (e.g. judo early rounds) are not shown. Click a match for every column.</p>`;
-  $("dt").onchange=e=>go(dHash(k,+e.target.value,gen,ev));
+  ${standHTML(m)}
+  <div class="tcard drawc"><div class="scroll">${bracketHTML(m)}</div></div>
+  ${extraHTML(m)}
+  <p class="note">${nf(m.rows.length)} ${D.heatOf?"heats":"matches"} · ${D.heatOf?"rebuilt from the heats stored in the “Dettaglio” column of Notion.":"the draw is rebuilt from the matches stored in Notion: rounds that are missing in the database (e.g. judo early rounds) are not shown."} Click a match for every column.</p>`;
+  $("dt").onchange=e=>go(dHash(k,+e.target.value,m.gen,m.ev));
   $("dev").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const [g,v]=b.dataset.e.split("|");go(dHash(k,t,g,v))};
-  $("main").querySelectorAll(".mb").forEach(m=>m.onclick=e=>{if(e.target.closest("a"))return;detail(D,+m.dataset.i)})}
+  $("pdf1").onclick=()=>printDraws([m]);
+  if($("pdfall"))$("pdfall").onclick=()=>printDraws(m.evs.map(e=>{const [g,v]=e.split("|");return drawModel(D,t,g,v)}));
+  $("main").querySelectorAll(".mb").forEach(b=>b.onclick=e=>{if(e.target.closest("a"))return;detail(D,+b.dataset.i)})}
+
+/* ---------------------------------------------------------------- PDF dei tabelloni (stampa → Salva come PDF) */
+// Pagina A4 orizzontale: il tabellone viene ridotto alla larghezza della pagina e, se è molto lungo, diviso su più pagine.
+function printDraws(models){
+  const PW=1040,PH=690,TOP=70;
+  let html="";
+  models.forEach(m=>{
+    const D=m.D,tn=D.tournaments[m.t][0],title=`${esc(D.name)}${D.heatOf?" · Speed":""} — ${esc(tn)} — ${esc(evLabel(m.key))}`;
+    const z=Math.min(1,PW/m.W);                          // riduzione per stare in larghezza
+    const avail=(PH-TOP)/z;                               // altezza utile in coordinate del tabellone
+    const per=Math.max(1,Math.floor((avail-HD)/SH))*SH;   // pagine a multipli di riga
+    const total=m.H+HD,pages=Math.max(1,Math.ceil((total-HD)/per));
+    const stand=m.st.length?`<div class="pst">${m.st.map(o=>`<span><b>${medal(o.p)||ORD(o.p)}</b> ${esc(D.athletes[o.e][0])} <small>${esc(D.athletes[o.e][1])}</small></span>`).join("")}</div>`:"";
+    const ex=[...m.rep,...m.br];
+    const exTitle=`${m.rep.length?esc(D.x[m.rep[0]][4]||"Repechage"):""}${m.rep.length&&m.br.length?" & ":""}${m.br.length?esc(D.x[m.br[0]][4]||"Bronze"):""}`;
+    const exH=ex.length?Math.ceil(ex.length/Math.floor(PW/(BW+10)))*(BH+10)+34:0;
+    let exDone=false;
+    for(let pg=0;pg<pages;pg++){
+      const off=pg?HD+pg*per:0,h=pg?Math.min(per,total-off):Math.min(per+HD,total);
+      // ripescaggi/finali per il bronzo sotto il tabellone, se nell'ultima pagina c'è spazio
+      const fit=pg===pages-1&&ex.length&&(TOP+h*z+exH<=PH);
+      const exHtml=fit?`<div class="pex"><b>${exTitle}</b><div class="mbl">${ex.map(i=>mbox(D,i)).join("")}</div></div>`:"";
+      if(fit)exDone=true;
+      html+=`<section class="ppage"><div class="phead"><div><b>${title}</b>${pages>1?` <small>(${pg+1}/${pages})</small>`:""}</div><div class="pmeta">Results · VIERSTATICS · ${esc(IDX.generated)}</div></div>
+        ${pg===0?stand:""}<div class="pbody" style="zoom:${z.toFixed(3)}">${bracketHTML(m,off,h)}</div>${exHtml}</section>`}
+    if(ex.length&&!exDone){
+      html+=`<section class="ppage"><div class="phead"><div><b>${title}</b> <small>· ${m.rep.length?esc(D.x[m.rep[0]][4]||"Repechage"):""}${m.rep.length&&m.br.length?" & ":""}${m.br.length?esc(D.x[m.br[0]][4]||"Bronze"):""}</small></div><div class="pmeta">Results · VIERSTATICS</div></div>
+        <div class="mbl">${[...m.rep,...m.br].map(i=>mbox(D,i)).join("")}</div></section>`}
+  });
+  let pa=$("printarea");if(!pa){pa=document.createElement("div");pa.id="printarea";document.body.appendChild(pa)}
+  pa.innerHTML=html;
+  const old=document.title;document.title=models.length===1?`Draw ${models[0].D.tournaments[models[0].t][0]} ${evLabel(models[0].key)}`:`Draws ${models[0].D.tournaments[models[0].t][0]}`;
+  const done=()=>{document.title=old;pa.innerHTML="";window.removeEventListener("afterprint",done)};
+  window.addEventListener("afterprint",done);
+  // aspetto le bandiere (max 1,5 s) e poi apro la finestra di stampa
+  const imgs=[...pa.querySelectorAll("img")].filter(i=>!i.complete);
+  Promise.race([Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,1500))]).then(()=>window.print())}
 
 /* ---------------------------------------------------------------- testa a testa */
 function picker(D,id,val,onpick){
