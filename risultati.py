@@ -224,6 +224,47 @@ def _rango_fase(f):
     return 1
 
 
+def _rk_da_tabellone(n):
+    """Tabellone da n atleti -> livello del turno (16 = ottavi = 4, 32 = 3, 64 = 2, 128 = 1)."""
+    if n <= 8:
+        return 5
+    import math
+    return max(1, 4 - (math.ceil(math.log2(n)) - 4))
+
+
+def rango_turno(turno):
+    """Livello del turno, per ordinare gli incontri e calcolare il piazzamento finale:
+    9 finale, 8 finale 3° posto, 7 semifinale, 6 ripescaggi, 5 quarti, 4 ottavi (16), 3 (32), 2 (64), 1 (128),
+    0 qualificazioni; tra 0 e 1 turni "relativi" (Round 1, 2…, gironi); -1 sconosciuto."""
+    r = (turno or "").lower().strip()
+    if not r:
+        return -1
+    if re.search(r"bronz|3rd|3°|third|terz|final\s*3", r):
+        return 8
+    if re.search(r"repech|ripesc", r):
+        return 6
+    if re.search(r"semi|1/2(?!\d)", r):
+        return 7
+    if re.search(r"quart|1/4(?!\d)", r):
+        return 5
+    m = re.search(r"1/(\d+)", r)
+    if m:
+        return _rk_da_tabellone(int(m.group(1)) * 2)
+    if re.search(r"qualif|prelim|lucky", r):
+        return 0
+    if re.search(r"final|gold", r):
+        return 9
+    m = re.search(r"(?:round of|tabellone da|^r)\s*(\d+)", r)
+    if m:
+        return _rk_da_tabellone(int(m.group(1)))
+    m = re.search(r"(?:round|turno)\s*(\d+)", r)
+    if m:
+        return min(0.9, int(m.group(1)) / 10)
+    if re.search(r"group|girone|pool|unico", r):
+        return 0.05
+    return -1
+
+
 class _Entita:
     def __init__(self):
         self.idx, self.lista, self.nomi, self.noc, self.n = {}, [], [], [], []
@@ -262,7 +303,7 @@ def _elabora(sport, righe):
     if s["t"] == R and not res_col:
         res_col = next((c for c in RES_AUTO if c in cols), None)
     out = []
-    oggi = datetime.date.today().isoformat()
+    visti, doppi = set(), 0
     for r in righe:
         data = _g(r, s.get("date", "Data"))[:10]
         torneo = _g(r, s.get("tour", "Torneo"))
@@ -291,7 +332,9 @@ def _elabora(sport, righe):
                 vinc = 1 if wv and wv == _norm(p1) else 2 if wv and wv == _norm(p2) else _vincitore_da_score(score)
             else:
                 vinc = _vincitore_da_score(score)
-            x = [data, t_idx[tk], gen, ev, _g(r, s.get("rd")), e1, e2, vinc, score]
+            turno = _g(r, s.get("rd"))
+            chiave = (data, t_idx[tk], gen, ev, turno, e1, e2, score)
+            x = [data, t_idx[tk], gen, ev, turno, e1, e2, vinc, score, rango_turno(turno)]
         else:
             n = _g(r, s.get("n", "NOC"))
             e1 = ent.get(_g(r, s["a"]), n, _g(r, s.get("i")))
@@ -305,9 +348,19 @@ def _elabora(sport, righe):
             res = _g(r, res_col)
             x = [data, t_idx[tk], gen, ev, fase, e1, e2, _num(pos_t), pos_t, res, st,
                  _num(_g(r, fin)) if fin else None, _g(r, s.get("extra")), _num(_g(r, s.get("ordine")))]
+            chiave = (data, t_idx[tk], gen, ev, fase, e1, e2, pos_t, res, st)
+        if chiave in visti:   # riga doppia in Notion (stesso incontro/risultato scritto due volte)
+            doppi += 1
+            continue
+        visti.add(chiave)
         out.append(([r.get(c, "") for c in cols], x))
-    # ordine: data più recente prima
-    out.sort(key=lambda t: (t[1][0] or ""), reverse=True)
+    if doppi:
+        print(f"  Results: {sport}: {doppi} righe doppie in Notion ignorate")
+    # ordine: data più recente prima; nello stesso giorno e torneo dal turno più importante (finale) in giù
+    if s["t"] == M:
+        out.sort(key=lambda t: (t[1][0] or "", t[1][1], t[1][2], t[1][3], t[1][9]), reverse=True)
+    else:
+        out.sort(key=lambda t: (t[1][0] or "", t[1][1], t[1][3], t[1][2], -(t[1][7] or 9999)), reverse=True)
     tab = ent.tabella()
     # Gare per le classifiche: posizione "finale" di ogni atleta in ogni gara
     return {

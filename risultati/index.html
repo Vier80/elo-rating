@@ -196,7 +196,7 @@ dialog::backdrop{background:rgba(42,29,21,.4)}
 .foot{max-width:1260px;margin:0 auto;padding:8px max(4vw,16px) 28px;display:flex;justify-content:flex-end}.foot .logo{height:44px}
 @media(max-width:600px){.logo{height:28px}.foot .logo{height:36px}td{padding:6px 7px}table{font-size:14px}.card{padding:16px}.card h2{font-size:28px}.h2hhead h2{font-size:19px}.h2hhead .score{font-size:40px}.hero{padding:16px}.tile .tv{font-size:26px}.brand h1{font-size:24px}}
 @media(max-width:700px){.hide-s{display:none}.tools{grid-template-columns:1fr 1fr;gap:8px}.tools .wide{grid-column:1/-1}.tools select{font-size:15px;padding:7px 8px;min-height:40px}}
-.show-s{display:none}@media(max-width:700px){.show-s{display:block}td.d{display:none}th.d{display:none}}
+td.t small.show-s,.show-s{display:none}@media(max-width:700px){td.t small.show-s,.show-s{display:block}td.d{display:none}th.d{display:none}}
 </style>
 </head>
 <body data-sport="">
@@ -404,6 +404,18 @@ function csv(D,list){
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`results_${D.key}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
 /* ---------------------------------------------------------------- scheda atleta */
+// piazzamento finale in un torneo (sport a incontri), dal turno più avanzato giocato e dal suo esito
+const ORD=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+function placeOf(D,rows,e){
+  let last=-1,lrk=-2;for(const i of rows){const rk=D.x[i][9]??-1;if(rk>lrk){lrk=rk;last=i}}
+  if(last<0)return {p:null,t:""};
+  const x=D.x[last],me=x[5]===e?1:2,won=x[7]===me,lost=x[7]&&x[7]!==me;
+  const M={9:won?1:lost?2:null,8:won?3:lost?5:null,7:lost?3:null,6:lost?7:null,5:lost?5:null,4:lost?9:null,3:lost?17:null,2:lost?33:null,1:lost?65:null};
+  const p=M[lrk]??null;
+  if(p)return {p,t:ORD(p)};
+  if(lrk===0&&lost)return {p:null,t:"Qualifying"};
+  return {p:null,t:(x[4]||"?")+(won?" · won":lost?" · lost":"")}}
+function medal(p){return p===1?"🥇 ":p===2?"🥈 ":p===3?"🥉 ":""}
 const isFinal=r=>/^(final|finale|final 1-2|gold medal|gold|1\/1 final)$/i.test(String(r||"").trim());
 function garaKey(D,x){return x[1]+"|"+x[3]+"|"+x[2]+(D.garaFase?"|"+x[4]:"")}
 function gareOf(D,e){ // classifiche: una voce per gara con la posizione finale
@@ -424,20 +436,24 @@ function viewAthlete(D,e){
   const a=D.athletes[e],M=D.kind==="m",rows=D.byA[e];
   const evs=[...new Set(rows.map(i=>D.x[i][3]).filter(Boolean))];
   const tset=new Set(rows.map(i=>D.x[i][1]));
-  let stats="",body="",side="";
+  let stats="",body="",side="",places="";
   if(M){
-    let W=0,L=0,titles=0;const opp=new Map();
+    let W=0,L=0;const opp=new Map();
     rows.forEach(i=>{const x=D.x[i],me=x[5]===e?1:2,o=me===1?x[6]:x[5];
-      const r=x[7]===0?0:x[7]===me?1:-1;if(r>0)W++;if(r<0)L++;if(r>0&&isFinal(x[4]))titles++;
+      const r=x[7]===0?0:x[7]===me?1:-1;if(r>0)W++;if(r<0)L++;
       if(o>=0){const s=opp.get(o)||[0,0];if(r>0)s[0]++;if(r<0)s[1]++;opp.set(o,s)}});
-    stats=`<div><b class="sp">${nf(rows.length)}</b>Matches</div><div><b>${W}</b>Won</div><div><b>${L}</b>Lost</div><div><b>${W+L?Math.round(W*100/(W+L)):0}%</b>Win rate</div><div><b>${tset.size}</b>Tournaments</div><div><b>${titles}</b>Finals won</div>`;
-    // per torneo
-    const byT=new Map();rows.forEach(i=>{const t=D.x[i][1];if(!byT.has(t))byT.set(t,[]);byT.get(t).push(i)});
-    const ts=[...byT.keys()].sort((p,q)=>{const dp=Math.max(...byT.get(p).map(i=>D.x[i][0]).map(Date.parse).filter(n=>!isNaN(n)),0),dq=Math.max(...byT.get(q).map(i=>D.x[i][0]).map(Date.parse).filter(n=>!isNaN(n)),0);return dq-dp});
-    body=ts.map(t=>{const L2=byT.get(t);const d=L2.map(i=>D.x[i][0]).sort().pop();
-      return `<div class="tg"><h4><span>${esc(D.tournaments[t][0])}</span><small>${fmtD(d)}</small></h4><ul class="ml">${L2.map(i=>{const x=D.x[i],me=x[5]===e?1:2,o=me===1?x[6]:x[5];
+    // un gruppo per torneo + evento (es. singolo e doppio nello stesso torneo)
+    const byT=new Map();rows.forEach(i=>{const x=D.x[i],k=x[1]+"|"+x[2]+"|"+x[3];if(!byT.has(k))byT.set(k,[]);byT.get(k).push(i)});
+    const G=[...byT.entries()].map(([k,L2])=>{const x=D.x[L2[0]];
+      L2.sort((p,q)=>((D.x[p][9]??-1)-(D.x[q][9]??-1))||D.x[p][0].localeCompare(D.x[q][0]));
+      return {k,t:x[1],ev:[x[2],x[3]].filter(Boolean).join(" · "),d:L2.map(i=>D.x[i][0]).sort().pop(),rows:L2,pl:placeOf(D,L2,e)}})
+      .sort((p,q)=>q.d.localeCompare(p.d));
+    const pls=G.map(g=>g.pl.p).filter(Boolean);
+    stats=`<div><b class="sp">${G.length}</b>Tournaments</div><div><b>${pls.filter(p=>p===1).length}</b>Titles</div><div><b>${pls.filter(p=>p<=3).length}</b>Podiums</div><div><b>${nf(rows.length)}</b>Matches</div><div><b>${W}–${L}</b>Won–lost</div><div><b>${W+L?Math.round(W*100/(W+L)):0}%</b>Win rate</div>`;
+    places=`<div class="box"><h3>Tournaments played · final placement</h3><ul class="ml">${G.map(g=>`<li class="rk" data-g="${esc(g.k)}"><span class="pl ${g.pl.p===1?"med1":g.pl.p===2?"med2":g.pl.p===3?"med3":""}">${g.pl.p?medal(g.pl.p).trim()||g.pl.p:"–"}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc(g.ev)}${g.pl.t?" · <b>"+esc(g.pl.t)+"</b>":""}</small></span><small>${fmtD(g.d)}</small></li>`).join("")}</ul></div>`;
+    body=G.map(g=>`<div class="tg" id="g-${esc(g.k.replace(/\|/g,"-"))}"><h4><span>${esc(D.tournaments[g.t][0])}${g.ev?` <small>· ${esc(g.ev)}</small>`:""}</span><small>${medal(g.pl.p)}${esc(g.pl.t)} · ${fmtD(g.d)}</small></h4><ul class="ml">${g.rows.map(i=>{const x=D.x[i],me=x[5]===e?1:2,o=me===1?x[6]:x[5];
         const r=x[7]===0?"N":x[7]===me?"W":"L";const sc=me===2?flipScore(x[8]):x[8];
-        return `<li data-i="${i}"><span class="res ${r}">${r==="N"?"–":r}</span><span>${o>=0?athLink(D,o):"<i>—</i>"}<br><small>${esc([x[4],x[3]].filter(Boolean).join(" · "))}</small></span><span class="sc" style="font:600 14px Fredoka,ui-rounded,sans-serif">${esc(sc)}</span></li>`}).join("")}</ul></div>`}).join("");
+        return `<li data-i="${i}"><span class="res ${r}">${r==="N"?"–":r}</span><span>${o>=0?athLink(D,o):"<i>—</i>"}<br><small>${esc(x[4]||"")}</small></span><span class="sc" style="font:600 14px Fredoka,ui-rounded,sans-serif">${esc(sc)}</span></li>`}).join("")}</ul></div>`).join("");
     const top=[...opp.entries()].sort((p,q)=>(q[1][0]+q[1][1])-(p[1][0]+p[1][1])).slice(0,15);
     side=`<div class="box"><h3>Most frequent opponents</h3>${top.length?`<table class="opp"><tbody>${top.map(([o,s])=>`<tr><td>${athLink(D,o)}</td><td style="text-align:right;white-space:nowrap"><a class="nm" href="#${D.key}/h/${e}/${o}">${s[0]}–${s[1]}</a></td></tr>`).join("")}</tbody></table>`:'<p class="note">No opponents.</p>'}</div>`;
   }else{
@@ -454,10 +470,12 @@ function viewAthlete(D,e){
   }
   $("main").innerHTML=`<button class="btn back" onclick="history.length>1?history.back():go('${D.key}')">← Back</button>
   <div class="card"><h2>${flag(a[1])}${esc(a[0])}</h2><div class="sub"><span class="pill or">${esc(D.name)}</span>${a[1]?`<span class="pill">${esc(a[1])}</span>`:""}${evs.slice(0,6).map(v=>`<span class="pill">${esc(v)}</span>`).join("")}${evs.length>6?"…":""}</div><div class="big">${stats}</div></div>
-  <div class="cols2"><div class="box"><h3>${M?"All matches":"All results"}</h3>${body||'<p class="note">No results.</p>'}</div><div>
+  <div class="cols2"><div>${places}<div class="box"><h3>${M?"All matches, round by round":"Tournaments played · final placement"}</h3>${body||'<p class="note">No results.</p>'}</div></div><div>
   ${M?`<div class="box"><h3>Head-to-head</h3><a class="btn p" href="#${D.key}/h/${e}/">Choose an opponent</a></div>`:""}${side}
   <div class="box"><h3>Other sports</h3><div id="others" class="note">–</div></div></div></div>`;
-  $("main").querySelectorAll(".ml").forEach(u=>u.onclick=ev=>{if(ev.target.closest("a"))return;const li=ev.target.closest("li[data-i]");if(li)detail(D,+li.dataset.i)});
+  $("main").querySelectorAll(".ml").forEach(u=>u.onclick=ev=>{if(ev.target.closest("a"))return;
+    const lg=ev.target.closest("li[data-g]");if(lg){const t=document.getElementById("g-"+lg.dataset.g.replace(/\|/g,"-"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return}
+    const li=ev.target.closest("li[data-i]");if(li)detail(D,+li.dataset.i)});
   // stesso nome in altri sport (es. atleti multi-sport)
   const nn=norm(a[0]);const oth=IDX.athletes.filter((r,j)=>r[2]!==D.key&&IDX.nk[j]===nn);
   $("others").innerHTML=oth.length?oth.map(r=>`<a class="btn" href="#${r[2]}/a/${r[3]}">${esc(IDX.byKey[r[2]].name)} (${r[4]})</a>`).join(" "):"Not found in other sports.";
