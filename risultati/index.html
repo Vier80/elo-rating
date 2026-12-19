@@ -220,18 +220,19 @@ button.tile:hover,a.tile:hover{background:#fff;box-shadow:var(--sh);transform:tr
 #printarea{display:none}
 @media print{
   @page{size:A4 portrait;margin:6mm}
-  html,body{background:#fff}
+  html,body{background:#fff;margin:0}
   body>header,body>main,body>footer,dialog{display:none!important}
   #printarea{display:block}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ppage{break-after:page;page-break-after:always;height:284mm;overflow:hidden;display:flex;flex-direction:column}
+  .ppage{position:relative;width:198mm;height:283mm;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
   .ppage:last-child{break-after:auto;page-break-after:auto}
-  .phd{display:flex;align-items:center;gap:12px;background:var(--pinkl);border:2px solid var(--ink);border-radius:14px;padding:8px 14px;margin-bottom:8px}
+  .phd{position:absolute;left:0;right:0;top:0;height:60px;box-sizing:border-box;display:flex;align-items:center;gap:12px;background:var(--pinkl);border:2px solid var(--ink);border-radius:14px;padding:6px 14px}
   .phd img{width:40px;height:40px}
-  .phd .pt{flex:1;min-width:0}.phd .pt b{display:block;font:700 22px/1.1 Fredoka,ui-rounded,sans-serif}.phd .pt span{font:600 12px Nunito,sans-serif;color:var(--mute)}
-  .phd .pe{text-align:right;border-left:2px solid var(--ink);padding-left:14px}.phd .pe b{display:block;font:700 24px/1.05 Fredoka,ui-rounded,sans-serif}.phd .pe span{font:700 11px Nunito,sans-serif}
-  .pbd{flex:1;overflow:hidden}
-  .pft{display:flex;justify-content:space-between;border-top:1.5px solid var(--ink);padding-top:3px;font:10px Nunito,sans-serif;color:var(--mute)}
+  .phd .pt{flex:1;min-width:0}.phd .pt b{display:block;font:700 21px/1.1 Fredoka,ui-rounded,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phd .pt span{font:600 12px Nunito,sans-serif;color:var(--mute)}
+  .phd .pe{text-align:right;border-left:2px solid var(--ink);padding-left:14px;max-width:46%;min-width:0}.phd .pe b{display:block;font:700 20px/1.1 Fredoka,ui-rounded,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phd .pe span{font:700 11px Nunito,sans-serif}
+  .pbd{position:absolute;left:0;right:0;top:68px;bottom:22px;overflow:hidden}
+  .pscale{overflow:hidden}
+  .pft{position:absolute;left:0;right:0;bottom:0;height:18px;display:flex;justify-content:space-between;border-top:1.5px solid var(--ink);padding-top:3px;font:10px Nunito,sans-serif;color:var(--mute)}
   .srb{box-shadow:none}.sheet .nm{border:0}
 }
 dialog{border:2.5px solid var(--ink);border-radius:22px;padding:0;max-width:min(640px,94vw);width:100%;background:#fffaf2;color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
@@ -653,45 +654,57 @@ function sheetLayout(m,c0){
   bn.forEach(b=>{const x=D.x[b.i];[x[5],x[6]].forEach(e=>{const k=rn.find(r=>!r.p&&e>=0&&winnerOf(D,r.i)===e);if(k){k.p=1;b.kids.push(k)}})});
   L.R=(rn.length||bn.length)?layTree(D,[...bn,...rn.filter(r=>!r.p)]):null;
   return L}
+// larghezza reale di un testo (per adattare il riquadro dei nomi al nome più lungo)
+const _cv=document.createElement("canvas").getContext("2d");
+function textW(t,font){_cv.font=font;return _cv.measureText(String(t||"")).width}
 function sheetHTML(m,L,SR0){
   const SR=SR0||22;   // altezza riga: nel PDF cresce per riempire il foglio
   const D=m.D,k=D.key,judo=k==="judo",PL=judo?SPW:0;   // pool A–D solo nel judo
-  const X=c=>PL+SEW+(c+1)*SCW,yc=r=>STOP+r*SR+SR/2;
-  const nR=L.rows.length,mainH=STOP+nR*SR,W=X(L.ncol-1)+SCW+SCH;
-  const nm=e=>e>=0?`${esc(shortNm(D.athletes[e][0]))}${D.athletes[e][1]?" ("+esc(D.athletes[e][1])+")":""}`:"—";
+  // riquadro dei nomi: largo quanto il nome più lungo (niente nomi troncati)
+  let mx=0;L.rows.forEach(r=>{if(r&&r.e>=0){const a=D.athletes[r.e];mx=Math.max(mx,textW(a[0],"700 12.5px Nunito, system-ui, sans-serif")+textW(a[1],"700 10.5px Nunito, system-ui, sans-serif"))}});
+  const EW=Math.round(Math.min(400,Math.max(170,mx*1.08+54)));   // +8%: margine se il font non è ancora caricato
+  // colonna dei vincitori: larga quanto il nome breve più lungo
+  const nm=e=>e>=0?`${shortNm(D.athletes[e][0])}${D.athletes[e][1]?" ("+D.athletes[e][1]+")":""}`:"—";
+  let lw=0;[...L.nodes,...(L.R?L.R.nodes:[])].forEach(n=>{const x=D.x[n.i];[x[5],x[6]].forEach(e=>{lw=Math.max(lw,textW(nm(e),"700 10.8px Nunito, system-ui, sans-serif"))})});
+  const CW=Math.round(Math.min(230,Math.max(118,lw*1.08+26)));
+  const X=c=>PL+EW+(c+1)*CW,yc=r=>STOP+r*SR+SR/2;
+  const nR=L.rows.length,mainH=STOP+nR*SR,W=X(L.ncol-1)+CW+12;
   let h="",svg="",num=0;
-  // intestazioni dei turni
-  L.cname.forEach((n,c)=>{h+=`<div class="sh" style="left:${X(c)-SCW+4}px;width:${SCW-8}px">${esc(n)}</div>`});
-  // pool colorate ed elenco atleti
+  // titoli dei turni: il 1° turno sopra i nomi, ogni turno sopra i suoi partecipanti, "Winner" sopra il campione
+  L.cname.forEach((n,c)=>{h+=c===0?`<div class="sh" style="left:${PL}px;width:${EW-4}px">${esc(n)}</div>`
+    :`<div class="sh" style="left:${X(c-1)+4}px;width:${CW-8}px">${esc(n)}</div>`});
+  h+=`<div class="sh" style="left:${X(L.ncol-1)+4}px;width:${CW-8}px">Winner</div>`;
+  // pool (solo judo) ed elenco atleti
   const POOLC=["#f9b4c1","#a9c6f3","#f8c39f","#a8dcc0"];
   const q=judo&&nR>=8?Math.ceil(nR/4):nR;
   for(let j=0;j*q<nR;j++){const a=j*q,b=Math.min(nR,a+q);
     if(judo)h+=`<div class="spool" style="top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px;background:${nR>=8?POOLC[j]:"var(--soft)"}"><span>${nR>=8?"POOL "+"ABCD"[j]:""}</span></div>`;
-    h+=`<div class="sbox" style="left:${PL}px;top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px"></div>`}
+    h+=`<div class="sbox" style="left:${PL}px;width:${EW-4}px;top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px"></div>`}
   L.rows.forEach((r,j)=>{if(!r)return;const a=D.athletes[r.e]||["—",""];
-    h+=`<div class="sent${a[1]==="ITA"?" ita":""}" style="left:${PL+2}px;top:${STOP+j*SR+(SR-22)/2}px">${r.e>=0?flag(a[1])+`<a class="nm" href="#${k}/a/${r.e}">${esc(a[0])}</a><span class="c">${esc(a[1])}</span>`:"<i>bye</i>"}</div>`});
+    h+=`<div class="sent${a[1]==="ITA"?" ita":""}" style="left:${PL+2}px;width:${EW-8}px;top:${STOP+j*SR+(SR-22)/2}px">${r.e>=0?flag(a[1])+`<a class="nm" href="#${k}/a/${r.e}">${esc(a[0])}</a><span class="c">${esc(a[1])}</span>`:"<i>bye</i>"}</div>`});
   // linee, cerchi, vincitori
   const draw=(T,yoff,entryX,labels)=>{
     const ycc=r=>yc(r)+yoff,nodes=[...T.nodes].sort((a,b)=>a.c-b.c||a.yo-b.yo);
     nodes.forEach(n=>{const xn=X(n.c),x=D.x[n.i];num++;
       n.inp.forEach((p,j)=>{const x0=p.entry?entryX:X(p.kid.c);svg+=`<path d="M${x0} ${ycc(p.y)}H${xn}"/>`;
-        if(p.entry&&labels){const e=j===0?x[5]:x[6];h+=`<div class="swl" style="left:${x0+2}px;top:${ycc(p.y)-15}px;width:${xn-x0-12}px;text-align:left">${nm(e)}</div>`}});
+        if(p.entry&&labels){const e=j===0?x[5]:x[6];h+=`<div class="swl" style="left:${x0+2}px;top:${ycc(p.y)-15}px;width:${xn-x0-12}px;text-align:left">${esc(nm(e))}</div>`}});
       svg+=`<path d="M${xn} ${ycc(n.inp[0].y)}V${ycc(n.inp[1].y)}"/>`;
-      const xe=n.par?X(n.par.c):xn+SCW+(T===L?SCH-10:0),w=winnerOf(D,n.i),sc=x[7]===2?flipScore(x[8]):x[8];
-      if(!n.par)svg+=`<path d="M${xn} ${ycc(n.yo)}H${n.par?xe:xn+SCW}"/>`;
-      h+=`<div class="swl${w>=0&&D.athletes[w][1]==="ITA"?" ita":""}${!n.par&&T===L?" champ":""}" data-i="${n.i}" style="left:${xn+12}px;top:${ycc(n.yo)-15}px;width:${xe-xn-16}px">${nm(w)}</div>`;
-      if(sc)h+=`<div class="sws" data-i="${n.i}" style="left:${xn+12}px;top:${ycc(n.yo)+2}px;width:${xe-xn-16}px" title="${esc(sc)}">${esc(sc)}</div>`;
+      const xe=n.par?X(n.par.c):xn+CW,w=winnerOf(D,n.i),sc=x[7]===2?flipScore(x[8]):x[8];
+      if(!n.par)svg+=`<path d="M${xn} ${ycc(n.yo)}H${xe}"/>`;
+      h+=`<div class="swl${w>=0&&D.athletes[w][1]==="ITA"?" ita":""}${!n.par&&T===L?" champ":""}" data-i="${n.i}" style="left:${xn+12}px;top:${ycc(n.yo)-15}px;width:${xe-xn-14}px">${esc(nm(w))}</div>`;
+      if(sc)h+=`<div class="sws" data-i="${n.i}" style="left:${xn+12}px;top:${ycc(n.yo)+2}px;width:${xe-xn-14}px" title="${esc(sc)}">${esc(sc)}</div>`;
       h+=`<div class="sjc" data-i="${n.i}" style="left:${xn}px;top:${ycc(n.yo)}px">${num}</div>`})};
-  draw(L,0,PL+SEW-6,false);
+  draw(L,0,PL+EW-4,false);
   let bottom=mainH;
   if(L.R){const y0=mainH+SGAP,nr=L.R.rows.length,hh=nr*SR;
     const t1=m.rep.length?esc(D.x[m.rep[0]][4]||"Repechage"):"",t2=m.br.length?esc(D.x[m.br[0]][4]||"Bronze"):"";
     if(judo)h+=`<div class="spool" style="top:${y0+STOP-SR/2+1}px;height:${hh-2+SR/2}px;background:var(--soft)"><span>REPECHAGE</span></div>`;
-    else h+=`<div class="sh" style="left:${PL}px;top:${y0}px;width:${SEW}px;text-align:left">${[t1,t2].filter(Boolean).join(" · ")}</div>`;
+    else h+=`<div class="sh" style="left:${PL}px;top:${y0}px;width:${EW}px;text-align:left">${[t1,t2].filter(Boolean).join(" · ")}</div>`;
     draw(L.R,y0,PL+10,true);
     bottom=y0+STOP+hh}
   // classifica finale
-  if(m.st.length){const rw=260,rh=38+m.st.length*19;let top=L.R?mainH+SGAP+STOP-4:bottom+14;
+  if(m.st.length){let rw=0;m.st.forEach(o=>{rw=Math.max(rw,textW(D.athletes[o.e][0],"700 12.5px Nunito, system-ui, sans-serif"))});rw=Math.round(Math.min(340,rw+110));
+    const rh=38+m.st.length*19;let top=L.R?mainH+SGAP+STOP-4:bottom+14;
     if(!L.R&&L.roots.length===1){ // spazio libero in basso a destra, sotto la semifinale bassa
       const f=L.roots[0],lo=f.kids.length?Math.max(...f.kids.map(c=>c.yo)):f.yo,y=yc(lo)+30;
       if(L.ncol>=3&&W-X(L.ncol-2)-8>=rw&&y+rh<=mainH)top=y}
@@ -700,9 +713,10 @@ function sheetHTML(m,L,SR0){
   return `<div class="sheet" style="width:${W}px;height:${bottom+8}px"><svg width="${W}" height="${bottom+8}">${svg}</svg>${h}</div>`}
 
 /* ---------------------------------------------------------------- PDF (A4 verticale, un tabellone per pagina) */
-// Fino a 64 atleti + ripescaggi/bronzi su una facciata A4 verticale; oltre (tennis 128) si tolgono i primi turni.
+// Fino a 64 atleti + ripescaggi/bronzi su UNA facciata A4 verticale; oltre (tennis 128) si tolgono i primi turni.
+// Il foglio viene rimpicciolito con transform (funziona uguale in Safari e Chrome) dentro un'area di misura fissa.
+const PAGE_W=748,PAGE_BODY_H=960;   // 198 mm × circa 254 mm a 96 dpi (pagina 198 × 285 mm meno intestazione e piè di pagina)
 function printDraws(models){
-  const PW=740,PH=950;
   let html="";
   models.forEach(m=>{
     const D=m.D,tn=D.tournaments[m.t];
@@ -710,16 +724,16 @@ function printDraws(models){
     while(L.rows.length>66&&c0<m.cname.length-1){c0++;L=sheetLayout(m,c0)}
     const size=h=>{const r=h.match(/class="sheet" style="width:([\d.]+)px;height:([\d.]+)px/);return [+r[1],+r[2]]};
     let sr=22,sh=sheetHTML(m,L,sr),[Wm,Hm]=size(sh);
-    const zw=Math.min(1.15,PW/Wm);
+    const zw=Math.min(1.2,PAGE_W/Wm);
     // righe più alte finché il foglio, ridotto alla larghezza della pagina, non riempie l'altezza
-    while(sr<42){const s2=sheetHTML(m,L,sr+1),[,h2]=size(s2);if(h2*zw>PH)break;sr++;sh=s2;Hm=h2}
-    const z=Math.min(zw,PH/Hm);
+    while(sr<40){const s2=sheetHTML(m,L,sr+1),[,h2]=size(s2);if(h2*zw>PAGE_BODY_H)break;sr++;sh=s2;Hm=h2}
+    const z=Math.min(zw,PAGE_BODY_H/Hm);
     const ds=m.rows.map(i=>D.x[i][0]).filter(Boolean).sort(),dd=ds.length?(ds[0]===ds[ds.length-1]?fmtD(ds[0]):fmtD(ds[0])+" – "+fmtD(ds[ds.length-1])):"";
     const nA=new Set();m.rows.forEach(i=>{const x=D.x[i];if(x[5]>=0)nA.add(x[5]);if(x[6]>=0)nA.add(x[6])});
     html+=`<section class="ppage">
       <div class="phd"><img src="icon.png" alt=""><div class="pt"><b>${esc(tn[0])}</b><span>${esc([D.name+(D.hl||""),tn[1],dd].filter(Boolean).join(" · "))}</span></div>
         <div class="pe"><b>${esc(m.ev||m.gen||"Draw")}</b><span>${esc(m.ev?m.gen:"")} (${nA.size})</span></div></div>
-      <div class="pbd"><div style="zoom:${z.toFixed(3)}">${sh}</div></div>
+      <div class="pbd"><div class="pscale" style="width:${Math.ceil(Wm*z)}px;height:${Math.ceil(Hm*z)}px"><div style="width:${Wm}px;height:${Hm}px;transform:scale(${z.toFixed(4)});transform-origin:0 0">${sh}</div></div></div>
       <div class="pft"><span>${fmtD(IDX.generated.slice(0,10))} · data from Notion${c0?` · ${m.cname.slice(0,c0).map(esc).join(", ")} not shown`:""}</span><span>Results · VIERSTATICS powered by CLAUDE</span></div>
     </section>`});
   let pa=$("printarea");if(!pa){pa=document.createElement("div");pa.id="printarea";document.body.appendChild(pa)}
