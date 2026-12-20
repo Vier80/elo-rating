@@ -52,7 +52,7 @@ SPORT = {
                          sc=["Score"], win=None),
     "judo":         dict(t=M, name="Judo", lvl="Tipo Torneo", ev=["Categoria"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID IJF 1", "ID IJF 2"),
-                         sc=["Score"], win="Winner"),
+                         sc=["Score"], win="Winner", ordine=("ID Univoco", r"\|(\d+)")),
     "pentathlon":   dict(t=R, name="Modern Pentathlon", lvl="Livello", ev=[], ph=["Fase", "Gruppo"], a="Player",
                          i="ID UIPM", pos="Posizione", res="Totale"),
     "vela":         dict(t=R, name="Sailing", date=("Data fine", "Data inizio"), tour="Evento", lvl="Tipo Evento",
@@ -64,7 +64,8 @@ SPORT = {
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=(None, None),
                          sc=["Score"], win=None),
     "surfing":      dict(t=R, name="Surfing", lvl="Livello", ev=[], ph=["Turno", "Heat"], a="Surfista",
-                         i=None, pos="Posizione", res="Punteggio", st="Stato", fin=None, ordine="Ordine turno"),
+                         i=None, pos="Posizione", res="Punteggio", st="Stato", fin=None, ordine="Ordine turno",
+                         duel=dict(n="Surfisti nella heat", heat="Heat", rd="Turno")),
     "tennistavolo": dict(t=M, name="Table Tennis", lvl="Categoria", ev=["Disciplina"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID ITTF 1", "ID ITTF 2"),
                          sc=["Score"], win="P1"),
@@ -355,7 +356,12 @@ def _elabora(sport, righe):
                 vinc = _vincitore_da_score(score)
             turno = _g(r, s.get("rd"))
             chiave = (data, t_idx[tk], gen, ev, turno, e1, e2, score)
-            x = [data, t_idx[tk], gen, ev, turno, e1, e2, vinc, score, rango_turno(turno)]
+            # numero ufficiale dell'incontro (es. IJF in "ID Univoco"): serve a disegnare il tabellone nell'ordine originale
+            num = None
+            if s.get("ordine"):
+                m_ = re.search(s["ordine"][1], _g(r, s["ordine"][0]))
+                num = int(m_.group(1)) if m_ else None
+            x = [data, t_idx[tk], gen, ev, turno, e1, e2, vinc, score, rango_turno(turno), num]
         else:
             n = _g(r, s.get("n", "NOC"))
             e1 = ent.get(_g(r, s["a"]), n, _g(r, s.get("i")))
@@ -374,6 +380,13 @@ def _elabora(sport, righe):
             doppi += 1
             continue
         visti.add(chiave)
+        du = s.get("duel")
+        if du and e1 >= 0 and _num(_g(r, du["n"])) == 2:
+            # surf: batterie da 2 surfisti (man-on-man) -> sfide del tabellone; vince chi è 1° nella heat
+            turno = _g(r, du["rd"])
+            hid = f"{turno}-{_g(r, du['heat'])}"
+            batt.setdefault((t_idx[tk], gen, ev, hid), []).append(
+                (e1, res, x[7] == 1, turno, data, x[13]))
         if s.get("heats") and s["t"] == R and e1 >= 0:
             for nome, tempo, vinta, hid in _batterie(r.get(s["heats"], "")):
                 batt.setdefault((t_idx[tk], gen, ev, hid), []).append((e1, tempo, vinta, nome, data))
@@ -395,10 +408,12 @@ def _elabora(sport, righe):
         w = [a for a in L if a[2]] or L[:1]
         l = [a for a in L if a is not w[0]]
         a, b = w[0], l[0]
+        rk = rango_turno({"Round of 32": "1/16", "Round of 16": "1/8", "Quarter-final": "1/4", "Semi-final": "1/2",
+                          "Final": "Finale", "Small final": "Finale 3° posto"}.get(a[3], a[3]))
+        if rk < 0 and len(a) > 5 and a[5] is not None:   # turni senza nome standard (es. "Match 1"): ordine del turno
+            rk = min(0.9, a[5] / 100)
         heats.append([a[4] or b[4], ti, gen, ev, a[3], a[0], b[0], 1 if a[0] >= 0 else 2,
-                      f"{a[1]} – {b[1]}" if b[0] >= 0 else a[1], rango_turno(
-                          {"Round of 32": "1/16", "Round of 16": "1/8", "Quarter-final": "1/4", "Semi-final": "1/2",
-                           "Final": "Finale", "Small final": "Finale 3° posto"}.get(a[3], a[3])), hid])
+                      f"{a[1]} – {b[1]}" if b[0] >= 0 else a[1], rk, hid])
     heats.sort(key=lambda h: (h[0], h[1], h[2], h[9]), reverse=True)
     # Gare per le classifiche: posizione "finale" di ogni atleta in ogni gara
     return {

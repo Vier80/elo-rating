@@ -637,14 +637,26 @@ function shortNm(n){const t=String(n||"").trim().split(/\s+/);let k=0;
   return t[t.length-1].toUpperCase()+" "+t[0][0]+"."}
 function layTree(D,roots){ // posiziona le sfide: ogni lato viene da una sfida precedente o entra dall'elenco
   const rows=[],nodes=[];
-  const lay=n=>{nodes.push(n);const x=D.x[n.i],used=new Set();n.inp=[];
-    for(const e of [x[5],x[6]]){
-      const kid=e<0?null:(n.kids.find(k=>!used.has(k)&&winnerOf(D,k.i)===e)||n.kids.find(k=>!used.has(k)&&(D.x[k.i][5]===e||D.x[k.i][6]===e)));
-      if(kid){used.add(kid);kid.par=n;lay(kid);n.inp.push({y:kid.yo,kid})}
-      else{n.inp.push({y:rows.length,entry:true});rows.push({e,n})}}
+  const lay=n=>{nodes.push(n);const x=D.x[n.i],used=new Set();
+    // per ogni lato: la sfida da cui arriva l'atleta (o l'ingresso diretto dall'elenco)
+    let sides=[x[5],x[6]].map(e=>{const kid=e<0?null:(n.kids.find(k=>!used.has(k)&&winnerOf(D,k.i)===e)||n.kids.find(k=>!used.has(k)&&(D.x[k.i][5]===e||D.x[k.i][6]===e)));
+      if(kid)used.add(kid);return {e,kid}});
+    // ordine del tabellone originale: prima la sfida col numero ufficiale più basso (es. numero incontro IJF)
+    const on=sd=>sd.kid?D.x[sd.kid.i][10]:null;
+    if(on(sides[0])!=null&&on(sides[1])!=null&&on(sides[1])<on(sides[0]))sides=[sides[1],sides[0]];
+    n.inp=[];
+    for(const sd of sides){
+      if(sd.kid){sd.kid.par=n;lay(sd.kid);n.inp.push({y:sd.kid.yo,kid:sd.kid})}
+      else{n.inp.push({y:rows.length,entry:true});rows.push({e:sd.e,n})}}
     n.yo=(n.inp[0].y+n.inp[1].y)/2};
   roots.forEach((r,j)=>{if(j)rows.push(null);lay(r)});
   return {rows,nodes,roots}}
+// judo: ogni pool è il ramo che porta a un quarto di finale (non una divisione a metà per numero di atleti)
+function poolSegments(D,rows){
+  const qf=r=>{let n=r&&r.n;while(n&&(D.x[n.i][9]??-1)!==5)n=n.par;return n||null};
+  const seg=[];rows.forEach((r,j)=>{const p=qf(r);if(!r)return;const last=seg[seg.length-1];
+    if(last&&last.p===p)last.b=j+1;else seg.push({p,a:j,b:j+1})});
+  return seg.length===4&&seg.every(g=>g.p)?seg:null}
 function sheetLayout(m,c0){
   const D=m.D,cp=n=>n.c<c0?null:{i:n.i,c:n.c-c0,kids:n.kids.map(cp).filter(Boolean)};
   const L=layTree(D,m.roots.map(cp).filter(Boolean));
@@ -677,9 +689,11 @@ function sheetHTML(m,L,SR0){
   // pool (solo judo) ed elenco atleti
   const POOLC=["#f9b4c1","#a9c6f3","#f8c39f","#a8dcc0"];
   const q=judo&&nR>=8?Math.ceil(nR/4):nR;
-  for(let j=0;j*q<nR;j++){const a=j*q,b=Math.min(nR,a+q);
+  let segs=judo&&nR>=8?poolSegments(D,L.rows):null;
+  if(!segs){segs=[];for(let j=0;j*q<nR;j++)segs.push({a:j*q,b:Math.min(nR,j*q+q)})}
+  segs.forEach((g,j)=>{const a=g.a,b=g.b;
     if(judo)h+=`<div class="spool" style="top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px;background:${nR>=8?POOLC[j]:"var(--soft)"}"><span>${nR>=8?"POOL "+"ABCD"[j]:""}</span></div>`;
-    h+=`<div class="sbox" style="left:${PL}px;width:${EW-4}px;top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px"></div>`}
+    h+=`<div class="sbox" style="left:${PL}px;width:${EW-4}px;top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px"></div>`});
   L.rows.forEach((r,j)=>{if(!r)return;const a=D.athletes[r.e]||["—",""];
     h+=`<div class="sent${a[1]==="ITA"?" ita":""}" style="left:${PL+2}px;width:${EW-8}px;top:${STOP+j*SR+(SR-22)/2}px">${r.e>=0?flag(a[1])+`<a class="nm" href="#${k}/a/${r.e}">${esc(a[0])}</a><span class="c">${esc(a[1])}</span>`:"<i>bye</i>"}</div>`});
   // linee, cerchi, vincitori
@@ -719,7 +733,8 @@ function sheetHTML(m,L,SR0){
 const IS_SAFARI=/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|Edg|OPR|Firefox/.test(navigator.userAgent);
 const MM=96/25.4;
 function printDraws(models){
-  const PWmm=IS_SAFARI?182:198,PHmm=IS_SAFARI?262:283;          // area della pagina in mm
+  // Safari al primo calcolo lascia spazio anche a intestazioni e piè di pagina (anche se poi non li stampa)
+  const PWmm=IS_SAFARI?180:198,PHmm=IS_SAFARI?244:283;          // area della pagina in mm
   const PAGE_W=Math.floor(PWmm*MM)-2,PAGE_BODY_H=Math.floor(PHmm*MM)-68-22-8;
   let html="";
   models.forEach(m=>{
@@ -730,7 +745,7 @@ function printDraws(models){
     let sr=22,sh=sheetHTML(m,L,sr),[Wm,Hm]=size(sh);
     const zw=Math.min(1.2,PAGE_W/Wm);
     // righe più alte finché il foglio, ridotto alla larghezza della pagina, non riempie l'altezza
-    while(sr<40){const s2=sheetHTML(m,L,sr+1),[,h2]=size(s2);if(h2*zw>PAGE_BODY_H)break;sr++;sh=s2;Hm=h2}
+    while(sr<54){const s2=sheetHTML(m,L,sr+1),[,h2]=size(s2);if(h2*zw>PAGE_BODY_H)break;sr++;sh=s2;Hm=h2}
     const z=Math.min(zw,PAGE_BODY_H/Hm);
     const ds=m.rows.map(i=>D.x[i][0]).filter(Boolean).sort(),dd=ds.length?(ds[0]===ds[ds.length-1]?fmtD(ds[0]):fmtD(ds[0])+" – "+fmtD(ds[ds.length-1])):"";
     const nA=new Set();m.rows.forEach(i=>{const x=D.x[i];if(x[5]>=0)nA.add(x[5]);if(x[6]>=0)nA.add(x[6])});
