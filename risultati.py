@@ -48,6 +48,10 @@ SPORT = {
                          i="ID UCI", pos="Posizione", st="Stato"),
     "equestrian":   dict(t=R, name="Equestrian", lvl="Livello", gen=None, ev=["Disciplina", "Tipo"], ph=["Prova"],
                          a="Cavaliere", i="ID FEI", pos="Posizione", st="Stato", extra="Cavallo", gara_fase=True),
+    "rowing":       dict(t=R, name="Rowing", lvl="Livello", ev=["Specialità"], ph=["Turno", "Batteria"], a="Equipaggio",
+                         i="ID WR", pos="Posizione", fin="Piazzamento finale", res="Tempo", st="Stato",
+                         crew=True,                                   # equipaggio "COGNOME Nome / COGNOME Nome": ogni vogatore ha la sua scheda
+                         duel=dict(n="Partenti", heat="Batteria", rd="Turno")),   # beach sprint: sfide a due -> tabellone
     "scherma":      dict(t=M, name="Fencing", lvl="Livello", ev=["Arma", "Gara"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID FIE 1", "ID FIE 2"),
                          sc=["Score"], win=None),
@@ -459,6 +463,29 @@ def _piazzamenti_surf(out):
                 x[11] = pos
 
 
+_FASE_ROW = {"final a": 9, "final b": 8, "final c": 7.6, "final d": 7.4, "final e": 7.2, "final f": 7.1,
+             "semifinal": 7, "quarterfinal": 5, "last 16": 4, "repechage": 3, "heat": 1, "time trial": 0.5,
+             "preliminary race": 0}
+
+
+def _piazzamenti_rowing(out):
+    """Canottaggio: se il piazzamento finale manca (es. beach sprint, eliminati nei quarti) si ricava dal turno
+    raggiunto: a pari merito dopo tutti gli equipaggi andati più avanti. Vale per tutte le righe dell'equipaggio."""
+    gare = collections.defaultdict(lambda: collections.defaultdict(list))
+    for _, x in out:
+        if x[5] >= 0:
+            gare[(x[1], x[2], x[3])][x[5]].append(x)
+    for g in gare.values():
+        fase = {}
+        for a, L in g.items():
+            fase[a] = max(_FASE_ROW.get(re.sub(r"\s*\d+$", "", (x[4] or "")).strip().lower(), 0) for x in L)
+        for a, L in g.items():
+            noti = [x[11] for x in L if x[11] is not None]
+            pos = min(noti) if noti else 1 + sum(1 for b in fase.values() if b > fase[a])
+            for x in L:
+                x[11] = pos
+
+
 def _unioni_manuali():
     """unioni.txt (facoltativo, nella cartella del repo): una riga per coppia di nomi da considerare la stessa persona,
     nel formato   sport: Nome come appare = Altro nome   (es.  taekwondo: VALERIIA Skaprovska = SKAPROVSKA Valeriia)"""
@@ -525,8 +552,19 @@ def _elabora(sport, righe):
             x = [data, t_idx[tk], gen, ev, turno, e1, e2, vinc, score, rango_turno(turno), capov]
         else:
             n = _g(r, s.get("n", "NOC"))
-            e1 = ent.get(_g(r, s["a"]), n, _g(r, s.get("i")))
-            e2 = ent.get(_g(r, s.get("a2")), n, _g(r, s.get("i2"))) if s.get("a2") else -1
+            altri = []
+            if s.get("crew"):   # equipaggio: un'entità per vogatore (nomi separati da "/", ID separati da ",")
+                nomi = [v.strip() for v in _g(r, s["a"]).split("/") if v.strip()]
+                idv = [v.strip() for v in re.split(r"[,;]", _g(r, s.get("i"))) if v.strip()]
+                if len(idv) != len(nomi):
+                    idv = [""] * len(nomi)
+                mem = [ent.get(a, n, b) for a, b in zip(nomi, idv)]
+                e1 = mem[0] if mem else -1
+                e2 = mem[1] if len(mem) > 1 else -1
+                altri = mem[2:]
+            else:
+                e1 = ent.get(_g(r, s["a"]), n, _g(r, s.get("i")))
+                e2 = ent.get(_g(r, s.get("a2")), n, _g(r, s.get("i2"))) if s.get("a2") else -1
             if e1 < 0 and e2 >= 0:
                 e1, e2 = e2, -1
             pos_t = _g(r, s.get("pos"))
@@ -536,6 +574,8 @@ def _elabora(sport, righe):
             res = _g(r, res_col)
             x = [data, t_idx[tk], gen, ev, fase, e1, e2, _num(pos_t), pos_t, res, st,
                  _num(_g(r, fin)) if fin else None, _g(r, s.get("extra")), _num(_g(r, s.get("ordine")))]
+            if altri:
+                x.append(altri)   # x[14]: gli altri componenti dell'equipaggio
             chiave = (data, t_idx[tk], gen, ev, fase, e1, e2, pos_t, res, st)
         if chiave in visti:   # riga doppia in Notion (stesso incontro/risultato scritto due volte)
             doppi += 1
@@ -561,12 +601,16 @@ def _elabora(sport, righe):
             x[5] = mappa[x[5]]
         if x[6] >= 0:
             x[6] = mappa[x[6]]
+        if len(x) > 14 and isinstance(x[14], list):
+            x[14] = [mappa[e] for e in x[14]]
     for k_ in batt:
         batt[k_] = [((mappa[a[0]] if a[0] >= 0 else a[0]),) + tuple(a[1:]) for a in batt[k_]]
     if len(ent.nomi) < prima:
         print(f"  Results: {sport}: {prima - len(ent.nomi)} atleti doppi uniti")
     if sport == "surfing":
         _piazzamenti_surf(out)
+    if sport == "rowing":
+        _piazzamenti_rowing(out)
     # ordine: data più recente prima; nello stesso giorno e torneo dal turno più importante (finale) in giù
     if s["t"] == M:
         out.sort(key=lambda t: (t[1][0] or "", t[1][1], t[1][2], t[1][3], t[1][9]), reverse=True)
@@ -582,7 +626,8 @@ def _elabora(sport, righe):
         w = [a for a in L if a[2]] or L[:1]
         l = [a for a in L if a is not w[0]]
         a, b = w[0], l[0]
-        rk = rango_turno({"Round of 32": "1/16", "Round of 16": "1/8", "Quarter-final": "1/4", "Semi-final": "1/2",
+        rk = rango_turno({"Final A": "Finale", "Final B": "Finale 3° posto", "Semifinal": "1/2", "Quarterfinal": "1/4",
+                          "Last 16": "1/8", "Round of 32": "1/16", "Round of 16": "1/8", "Quarter-final": "1/4", "Semi-final": "1/2",
                           "Final": "Finale", "Small final": "Finale 3° posto"}.get(a[3], a[3]))
         if rk < 0 and len(a) > 5 and a[5] is not None:   # turni senza nome standard (es. "Match 1"): ordine del turno
             rk = min(0.9, a[5] / 100)
@@ -619,7 +664,7 @@ def _casuali(generato, quanti=3):
     out = []
     for sp, j in scelti:
         d = _SCHEDE[sp]
-        righe = [x for x in d["x"] if x[5] == j or x[6] == j]
+        righe = [x for x in d["x"] if x[5] == j or x[6] == j or (len(x) > 14 and j in (x[14] or []))]
         evl = lambda x: x[3] if x[2] and x[2].lower().rstrip("s'") in x[3].lower() else " ".join(v for v in (x[2], x[3]) if v)
         ev = collections.Counter(evl(x) for x in righe).most_common(1)
         ultimo = max(righe, key=lambda x: x[0] or "")
