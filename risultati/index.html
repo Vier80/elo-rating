@@ -207,7 +207,9 @@ button.tile:hover,a.tile:hover{background:#fff;box-shadow:var(--sh);transform:tr
 .sbox{position:absolute;left:26px;width:194px;border:1.6px solid var(--ink);border-radius:7px;background:#fff}
 .sent{position:absolute;left:28px;width:190px;height:22px;display:flex;align-items:center;padding:0 6px;font-size:12.5px;border-bottom:1px solid var(--soft);white-space:nowrap;overflow:hidden}
 .sent .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis}.sent .c{margin-left:auto;padding-left:4px;font:700 10.5px Nunito,sans-serif;color:var(--mute)}
-.sent .flag{width:17px;height:12px;margin-right:5px;flex:none}.sent.ita .nm{color:var(--blue)}
+.sent .flag{width:17px;height:12px;margin-right:5px;flex:none}
+.sent.half{font-size:10.5px;border-bottom:0}.sent.half .flag{width:13px;height:9px}.sent.half.l .nm{color:var(--mute);font-weight:600}
+.sjx{position:absolute;width:12px;cursor:pointer}.sent.ita .nm{color:var(--blue)}
 .swl{position:absolute;font-size:10.8px;line-height:14px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .swl.ita{color:var(--blue)}.swl.champ{font:700 13px/14px Fredoka,ui-rounded,sans-serif;color:var(--pink)}
 .sws{position:absolute;font:600 10px/12px Fredoka,ui-rounded,sans-serif;color:var(--orange);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
@@ -635,36 +637,52 @@ function shortNm(n){const t=String(n||"").trim().split(/\s+/);let k=0;
   if(k>0&&k<t.length)return t.slice(0,k).join(" ")+" "+t[k][0]+".";
   if(k===t.length||t.length<2)return t.join(" ");
   return t[t.length-1].toUpperCase()+" "+t[0][0]+"."}
-function layTree(D,roots){ // posiziona le sfide: ogni lato viene da una sfida precedente o entra dall'elenco
-  const rows=[],nodes=[];
+// Disposizione "alla IJF": griglia piena a partire dal turno base (es. Round of 32 = 32 righe).
+// - Player 1 sempre sopra (nel judo è il bianco = posizione più alta del tabellone);
+// - chi salta un turno (bye) occupa la sua riga e accanto resta una riga vuota;
+// - gli incontri preliminari (turno prima della base, es. Round of 64) stanno dentro una sola riga dell'elenco.
+function layTree(D,roots,base){
+  const rows=[],nodes=[],B=base??null;
+  const blank=(c,n)=>{if(B==null||c<=B){rows.push({e:-1,blank:true,n});return}blank(c-1,n);blank(c-1,n)};
+  const side=(e,kid,n)=>{
+    if(kid){
+      if(B!=null&&kid.c<B){                       // preliminare: dentro una sola riga dell'elenco
+        kid.par=n;kid.compact=true;const x=D.x[kid.i];rows.push({pair:[x[5],x[6]],w:winnerOf(D,kid.i),i:kid.i,n});return rows.length-1}
+      kid.par=n;lay(kid);return kid.yo}
+    if(B!=null&&n.c>B){                           // bye: nodo virtuale fino al turno base
+      const v={virtual:true,e,c:n.c-1,kids:[],par:n};nodes.push(v);
+      const ya=side(e,null,v),r0=rows.length;blank(v.c,v);const yb=(r0+rows.length-1)/2;
+      v.inp=[{y:ya,entry:B!=null&&v.c===B,kid:v.c>B?nodes.find(z=>z.virtual&&z.par===v):null},{y:yb,blank:true}];v.yo=(ya+yb)/2;return v.yo}
+    rows.push({e,n});return rows.length-1};
   const lay=n=>{nodes.push(n);const x=D.x[n.i],used=new Set();
-    // per ogni lato: la sfida da cui arriva l'atleta (o l'ingresso diretto dall'elenco)
-    let sides=[x[5],x[6]].map(e=>{const kid=e<0?null:(n.kids.find(k=>!used.has(k)&&winnerOf(D,k.i)===e)||n.kids.find(k=>!used.has(k)&&(D.x[k.i][5]===e||D.x[k.i][6]===e)));
+    const sides=[x[5],x[6]].map(e=>{const kid=e<0?null:(n.kids.find(k=>!used.has(k)&&winnerOf(D,k.i)===e)||n.kids.find(k=>!used.has(k)&&(D.x[k.i][5]===e||D.x[k.i][6]===e)));
       if(kid)used.add(kid);return {e,kid}});
-    // ordine del tabellone originale: prima la sfida col numero ufficiale più basso (es. numero incontro IJF)
-    const on=sd=>sd.kid?D.x[sd.kid.i][10]:null;
-    if(on(sides[0])!=null&&on(sides[1])!=null&&on(sides[1])<on(sides[0]))sides=[sides[1],sides[0]];
-    n.inp=[];
-    for(const sd of sides){
-      if(sd.kid){sd.kid.par=n;lay(sd.kid);n.inp.push({y:sd.kid.yo,kid:sd.kid})}
-      else{n.inp.push({y:rows.length,entry:true});rows.push({e:sd.e,n})}}
+    n.inp=sides.map(sd=>{const y=side(sd.e,sd.kid,n);return {y,kid:sd.kid&&!sd.kid.compact?sd.kid:null,entry:!sd.kid||sd.kid.compact}});
     n.yo=(n.inp[0].y+n.inp[1].y)/2};
   roots.forEach((r,j)=>{if(j)rows.push(null);lay(r)});
   return {rows,nodes,roots}}
-// judo: ogni pool è il ramo che porta a un quarto di finale (non una divisione a metà per numero di atleti)
+// judo: ogni pool è il ramo che porta a un quarto di finale
 function poolSegments(D,rows){
-  const qf=r=>{let n=r&&r.n;while(n&&(D.x[n.i][9]??-1)!==5)n=n.par;return n||null};
-  const seg=[];rows.forEach((r,j)=>{const p=qf(r);if(!r)return;const last=seg[seg.length-1];
+  const qf=r=>{let n=r&&r.n;while(n&&(n.virtual||n.compact||(D.x[n.i][9]??-1)!==5))n=n.par;return n||null};
+  const seg=[];rows.forEach((r,j)=>{if(!r)return;const p=qf(r);const last=seg[seg.length-1];
     if(last&&last.p===p)last.b=j+1;else seg.push({p,a:j,b:j+1})});
   return seg.length===4&&seg.every(g=>g.p)?seg:null}
 function sheetLayout(m,c0){
   const D=m.D,cp=n=>n.c<c0?null:{i:n.i,c:n.c-c0,kids:n.kids.map(cp).filter(Boolean)};
-  const L=layTree(D,m.roots.map(cp).filter(Boolean));
-  L.ncol=Math.max(1,m.cname.length-c0);L.cname=m.cname.slice(c0);L.c0=c0;
+  const roots=m.roots.map(cp).filter(Boolean),ncol=Math.max(1,m.cname.length-c0);
+  // turno base: il primo turno "pieno"; se il primo ha meno incontri del secondo è un preliminare
+  const cnt=new Array(ncol).fill(0);const walk=n=>{cnt[n.c]++;n.kids.forEach(walk)};roots.forEach(walk);
+  const base=ncol>1&&cnt[0]<cnt[1]?1:0;
+  const L=layTree(D,roots,base);
+  L.ncol=ncol;L.base=base;L.cname=m.cname.slice(c0);L.c0=c0;
   // ripescaggi -> finali per il bronzo
   const hasRep=m.rep.length>0,rn=m.rep.map(i=>({i,c:0,kids:[]})),bn=m.br.map(i=>({i,c:hasRep?1:0,kids:[]}));
   bn.forEach(b=>{const x=D.x[b.i];[x[5],x[6]].forEach(e=>{const k=rn.find(r=>!r.p&&e>=0&&winnerOf(D,r.i)===e);if(k){k.p=1;b.kids.push(k)}})});
-  L.R=(rn.length||bn.length)?layTree(D,[...bn,...rn.filter(r=>!r.p)]):null;
+  // ripescaggi nell'ordine del tabellone: prima quello degli atleti della parte alta
+  const pos=new Map();L.rows.forEach((r,j)=>{if(r)(r.pair||[r.e]).forEach(e=>{if(e>=0&&!pos.has(e))pos.set(e,j)})});
+  const top=n=>Math.min(...[D.x[n.i][5],D.x[n.i][6],...n.kids.flatMap(k=>[D.x[k.i][5],D.x[k.i][6]])].map(e=>pos.has(e)?pos.get(e):1e9));
+  const rr=[...bn,...rn.filter(r=>!r.p)].sort((a,b)=>top(a)-top(b));
+  L.R=rr.length?layTree(D,rr,null):null;
   return L}
 // larghezza reale di un testo (per adattare il riquadro dei nomi al nome più lungo)
 const _cv=document.createElement("canvas").getContext("2d");
@@ -672,19 +690,20 @@ function textW(t,font){_cv.font=font;return _cv.measureText(String(t||"")).width
 function sheetHTML(m,L,SR0){
   const SR=SR0||22;   // altezza riga: nel PDF cresce per riempire il foglio
   const D=m.D,k=D.key,judo=k==="judo",PL=judo?SPW:0;   // pool A–D solo nel judo
+  const F1="700 12.5px Nunito, system-ui, sans-serif",F2="700 10.5px Nunito, system-ui, sans-serif",F3="700 10.8px Nunito, system-ui, sans-serif";
   // riquadro dei nomi: largo quanto il nome più lungo (niente nomi troncati)
-  let mx=0;L.rows.forEach(r=>{if(r&&r.e>=0){const a=D.athletes[r.e];mx=Math.max(mx,textW(a[0],"700 12.5px Nunito, system-ui, sans-serif")+textW(a[1],"700 10.5px Nunito, system-ui, sans-serif"))}});
-  const EW=Math.round(Math.min(400,Math.max(170,mx*1.08+54)));   // +8%: margine se il font non è ancora caricato
-  // colonna dei vincitori: larga quanto il nome breve più lungo
+  let mx=0;L.rows.forEach(r=>{if(!r)return;(r.pair||[r.e]).forEach(e=>{if(e>=0){const a=D.athletes[e];mx=Math.max(mx,textW(a[0],F1)+textW(a[1],F2))}})});
+  const EW=Math.round(Math.min(400,Math.max(170,mx*1.08+54)));
   const nm=e=>e>=0?`${shortNm(D.athletes[e][0])}${D.athletes[e][1]?" ("+D.athletes[e][1]+")":""}`:"—";
-  let lw=0;[...L.nodes,...(L.R?L.R.nodes:[])].forEach(n=>{const x=D.x[n.i];[x[5],x[6]].forEach(e=>{lw=Math.max(lw,textW(nm(e),"700 10.8px Nunito, system-ui, sans-serif"))})});
-  const CW=Math.round(Math.min(230,Math.max(118,lw*1.08+26)));
-  const X=c=>PL+EW+(c+1)*CW,yc=r=>STOP+r*SR+SR/2;
+  let lw=0;[...L.nodes,...(L.R?L.R.nodes:[])].forEach(n=>{const es=n.virtual?[n.e]:[D.x[n.i][5],D.x[n.i][6]];es.forEach(e=>{lw=Math.max(lw,textW(nm(e),F3))})});
+  const CW=Math.round(Math.min(230,Math.max(118,lw*1.08+22)));
+  const FG=26,base=L.base||0;   // tratto corto tra l'elenco e il primo turno
+  const X=c=>PL+EW+FG+(c-base)*CW,yc=r=>STOP+r*SR+SR/2,BX=PL+EW-4;
   const nR=L.rows.length,mainH=STOP+nR*SR,W=X(L.ncol-1)+CW+12;
-  let h="",svg="",num=0;
-  // titoli dei turni: il 1° turno sopra i nomi, ogni turno sopra i suoi partecipanti, "Winner" sopra il campione
-  L.cname.forEach((n,c)=>{h+=c===0?`<div class="sh" style="left:${PL}px;width:${EW-4}px">${esc(n)}</div>`
-    :`<div class="sh" style="left:${X(c-1)+4}px;width:${CW-8}px">${esc(n)}</div>`});
+  let h="",svg="";
+  // titoli: il turno base (con l'eventuale preliminare) sopra i nomi, poi ogni turno sopra i suoi partecipanti, "Winner" sopra il campione
+  h+=`<div class="sh" style="left:${PL}px;width:${EW-4}px">${esc(base?L.cname[0]+" · "+L.cname[1]:L.cname[0])}</div>`;
+  for(let c=base+1;c<L.ncol;c++)h+=`<div class="sh" style="left:${X(c-1)+4}px;width:${CW-8}px">${esc(L.cname[c])}</div>`;
   h+=`<div class="sh" style="left:${X(L.ncol-1)+4}px;width:${CW-8}px">Winner</div>`;
   // pool (solo judo) ed elenco atleti
   const POOLC=["#f9b4c1","#a9c6f3","#f8c39f","#a8dcc0"];
@@ -694,33 +713,53 @@ function sheetHTML(m,L,SR0){
   segs.forEach((g,j)=>{const a=g.a,b=g.b;
     if(judo)h+=`<div class="spool" style="top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px;background:${nR>=8?POOLC[j]:"var(--soft)"}"><span>${nR>=8?"POOL "+"ABCD"[j]:""}</span></div>`;
     h+=`<div class="sbox" style="left:${PL}px;width:${EW-4}px;top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px"></div>`});
-  L.rows.forEach((r,j)=>{if(!r)return;const a=D.athletes[r.e]||["—",""];
-    h+=`<div class="sent${a[1]==="ITA"?" ita":""}" style="left:${PL+2}px;width:${EW-8}px;top:${STOP+j*SR+(SR-22)/2}px">${r.e>=0?flag(a[1])+`<a class="nm" href="#${k}/a/${r.e}">${esc(a[0])}</a><span class="c">${esc(a[1])}</span>`:"<i>bye</i>"}</div>`});
-  // linee, cerchi, vincitori
+  const ent=(e,cls,top,hh)=>{const a=D.athletes[e]||["—",""];return `<div class="sent${cls}${a[1]==="ITA"?" ita":""}" style="left:${PL+2}px;width:${EW-8}px;top:${top}px;height:${hh}px">${flag(a[1])}<a class="nm" href="#${k}/a/${e}">${esc(a[0])}</a><span class="c">${esc(a[1])}</span></div>`};
+  L.rows.forEach((r,j)=>{if(!r||r.blank)return;
+    if(r.pair){ // preliminare dentro una riga: due nomi a mezza altezza, piccola forcella verso il primo turno
+      const t=STOP+j*SR;h+=ent(r.pair[0],r.w===r.pair[0]?" half w":" half l",t,SR/2)+ent(r.pair[1],r.w===r.pair[1]?" half w":" half l",t+SR/2,SR/2);
+      const xp=BX+9,y1=t+SR/4,y2=t+SR*3/4;svg+=`<path d="M${BX} ${y1}H${xp}M${BX} ${y2}H${xp}M${xp} ${y1}V${y2}"/>`;
+      h+=`<div class="sjx" data-i="${r.i}" style="left:${BX}px;top:${t}px;height:${SR}px" title="${esc(D.x[r.i][4]+": "+(D.x[r.i][8]||""))}"></div>`;return}
+    if(r.e>=0)h+=ent(r.e,"",STOP+j*SR+(SR-22)/2,22)});
+  // linee e vincitori
   const draw=(T,yoff,entryX,labels)=>{
-    const ycc=r=>yc(r)+yoff,nodes=[...T.nodes].sort((a,b)=>a.c-b.c||a.yo-b.yo);
-    nodes.forEach(n=>{const xn=X(n.c),x=D.x[n.i];num++;
-      n.inp.forEach((p,j)=>{const x0=p.entry?entryX:X(p.kid.c);svg+=`<path d="M${x0} ${ycc(p.y)}H${xn}"/>`;
-        if(p.entry&&labels){const e=j===0?x[5]:x[6];h+=`<div class="swl" style="left:${x0+2}px;top:${ycc(p.y)-15}px;width:${xn-x0-12}px;text-align:left">${esc(nm(e))}</div>`}});
-      svg+=`<path d="M${xn} ${ycc(n.inp[0].y)}V${ycc(n.inp[1].y)}"/>`;
-      const xe=n.par?X(n.par.c):xn+CW,w=winnerOf(D,n.i),sc=x[7]===2?flipScore(x[8]):x[8];
+    const ycc=r=>yc(r)+yoff;
+    T.nodes.forEach(n=>{if(n.compact)return;const xn=X(n.c);
+      n.inp.forEach((p,j)=>{if(p.blank)return;
+        const x0=p.kid?X(p.kid.c):(T===L&&L.rows[p.y]&&L.rows[p.y].pair?BX+9:entryX);svg+=`<path d="M${x0} ${ycc(p.y)}H${xn}"/>`;
+        if(!p.kid&&labels&&!n.virtual){const e=j===0?D.x[n.i][5]:D.x[n.i][6];h+=`<div class="swl" style="left:${x0+2}px;top:${ycc(p.y)-15}px;width:${xn-x0-12}px;text-align:left">${esc(nm(e))}</div>`}});
+      const live=n.inp.filter(p=>!p.blank);
+      svg+=`<path d="M${xn} ${ycc(live.length>1?n.inp[0].y:live[0].y)}V${ycc(live.length>1?n.inp[1].y:n.yo)}"/>`;
+      const xe=n.par&&!n.par.compact?X(n.par.c):xn+CW;
       if(!n.par)svg+=`<path d="M${xn} ${ycc(n.yo)}H${xe}"/>`;
-      h+=`<div class="swl${w>=0&&D.athletes[w][1]==="ITA"?" ita":""}${!n.par&&T===L?" champ":""}" data-i="${n.i}" style="left:${xn+12}px;top:${ycc(n.yo)-15}px;width:${xe-xn-14}px">${esc(nm(w))}</div>`;
-      if(sc)h+=`<div class="sws" data-i="${n.i}" style="left:${xn+12}px;top:${ycc(n.yo)+2}px;width:${xe-xn-14}px" title="${esc(sc)}">${esc(sc)}</div>`;
-      h+=`<div class="sjc" data-i="${n.i}" style="left:${xn}px;top:${ycc(n.yo)}px">${num}</div>`})};
-  draw(L,0,PL+EW-4,false);
+      if(n.virtual){h+=`<div class="swl" style="left:${xn+4}px;top:${ycc(n.yo)-15}px;width:${xe-xn-8}px">${esc(nm(n.e))}</div>`;return}
+      const x=D.x[n.i],w=winnerOf(D,n.i),sc=x[7]===2?flipScore(x[8]):x[8];
+      h+=`<div class="swl${w>=0&&D.athletes[w][1]==="ITA"?" ita":""}${!n.par&&T===L?" champ":""}" data-i="${n.i}" style="left:${xn+4}px;top:${ycc(n.yo)-15}px;width:${xe-xn-8}px">${esc(nm(w))}</div>`;
+      if(sc)h+=`<div class="sws" data-i="${n.i}" style="left:${xn+4}px;top:${ycc(n.yo)+2}px;width:${xe-xn-8}px" title="${esc(sc)}">${esc(sc)}</div>`})};
+  draw(L,0,BX,false);
   let bottom=mainH;
   if(L.R){const y0=mainH+SGAP,nr=L.R.rows.length,hh=nr*SR;
     const t1=m.rep.length?esc(D.x[m.rep[0]][4]||"Repechage"):"",t2=m.br.length?esc(D.x[m.br[0]][4]||"Bronze"):"";
     if(judo)h+=`<div class="spool" style="top:${y0+STOP-SR/2+1}px;height:${hh-2+SR/2}px;background:var(--soft)"><span>REPECHAGE</span></div>`;
     else h+=`<div class="sh" style="left:${PL}px;top:${y0}px;width:${EW}px;text-align:left">${[t1,t2].filter(Boolean).join(" · ")}</div>`;
-    draw(L.R,y0,PL+10,true);
+    // ripescaggi: colonne subito dopo il bordo sinistro
+    const Xs=X;const RX=c=>PL+10+FG+(c+1)*CW;
+    const save=X;
+    draw2(L.R,y0,PL+10,RX);
     bottom=y0+STOP+hh}
+  function draw2(T,yoff,entryX,XR){
+    const ycc=r=>yc(r)+yoff;
+    T.nodes.forEach(n=>{const xn=XR(n.c),x=D.x[n.i];
+      n.inp.forEach((p,j)=>{const x0=p.kid?XR(p.kid.c):entryX;svg+=`<path d="M${x0} ${ycc(p.y)}H${xn}"/>`;
+        if(!p.kid){const e=j===0?x[5]:x[6];h+=`<div class="swl" style="left:${x0+2}px;top:${ycc(p.y)-15}px;width:${xn-x0-12}px;text-align:left">${esc(nm(e))}</div>`}});
+      svg+=`<path d="M${xn} ${ycc(n.inp[0].y)}V${ycc(n.inp[1].y)}"/>`;
+      const xe=n.par?XR(n.par.c):xn+CW;if(!n.par)svg+=`<path d="M${xn} ${ycc(n.yo)}H${xe}"/>`;
+      const w=winnerOf(D,n.i),sc=x[7]===2?flipScore(x[8]):x[8];
+      h+=`<div class="swl${w>=0&&D.athletes[w][1]==="ITA"?" ita":""}" data-i="${n.i}" style="left:${xn+4}px;top:${ycc(n.yo)-15}px;width:${xe-xn-8}px">${esc(nm(w))}</div>`;
+      if(sc)h+=`<div class="sws" data-i="${n.i}" style="left:${xn+4}px;top:${ycc(n.yo)+2}px;width:${xe-xn-8}px" title="${esc(sc)}">${esc(sc)}</div>`})}
   // classifica finale
-  if(m.st.length){let rw=0;m.st.forEach(o=>{rw=Math.max(rw,textW(D.athletes[o.e][0],"700 12.5px Nunito, system-ui, sans-serif"))});rw=Math.round(Math.min(340,rw+110));
+  if(m.st.length){let rw=0;m.st.forEach(o=>{rw=Math.max(rw,textW(D.athletes[o.e][0],F1))});rw=Math.round(Math.min(340,rw+110));
     const rh=38+m.st.length*19;let top=L.R?mainH+SGAP+STOP-4:bottom+14;
-    if(!L.R&&L.roots.length===1){ // spazio libero in basso a destra, sotto la semifinale bassa
-      const f=L.roots[0],lo=f.kids.length?Math.max(...f.kids.map(c=>c.yo)):f.yo,y=yc(lo)+30;
+    if(!L.R&&L.roots.length===1){const f=L.roots[0],lo=Math.max(...f.inp.map(p=>p.y)),y=yc(lo)+30;
       if(L.ncol>=3&&W-X(L.ncol-2)-8>=rw&&y+rh<=mainH)top=y}
     h+=`<div class="srb" style="left:${W-rw-8}px;top:${top}px;width:${rw}px"><h4>Final results</h4>${m.st.map(o=>`<div><b>${o.p}.</b><a class="nm" href="#${k}/a/${o.e}">${esc(D.athletes[o.e][0])}</a><span class="c">${esc(D.athletes[o.e][1])}</span>${flag(D.athletes[o.e][1])}</div>`).join("")}</div>`;
     bottom=Math.max(bottom,top+rh)}

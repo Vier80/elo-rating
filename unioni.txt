@@ -1,0 +1,9 @@
+# Atleti da considerare la STESSA persona nell'app Results (oltre all'unione automatica).
+# Una riga per coppia, nel formato:   sport: Nome come appare = Altro nome come appare
+# Sport: archery, badminton, beachvolley, bmx, boxing, canoe, climbing, road, track, equestrian,
+#        scherma, judo, pentathlon, vela, shooting, squash, surfing, tennistavolo, taekwondo,
+#        tennis, trampoline, triathlon, mtb, weightlifting, wrestling
+# Le righe che iniziano con # sono ignorate.
+
+climbing: AU Chi Fung = AU Chi-Fung
+# judo: MASHBAT Tsendbazar = MASHBAT Tsendbazar      (stesso nome ma due ID IJF diversi: unire solo se sei sicuro)

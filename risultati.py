@@ -52,12 +52,12 @@ SPORT = {
                          sc=["Score"], win=None),
     "judo":         dict(t=M, name="Judo", lvl="Tipo Torneo", ev=["Categoria"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID IJF 1", "ID IJF 2"),
-                         sc=["Score"], win="Winner", ordine=("ID Univoco", r"\|(\d+)")),
+                         sc=["Score"], win="Winner"),
     "pentathlon":   dict(t=R, name="Modern Pentathlon", lvl="Livello", ev=[], ph=["Fase", "Gruppo"], a="Player",
                          i="ID UIPM", pos="Posizione", res="Totale"),
     "vela":         dict(t=R, name="Sailing", date=("Data fine", "Data inizio"), tour="Evento", lvl="Tipo Evento",
                          gen=None, ev=["Classe"], ph=[], a="Timoniere", a2="Prodiere", i="ID WS 1", i2="ID WS 2",
-                         pos="Posizione", res="Punti netti", extra="Barca"),
+                         pos="Posizione", res="Punti netti", extra="Barca", id_incerti=True),
     "shooting":     dict(t=R, name="Shooting", lvl="Livello", ev=["Disciplina"], ph=["Fase"], a="Nome",
                          i="ID ISSF", pos="Pos", res="Punteggio", extra="Membri"),
     "squash":       dict(t=M, name="Squash", lvl=None, ev=[], rd="Turno",
@@ -288,7 +288,7 @@ def _batterie(testo):
 
 class _Entita:
     def __init__(self):
-        self.idx, self.lista, self.nomi, self.noc, self.n = {}, [], [], [], []
+        self.idx, self.lista, self.nomi, self.noc, self.n, self.ids = {}, [], [], [], [], []
 
     def get(self, nome, noc, id_):
         nome, noc, id_ = (nome or "").strip(), (noc or "").strip(), (id_ or "").strip()
@@ -302,6 +302,7 @@ class _Entita:
             self.nomi.append(collections.Counter())
             self.noc.append(collections.Counter())
             self.n.append(0)
+            self.ids.append(ids)
         j = self.idx[k]
         if nome:
             self.nomi[j][nome] += 1
@@ -310,9 +311,93 @@ class _Entita:
         self.n[j] += 1
         return j
 
+    def unisci(self, manuali=(), id_incerti=False):
+        """Unisce gli atleti doppi (stessa persona scritta in modi diversi). Restituisce la mappa vecchio -> nuovo.
+        Regole: stesso nome (senza accenti, maiuscole, trattini e ordine nome/cognome) e
+        - nessuno dei due ha un ID ufficiale, oppure solo uno dei due ce l'ha  -> stessa persona;
+        - ID ufficiali diversi -> persone diverse (omonimi), salvo unione manuale (unioni.txt);
+        - le squadre (ID con più atleti, es. tiro con l'arco) si uniscono per nome."""
+        N = len(self.lista)
+        par = list(range(N))
+        def f(a):
+            while par[a] != a:
+                par[a] = par[par[a]]
+                a = par[a]
+            return a
+        def u(a, b):
+            a, b = f(a), f(b)
+            if a != b:
+                par[max(a, b)] = min(a, b)
+        chiave = lambda j: " ".join(sorted(_norm(self.nomi[j].most_common(1)[0][0] if self.nomi[j] else "").split())) + (
+            # ID poco affidabili (vela: cambiano da regata a regata): unisco per nome + nazione
+            "|" + (self.noc[j].most_common(1)[0][0] if self.noc[j] else "") if id_incerti else "")
+        gruppi = collections.defaultdict(list)
+        for j in range(N):
+            gruppi[chiave(j)].append(j)
+        for k, G in gruppi.items():
+            if not k or len(G) < 2:
+                continue
+            con_id = [] if id_incerti else [j for j in G if self.ids[j] and "," not in self.ids[j] and "/" not in self.ids[j]]
+            senza = [j for j in G if j not in con_id]
+            if not con_id:
+                for j in senza[1:]:
+                    u(senza[0], j)
+                continue
+            for j in senza:
+                noc = self.noc[j].most_common(1)[0][0] if self.noc[j] else ""
+                stesso = [c for c in con_id if noc and self.noc[c] and self.noc[c].most_common(1)[0][0] == noc]
+                if len(stesso) == 1:
+                    u(stesso[0], j)
+                elif len(con_id) == 1:
+                    u(con_id[0], j)
+        for a, b in manuali:   # unioni indicate a mano: tutti gli atleti con quei nomi
+            ka, kb = " ".join(sorted(a.split())), " ".join(sorted(b.split()))
+            tutti = [j for g, L in gruppi.items() if g.split("|")[0] in (ka, kb) for j in L]
+            for j in tutti[1:]:
+                u(tutti[0], j)
+        nuovo, mappa = {}, []
+        for j in range(N):
+            r = f(j)
+            if r not in nuovo:
+                nuovo[r] = len(nuovo)
+            mappa.append(nuovo[r])
+        nomi = [collections.Counter() for _ in nuovo]
+        nocs = [collections.Counter() for _ in nuovo]
+        nn = [0] * len(nuovo)
+        for j in range(N):
+            t = mappa[j]
+            nomi[t].update(self.nomi[j])
+            nocs[t].update(self.noc[j])
+            nn[t] += self.n[j]
+        self.nomi, self.noc, self.n = nomi, nocs, nn
+        return mappa
+
     def tabella(self):
-        return [[(c.most_common(1)[0][0] if c else ""), (d.most_common(1)[0][0] if d else ""), n]
+        def nome(c):
+            if not c:
+                return ""
+            # preferisco la grafia "COGNOME Nome" se c'è, altrimenti la più usata
+            stile = [(n, v) for v, n in c.items() if re.match(r"^[A-ZÀ-Ý'’ -]{2,} [A-ZÀ-Ý][a-zà-ÿ]", v)]
+            return max(stile)[1] if stile else c.most_common(1)[0][0]
+        return [[nome(c), (d.most_common(1)[0][0] if d else ""), n]
                 for c, d, n in zip(self.nomi, self.noc, self.n)]
+
+
+def _unioni_manuali():
+    """unioni.txt (facoltativo, nella cartella del repo): una riga per coppia di nomi da considerare la stessa persona,
+    nel formato   sport: Nome come appare = Altro nome   (es.  taekwondo: VALERIIA Skaprovska = SKAPROVSKA Valeriia)"""
+    out = collections.defaultdict(list)
+    try:
+        with open("unioni.txt", encoding="utf-8") as f:
+            for riga in f:
+                riga = riga.split("#")[0].strip()
+                m = re.match(r"^([a-z_]+)\s*:\s*(.+?)\s*=\s*(.+)$", riga)
+                if m:
+                    sp = "tennis" if m.group(1).startswith("tennis_") else m.group(1)
+                    out[sp].append((_norm(m.group(2)), _norm(m.group(3))))
+    except FileNotFoundError:
+        pass
+    return out
 
 
 def _elabora(sport, righe):
@@ -393,6 +478,17 @@ def _elabora(sport, righe):
         out.append(([r.get(c, "") for c in cols], x))
     if doppi:
         print(f"  Results: {sport}: {doppi} righe doppie in Notion ignorate")
+    prima = len(ent.lista)
+    mappa = ent.unisci(_unioni_manuali().get(sport, []), bool(s.get("id_incerti")))
+    for _, x in out:
+        if x[5] >= 0:
+            x[5] = mappa[x[5]]
+        if x[6] >= 0:
+            x[6] = mappa[x[6]]
+    for k_ in batt:
+        batt[k_] = [((mappa[a[0]] if a[0] >= 0 else a[0]),) + tuple(a[1:]) for a in batt[k_]]
+    if len(ent.nomi) < prima:
+        print(f"  Results: {sport}: {prima - len(ent.nomi)} atleti doppi uniti")
     # ordine: data più recente prima; nello stesso giorno e torneo dal turno più importante (finale) in giù
     if s["t"] == M:
         out.sort(key=lambda t: (t[1][0] or "", t[1][1], t[1][2], t[1][3], t[1][9]), reverse=True)
