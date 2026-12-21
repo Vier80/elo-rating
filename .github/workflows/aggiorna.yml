@@ -25,6 +25,9 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: python agente_elo.py
+      - name: ELO e classifiche per l'app Results
+        continue-on-error: true
+        run: node elo_export.js
       - name: Pubblica
         run: |
           git config user.name "agente-elo"
