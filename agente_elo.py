@@ -10,12 +10,6 @@ Uso:  python agente_elo.py           -> aggiornamento completo (serve NOTION_TOK
 import csv, datetime, html.parser, json, os, re, sys, time, urllib.request, urllib.error
 import collections, difflib, itertools, unicodedata
 
-try:   # app Results (risultati/): usa le stesse righe lette qui, nessuna lettura in più
-    import risultati
-except Exception as e:  # pragma: no cover
-    print(f"Modulo risultati.py non disponibile ({e}): l'app Results non verrà aggiornata.")
-    risultati = None
-
 try:
     from zoneinfo import ZoneInfo
     ROMA = ZoneInfo("Europe/Rome")
@@ -51,15 +45,10 @@ DB = {
     "triathlon":    "437f48c9aad98191bb62fca629b279f2",
     "trampoline":   "438f48c9aad98107a30ccaaee203293d",
     "road":         "439f48c9aad98121be00fe3f47541ac7",
+    "rowing":       "43df48c9aad98189b3cee5263fe4ab03",
     "tennis_atp":   "438f48c9aad981cf96f1fa74d55b3e9a",   # ATP e WTA insieme formano lo sport "tennis"
     "tennis_wta":   "438f48c9aad9810b8740dd498722b99a",
 }
-
-# Database "Athletes 2" (OlympicHUB): date di nascita per l'app Results
-DB_ATHLETES2 = "439f48c9aad98117b41ad14f9c07765a"
-
-# Database "Agente Boxing" (serve solo all'app Results; l'ELO del pugilato usa boxing_incontri.csv)
-DB_AGENTE_BOXING = "42af48c9aad981339f8ff04aa41068e3"
 
 # Pugilato: nessun agente risultati, si usano i database "Risultati A" e "Risultati B" di OlympicHUB
 DB_BOXING = ["2caf48c9aad980bd88e2f102b48ea20a", "2cbf48c9aad98045aaf2d209eaa8f250"]
@@ -252,6 +241,9 @@ def righe_incontri(sport, pages):
         elif sport == "track":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), "", g("Corridore"),
                  g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
+        elif sport == "rowing":
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), g("Equipaggio"), g("Barca"),
+                 g("NOC"), g("ID WR"), g("Piazzamento finale"), g("Stato"), g("Turno"), "", ""]
         elif sport == "road":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), g("Tappa"), g("Corridore"),
                  g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
@@ -767,6 +759,47 @@ def build_classifica(sport, rows):
     return _eventi(gare, sport)
 
 
+def build_rowing(rows):
+    """Canottaggio e beach sprint: una gara = torneo + specialità; conta il piazzamento finale dell'equipaggio
+    (una riga per equipaggio e per turno: si tiene il piazzamento finale e la data dell'ultimo turno).
+    Singolo e Solo: l'atleta. Doppi e due senza: la coppia (nomi dei due). Quattro e otto: la nazione.
+    Campi: 0 data, 1 torneo, 2 livello, 3 sesso, 4 specialità, 5 equipaggio, 6 barca, 7 noc, 8 id, 9 piazz., 10 stato"""
+    crew = {}
+    for f in rows:
+        st = f[10].strip().upper()
+        if not f[0] or not f[4] or st in ("DNS", "EXC"):
+            continue
+        cod = re.search(r"\(([^)]+)\)", f[4])
+        cod = cod.group(1) if cod else f[4]
+        noc = f[7].strip()
+        if re.search(r"[48]", cod):                       # quattro e otto: la nazione (seconda barca a parte)
+            b = f[6].strip() or noc
+            n2 = re.sub(r"^[A-Z]{3}", "", b)
+            k, nome = "T:" + noc + ("" if n2 in ("", "1") else n2), noc if n2 in ("", "1") else f"{noc} {n2}"
+        elif re.search(r"2", cod):                        # doppio, due senza, doppio misto: la coppia
+            ids = sorted(x.strip() for x in f[8].split(",") if x.strip())
+            cogn = [" ".join(w for w in a.split() if w.isupper() and len(w) > 1) or a.strip() for a in f[5].split("/")]
+            k, nome = ("P:" + "/".join(ids)) if ids else "nm:" + _tok_nome(f[5]), " / ".join(cogn)
+        else:                                             # singolo e solo
+            k, nome = (f[8].strip() or "nm:" + noc + ":" + _tok_nome(f[5])), f[5].strip()
+        try:
+            pf = int(float(f[9])) if f[9] not in ("", None) else None
+        except ValueError:
+            pf = None
+        ev = (f[1].strip(), f[4].strip())
+        c = crew.setdefault(ev, {}).setdefault(k, {"dt": f[0][:10], "pf": None, "nome": nome, "noc": noc, "lvl": f[2].strip()})
+        c["dt"] = max(c["dt"], f[0][:10])
+        if pf is not None and (c["pf"] is None or pf < c["pf"]):
+            c["pf"] = pf
+    gare = collections.defaultdict(dict)
+    for (torneo, spec), C in crew.items():
+        dt = max(c["dt"] for c in C.values())
+        lvl = next(iter(C.values()))["lvl"]
+        for k, c in C.items():
+            gare[(dt, spec, torneo, lvl, "")][k] = (c["pf"], c["nome"], c["noc"])
+    return _eventi(gare, "rowing")
+
+
 # categorie IWF attualmente in uso (dai Mondiali 2026): le vecchie sono ricondotte alla più vicina
 WL_CAT = {"Men": [60, 65, 70, 75, 85, 95, 110], "Women": [49, 53, 57, 61, 69, 77, 86]}
 
@@ -1176,11 +1209,6 @@ def main():
     for sport, db in DB.items():
         pages = notion_query(db)
         print(f"  {sport}: {len(pages)} righe lette")
-        if risultati:
-            try:
-                risultati.aggiungi(sport, pages)
-            except Exception as e:
-                print(f"  Results: errore nella raccolta di {sport}: {e}")
         rows = righe_incontri(sport, pages)
         if sport.startswith("tennis_"):   # ATP e WTA: si calcolano insieme più sotto
             tennis += rows
@@ -1195,6 +1223,7 @@ def main():
                                 else build_canoe(rows) if sport == "canoe"
                                 else build_weightlifting(rows) if sport == "weightlifting"
                                 else build_classifica(sport, rows) if sport in ("mtb", "road", "track", "triathlon", "trampoline")
+                                else build_rowing(rows) if sport == "rowing"
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")
@@ -1209,22 +1238,6 @@ def main():
         out["sports"]["boxing"] = build_boxing(righe_boxing())
     if tennis:   # tennis dagli agenti ATP e WTA (Tennis Abstract non si usa più)
         out["sports"]["tennis"] = build_incontri("tennis", tennis)
-    if risultati:
-        try:
-            print("App Results…")
-            risultati.aggiungi("boxing", notion_query(DB_AGENTE_BOXING))
-            try:   # date di nascita dal db "Athletes 2" (serve la connessione "Agente ELO" collegata a quel db)
-                n = risultati.nascite(notion_query(DB_ATHLETES2, {"property": "DOB", "date": {"is_not_empty": True}}))
-                print(f"  Results: {n} date di nascita da Athletes 2")
-            except BaseException as e:
-                print(f"  Results: date di nascita non lette ({str(e)[:120]}). "
-                      "Collega la connessione 'Agente ELO' al database 'Athletes 2' (… > Connessioni).")
-            if PROVA:
-                print("  Results (prova): file non scritti.")
-            else:
-                print("  Results aggiornata: " + risultati.scrivi(out["generated"]))
-        except BaseException as e:   # l'app ELO va aggiornata comunque
-            print(f"  Results: ERRORE ({e}); l'app ELO viene aggiornata lo stesso.")
     if PROVA:
         print("Modalità prova: index.html NON modificato.")
         return
