@@ -36,7 +36,8 @@ SPORT = {
                          pos="Posizione", st="Stato"),
     "boxing":       dict(t=M, name="Boxing", lvl="Livello", ev=["Categoria"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=(None, None),
-                         sc=["Decisione", "Score", "Round"], win="P1"),
+                         sc=["Decisione", "Score", "Round"], win="P1",
+                         lato=("Angolo vincitore", "Blu")),      # angolo rosso = scritto per primo nel tabellone
     "canoe":        dict(t=R, name="Canoe Slalom", lvl="Livello", ev=["Specialità"], ph=["Turno"], a="Atleta",
                          i="ID ICF", pos="Piazzamento finale", st="Stato"),
     "climbing":     dict(t=R, name="Sport Climbing", lvl="Livello", ev=["Disciplina"], ph=["Turno"], a="Player",
@@ -71,7 +72,8 @@ SPORT = {
                          sc=["Score"], win="P1"),
     "taekwondo":    dict(t=M, name="Taekwondo", lvl="Livello", ev=["Categoria"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=(None, None),
-                         sc=["Decisione", "Score"], win="P1"),
+                         sc=["Decisione", "Score"], win="P1",
+                         lato=("Lato vincitore", "Destra")),     # sito WT: a sinistra chi sta più in alto nel tabellone
     "tennis":       dict(t=M, name="Tennis", lvl="Livello", gen="Tour", ev=["Superficie"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"),
                          i=(("ID ATP 1", "ID TML 1"), ("ID ATP 2", "ID TML 2")),
@@ -437,6 +439,26 @@ class _Entita:
         return out
 
 
+def _piazzamenti_surf(out):
+    """Surf: piazzamento finale di ogni surfista in ogni gara (x[11]).
+    Chi arriva all'ultimo turno prende la posizione nella heat finale; gli altri sono a pari merito
+    dopo tutti quelli che sono andati più avanti (es. eliminati nei quarti = 5°, negli ottavi = 9°)."""
+    gare = collections.defaultdict(lambda: collections.defaultdict(list))
+    for _, x in out:
+        if x[5] >= 0 and x[13] is not None:
+            gare[(x[1], x[2], x[3])][x[5]].append(x)
+    for g in gare.values():
+        fino = {a: max(x[13] for x in L) for a, L in g.items()}
+        ultimo = max(fino.values())
+        for a, L in g.items():
+            if fino[a] == ultimo:
+                pos = min((x[7] for x in L if x[13] == ultimo and x[7] is not None), default=None)
+            else:
+                pos = 1 + sum(1 for b in fino.values() if b > fino[a])
+            for x in L:
+                x[11] = pos
+
+
 def _unioni_manuali():
     """unioni.txt (facoltativo, nella cartella del repo): una riga per coppia di nomi da considerare la stessa persona,
     nel formato   sport: Nome come appare = Altro nome   (es.  taekwondo: VALERIIA Skaprovska = SKAPROVSKA Valeriia)"""
@@ -496,11 +518,11 @@ def _elabora(sport, righe):
             turno = _g(r, s.get("rd"))
             chiave = (data, t_idx[tk], gen, ev, turno, e1, e2, score)
             # numero ufficiale dell'incontro (es. IJF in "ID Univoco"): serve a disegnare il tabellone nell'ordine originale
-            num = None
-            if s.get("ordine"):
-                m_ = re.search(s["ordine"][1], _g(r, s["ordine"][0]))
-                num = int(m_.group(1)) if m_ else None
-            x = [data, t_idx[tk], gen, ev, turno, e1, e2, vinc, score, rango_turno(turno), num]
+            # x[10] = 1 se nel tabellone originale Player 2 sta sopra (es. taekwondo: vincitore a destra)
+            capov = None
+            if s.get("lato"):
+                capov = 1 if _g(r, s["lato"][0]).lower() == s["lato"][1].lower() else None
+            x = [data, t_idx[tk], gen, ev, turno, e1, e2, vinc, score, rango_turno(turno), capov]
         else:
             n = _g(r, s.get("n", "NOC"))
             e1 = ent.get(_g(r, s["a"]), n, _g(r, s.get("i")))
@@ -543,6 +565,8 @@ def _elabora(sport, righe):
         batt[k_] = [((mappa[a[0]] if a[0] >= 0 else a[0]),) + tuple(a[1:]) for a in batt[k_]]
     if len(ent.nomi) < prima:
         print(f"  Results: {sport}: {prima - len(ent.nomi)} atleti doppi uniti")
+    if sport == "surfing":
+        _piazzamenti_surf(out)
     # ordine: data più recente prima; nello stesso giorno e torneo dal turno più importante (finale) in giù
     if s["t"] == M:
         out.sort(key=lambda t: (t[1][0] or "", t[1][1], t[1][2], t[1][3], t[1][9]), reverse=True)
