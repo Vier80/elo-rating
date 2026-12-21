@@ -38,6 +38,7 @@ body[data-sport=boxing]{--sp:light-dark(#3b4252,#aab4c8);--spl:light-dark(#eceff
 body[data-sport=shooting]{--sp:light-dark(#8a6d1f,#e0c46c);--spl:light-dark(#f6f0dd,#332a10)}
 body[data-sport=vela]{--sp:light-dark(#0b6fa8,#6cc4f0);--spl:light-dark(#e3f1fa,#10283a)}
 body[data-sport=wrestling]{--sp:light-dark(#3f7d2c,#8fd174);--spl:light-dark(#e9f4e4,#1d3316)}
+body[data-sport=rowing]{--sp:light-dark(#1d4ed8,#8fb0ff);--spl:light-dark(#e3eafc,#16224a)}
 
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -329,7 +330,7 @@ async function loadSport(k){
   const r=await fetch(`data/${k}.json`,{cache:"no-cache"});if(!r.ok)throw new Error(k+".json "+r.status);
   const D=await r.json();
   D.byA=D.athletes.map(()=>[]);
-  D.x.forEach((x,i)=>{if(x[5]>=0)D.byA[x[5]].push(i);if(x[6]>=0)D.byA[x[6]].push(i)});
+  D.x.forEach((x,i)=>{if(x[5]>=0)D.byA[x[5]].push(i);if(x[6]>=0)D.byA[x[6]].push(i);(x[14]||[]).forEach(e=>{if(e>=0)D.byA[e].push(i)})});
   D.tLast=D.tournaments.map(()=>"");D.x.forEach(x=>{if(x[0]>D.tLast[x[1]])D.tLast[x[1]]=x[0]});
   D.an=D.athletes.map(a=>norm(a[0]));
   D.rowText=null;
@@ -451,7 +452,7 @@ function viewList(D,q){
   <p class="note">Click a row to see every column stored in Notion · click a name for the athlete page.</p>`;
   const sel=()=>{
     const qn=norm(st.q),words=qn?qn.split(" "):[];
-    if(words.length&&!D.rowText)D.rowText=D.rows.map((r,i)=>{const x=D.x[i];return norm(r.join(" ")+" "+tName(D,x[1])+" "+(x[5]>=0?D.athletes[x[5]][0]:"")+" "+(x[6]>=0?D.athletes[x[6]][0]:""))});
+    if(words.length&&!D.rowText)D.rowText=D.rows.map((r,i)=>{const x=D.x[i];return norm(r.join(" ")+" "+tName(D,x[1])+" "+(x[5]>=0?D.athletes[x[5]][0]:"")+" "+(x[6]>=0?D.athletes[x[6]][0]:"")+" "+(x[14]||[]).map(e=>D.athletes[e][0]).join(" "))});
     const out=[];
     for(let i=0;i<D.x.length;i++){const x=D.x[i];
       if(st.gen&&x[2]!==st.gen)continue;if(st.ev&&x[3]!==st.ev)continue;if(st.t!==""&&x[1]!==+st.t)continue;
@@ -485,7 +486,7 @@ function rowHTML(D,i){
     const sc=x[7]===2?flipScore(x[8]):x[8];
     return `<tr data-i="${i}">${tc}<td class="${x[7]?"wn":""}">${athLink(D,a)}</td><td class="sc">${esc(sc)||(x[7]?"":"–")}</td><td class="${x[7]?"ls":""}">${athLink(D,b)}</td></tr>`}
   const p=x[7],cls=p===1?"med1":p===2?"med2":p===3?"med3":"";
-  return `<tr data-i="${i}">${tc}<td class="pos ${cls}">${esc(x[8]||x[10])}</td><td>${athLink(D,x[5])}${x[6]>=0?"<br>"+athLink(D,x[6]):""}${x[12]?`<br><small class="ls">${esc(x[12])}</small>`:""}</td><td>${esc(x[9])}${x[10]&&x[8]?` <small class="ls">${esc(x[10])}</small>`:""}</td></tr>`}
+  return `<tr data-i="${i}">${tc}<td class="pos ${cls}">${esc(x[8]||x[10])}</td><td>${athLink(D,x[5])}${x[6]>=0?"<br>"+athLink(D,x[6]):""}${(x[14]||[]).map(e=>"<br>"+athLink(D,e)).join("")}${x[12]?`<br><small class="ls">${esc(x[12])}</small>`:""}</td><td>${esc(x[9])}${x[10]&&x[8]?` <small class="ls">${esc(x[10])}</small>`:""}</td></tr>`}
 function flipScore(s){ // il vincitore è Player 2: mostro il punteggio dal suo lato quando è una semplice serie di coppie
   if(!s)return s;if(!/^[\s\d\-–:,()\/]+$/.test(s))return s;
   return s.replace(/(\d+)\s*([-–:])\s*(\d+)/g,(m,a,c,b)=>b+c+a)}
@@ -494,7 +495,7 @@ function detail(D,i){
   const x=D.x[i];
   $("dlgt").textContent=`${D.name} · ${fmtD(x[0])}`;
   const rows=D.cols.map((c,j)=>[c,D.rows[i][j]]).filter(r=>r[1]!=="");
-  const links=[x[5],x[6]].filter(e=>e>=0).map(e=>`<a class="btn" href="#${D.key}/a/${e}" onclick="dlg.close()">${esc(D.athletes[e][0])}</a>`).join(" ");
+  const links=[x[5],x[6],...(x[14]||[])].filter(e=>e>=0).map(e=>`<a class="btn" href="#${D.key}/a/${e}" onclick="dlg.close()">${esc(D.athletes[e][0])}</a>`).join(" ");
   const h2h=D.kind==="m"&&x[5]>=0&&x[6]>=0?` <a class="btn p" href="#${D.key}/h/${x[5]}/${x[6]}" onclick="dlg.close()">Head-to-head</a>`:"";
   const drw=D.kind==="m"?` <a class="btn" href="#${dHash(D.key,x[1],x[2],x[3])}" onclick="dlg.close()">🏆 Draw</a>`:"";
   $("dlgb").innerHTML=`<table class="kv"><tbody>${rows.map(([c,v])=>`<tr><th>${esc(c)}</th><td>${/^https?:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</td></tr>`).join("")}</tbody></table><p style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0">${links}${h2h}${drw}</p>`;
@@ -571,7 +572,7 @@ function viewAthlete(D,e){
       const hd=D.heats&&D.heats.some(h=>h[1]===g.t&&h[2]===g.gen&&h[3]===g.ev)?` · <a class="nm" href="#${dHash(D.key,g.t,g.gen,g.ev)}">Draw</a>`:"";
       return `<ul class="ml"><li class="rk" data-i="${g.rows[0]}"><span class="pl ${cls}">${g.fin??esc(D.x[g.rows[0]][10]||"–")}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([g.ev,g.gen,g.ph].filter(Boolean).join(" · "))}</small>${det}</span><small>${fmtD(g.d)}${hd}</small></li></ul>`}).join("");
     // compagni / avversari più frequenti nelle stesse gare
-    const mates=new Map();rows.forEach(i=>{const x=D.x[i],o=x[5]===e?x[6]:x[5];if(o>=0)mates.set(o,(mates.get(o)||0)+1)});
+    const mates=new Map();rows.forEach(i=>{const x=D.x[i];[x[5],x[6],...(x[14]||[])].forEach(o=>{if(o>=0&&o!==e)mates.set(o,(mates.get(o)||0)+1)})});
     side=(mates.size?`<div class="box"><h3>Partners</h3><table class="opp"><tbody>${[...mates.entries()].sort((p,q)=>q[1]-p[1]).slice(0,6).map(([o,n])=>`<tr><td>${athLink(D,o)}</td><td style="text-align:right">${n}</td></tr>`).join("")}</tbody></table></div>`:"")+
       `<div class="box"><h3>Head-to-head</h3><p class="note" style="margin:0 0 8px">Compare final placements in the competitions where both took part.</p><a class="btn p" href="#${D.key}/h/${e}/">Choose an opponent</a></div>`;
   }
@@ -661,7 +662,7 @@ function viewDraw(D0,t,gen,ev){
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn p" id="pdf1">⬇ PDF – this draw</button>${m.evs.length>1?`<button class="btn" id="pdfall">⬇ PDF – all ${m.evs.length} draws of this tournament</button>`:""}</div>
   </div>
   <div class="tcard drawc"><div class="scroll">${sheetHTML(m,sheetLayout(m,0))}</div></div>
-  <p class="note">${nf(m.rows.length)} ${D.heatOf?"heats":"matches"} · ${D.heatOf?(D.key==="climbing"?"rebuilt from the heats stored in the “Dettaglio” column of Notion.":"rebuilt from the man-on-man heats (2 surfers): heats with 3–4 surfers are not part of the draw."):"the draw is rebuilt from the matches stored in Notion: rounds that are missing in the database (e.g. judo early rounds) are not shown."} Click a match for every column.</p>`;
+  <p class="note">${nf(m.rows.length)} ${D.heatOf?"heats":"matches"} · ${D.heatOf?(D.key==="climbing"?"rebuilt from the heats stored in the “Dettaglio” column of Notion.":(D.key==="rowing"?"rebuilt from the beach sprint races between 2 crews; races with more boats are not part of the draw.":"rebuilt from the man-on-man heats (2 surfers): heats with 3–4 surfers are not part of the draw.")):"the draw is rebuilt from the matches stored in Notion: rounds that are missing in the database (e.g. judo early rounds) are not shown."} Click a match for every column.</p>`;
   $("dt").onchange=e=>go(dHash(k,+e.target.value,m.gen,m.ev));
   $("dev").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const [g,v]=b.dataset.e.split("|");go(dHash(k,t,g,v))};
   $("pdf1").onclick=()=>printDraws([m]);
