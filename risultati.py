@@ -94,6 +94,7 @@ TRADUZIONI_EV = {"Fioretto": "Foil", "Spada": "Épée", "Sciabola": "Sabre", "In
                  "Squadre": "Team", "Cemento": "Hard", "Terra battuta": "Clay", "Erba": "Grass"}
 
 _raccolta = collections.defaultdict(list)   # sport -> lista di righe {colonna: valore}
+_nascite = {"id": {}, "nome_noc": {}, "nome": {}}   # date di nascita dal db Notion "Athletes 2"
 _ordine_col = collections.defaultdict(list)  # sport -> colonne nell'ordine in cui compaiono
 
 
@@ -134,6 +135,52 @@ def _testo(p):
         if isinstance(x, float) and x.is_integer():
             x = int(x)
         return "" if x is None else str(x)
+    return ""
+
+
+def nascite(pages):
+    """Date di nascita dal db "Athletes 2" (solo le righe con DOB). Indici per ID ufficiale, per nome+NOC e per nome."""
+    doppi = set()
+    for pg in pages:
+        pr = pg.get("properties") or {}
+        dob = ""
+        for nome, p in pr.items():
+            if p.get("type") == "date" and nome.strip().upper() == "DOB":
+                dob = (_testo(p) or "")[:10]
+        if not dob:
+            continue
+        nome = next((_testo(p) for p in pr.values() if p.get("type") == "title"), "")
+        noc = re.sub(r"[^A-Z]", "", next((_testo(p) for n, p in pr.items() if n.strip().upper() == "NOC"), "").upper())[-3:]
+        for n, p in pr.items():
+            if n.upper().startswith("ID ") and p.get("type") in ("rich_text", "title", "number"):
+                for v in re.split(r"[,/;\s]+", _testo(p)):
+                    if v:
+                        _nascite["id"][v] = dob
+        k = " ".join(sorted(_norm(nome).split()))
+        if not k:
+            continue
+        _nascite["nome_noc"][k + "|" + noc] = dob
+        if k in _nascite["nome"] and _nascite["nome"][k] != dob:
+            doppi.add(k)
+        _nascite["nome"][k] = dob
+    for k in doppi:            # stesso nome con date diverse: per nome solo non lo uso
+        _nascite["nome"].pop(k, None)
+    return len(_nascite["nome_noc"])
+
+
+def _data_nascita(ids_set, nomi, noc):
+    for i in ids_set:
+        for v in re.split(r"[/,]", i or ""):
+            if v and v in _nascite["id"]:
+                return _nascite["id"][v]
+    for n in nomi:
+        k = " ".join(sorted(_norm(n).split()))
+        if k + "|" + noc in _nascite["nome_noc"]:
+            return _nascite["nome_noc"][k + "|" + noc]
+    for n in nomi:
+        k = " ".join(sorted(_norm(n).split()))
+        if k in _nascite["nome"]:
+            return _nascite["nome"][k]
     return ""
 
 
@@ -364,12 +411,15 @@ class _Entita:
         nomi = [collections.Counter() for _ in nuovo]
         nocs = [collections.Counter() for _ in nuovo]
         nn = [0] * len(nuovo)
+        idsn = [set() for _ in nuovo]
         for j in range(N):
             t = mappa[j]
             nomi[t].update(self.nomi[j])
             nocs[t].update(self.noc[j])
             nn[t] += self.n[j]
-        self.nomi, self.noc, self.n = nomi, nocs, nn
+            if self.ids[j]:
+                idsn[t].add(self.ids[j])
+        self.nomi, self.noc, self.n, self.idsn = nomi, nocs, nn, idsn
         return mappa
 
     def tabella(self):
@@ -379,8 +429,12 @@ class _Entita:
             # preferisco la grafia "COGNOME Nome" se c'è, altrimenti la più usata
             stile = [(n, v) for v, n in c.items() if re.match(r"^[A-ZÀ-Ý'’ -]{2,} [A-ZÀ-Ý][a-zà-ÿ]", v)]
             return max(stile)[1] if stile else c.most_common(1)[0][0]
-        return [[nome(c), (d.most_common(1)[0][0] if d else ""), n]
-                for c, d, n in zip(self.nomi, self.noc, self.n)]
+        idsn = getattr(self, "idsn", [{i} if i else set() for i in self.ids])
+        out = []
+        for c, d, n, ii in zip(self.nomi, self.noc, self.n, idsn):
+            noc = d.most_common(1)[0][0] if d else ""
+            out.append([nome(c), noc, n, _data_nascita(ii, list(c), noc)])   # 4° campo: data di nascita
+        return out
 
 
 def _unioni_manuali():
@@ -520,6 +574,52 @@ def _elabora(sport, righe):
     }
 
 
+_SCHEDE = {}   # sport -> dati elaborati (per gli atleti casuali)
+
+
+def _casuali(generato, quanti=3):
+    """3 atleti scelti a caso ogni giorno (sempre gli stessi per tutta la giornata), con un riassunto della loro attività."""
+    import random
+    pool = [(sp, j) for sp, d in _SCHEDE.items() for j, a in enumerate(d["athletes"]) if a[2] >= 8 and a[0] and "," not in a[0]]
+    if not pool:
+        return []
+    rnd = random.Random((generato or "")[:10])
+    scelti, sport_usati = [], set()
+    for sp, j in rnd.sample(pool, min(len(pool), 40)):
+        if sp in sport_usati:           # tre sport diversi
+            continue
+        sport_usati.add(sp)
+        scelti.append((sp, j))
+        if len(scelti) == quanti:
+            break
+    out = []
+    for sp, j in scelti:
+        d = _SCHEDE[sp]
+        righe = [x for x in d["x"] if x[5] == j or x[6] == j]
+        evl = lambda x: x[3] if x[2] and x[2].lower().rstrip("s'") in x[3].lower() else " ".join(v for v in (x[2], x[3]) if v)
+        ev = collections.Counter(evl(x) for x in righe).most_common(1)
+        ultimo = max(righe, key=lambda x: x[0] or "")
+        r = {"sport": sp, "a": j, "name": d["athletes"][j][0], "noc": d["athletes"][j][1], "dob": d["athletes"][j][3],
+             "event": ev[0][0] if ev else "", "results": len(righe),
+             "last": [ultimo[0], d["tournaments"][ultimo[1]][0]]}
+        if d["kind"] == M:
+            w = sum(1 for x in righe if (x[7] == 1 and x[5] == j) or (x[7] == 2 and x[6] == j))
+            l = sum(1 for x in righe if x[7] and not ((x[7] == 1 and x[5] == j) or (x[7] == 2 and x[6] == j)))
+            fin = sum(1 for x in righe if x[9] == 9 and ((x[7] == 1 and x[5] == j) or (x[7] == 2 and x[6] == j)))
+            r.update(w=w, l=l, titles=fin)
+        else:
+            gare = {}
+            for x in righe:
+                k = (x[1], x[2], x[3]) + ((x[4],) if d["garaFase"] else ())
+                p = x[11] if x[11] is not None else x[7]
+                if p is not None:
+                    gare[k] = min(gare.get(k, 999), p)
+            r.update(starts=len(gare), wins=sum(1 for v in gare.values() if v == 1),
+                     podiums=sum(1 for v in gare.values() if v <= 3), best=min(gare.values()) if gare else None)
+        out.append(r)
+    return out
+
+
 def scrivi(generato):
     """Scrive tutti i file JSON dell'app Results. Restituisce un breve riepilogo."""
     os.makedirs(CARTELLA, exist_ok=True)
@@ -535,6 +635,7 @@ def scrivi(generato):
             print(f"  Results: ERRORE su {sport}: {e}")
             continue
         d["generated"] = generato
+        _SCHEDE[sport] = d
         with open(os.path.join(CARTELLA, f"{sport}.json"), "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
         righe_tot += len(d["rows"])
@@ -567,11 +668,12 @@ def scrivi(generato):
                                A[x[5]][0], A[x[5]][1], x[5], "", "", -1, x[8] or x[10], -1])
             if len(visti) >= 2:
                 break
-        for j, (nome, noc, n) in enumerate(d["athletes"]):
-            indice["athletes"].append([nome, noc, sport, j, n])
+        for j, at in enumerate(d["athletes"]):
+            indice["athletes"].append([at[0], at[1], sport, j, at[2]])
         print(f"  Results: {sport}: {len(d['rows'])} righe, {len(d['athletes'])} atleti")
     ultimi.sort(key=lambda u: u[0], reverse=True)
     indice["latest"] = ultimi[:8]
+    indice["random"] = _casuali(generato)
     with open(os.path.join(CARTELLA, "indice.json"), "w", encoding="utf-8") as f:
         json.dump(indice, f, ensure_ascii=False, separators=(",", ":"))
     return f"{len(indice['sports'])} sport, {righe_tot} righe"

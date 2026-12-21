@@ -55,6 +55,9 @@ DB = {
     "tennis_wta":   "438f48c9aad9810b8740dd498722b99a",
 }
 
+# Database "Athletes 2" (OlympicHUB): date di nascita per l'app Results
+DB_ATHLETES2 = "439f48c9aad98117b41ad14f9c07765a"
+
 # Database "Agente Boxing" (serve solo all'app Results; l'ELO del pugilato usa boxing_incontri.csv)
 DB_AGENTE_BOXING = "42af48c9aad981339f8ff04aa41068e3"
 
@@ -1210,6 +1213,12 @@ def main():
         try:
             print("App Results…")
             risultati.aggiungi("boxing", notion_query(DB_AGENTE_BOXING))
+            try:   # date di nascita dal db "Athletes 2" (serve la connessione "Agente ELO" collegata a quel db)
+                n = risultati.nascite(notion_query(DB_ATHLETES2, {"property": "DOB", "date": {"is_not_empty": True}}))
+                print(f"  Results: {n} date di nascita da Athletes 2")
+            except BaseException as e:
+                print(f"  Results: date di nascita non lette ({str(e)[:120]}). "
+                      "Collega la connessione 'Agente ELO' al database 'Athletes 2' (… > Connessioni).")
             if PROVA:
                 print("  Results (prova): file non scritti.")
             else:
