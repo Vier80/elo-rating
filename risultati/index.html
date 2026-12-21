@@ -691,10 +691,10 @@ function layTree(D,roots,base){
   const blank=(c,n)=>{if(B==null||c<=B){rows.push({e:-1,blank:true,n});return}blank(c-1,n);blank(c-1,n)};
   const side=(e,kid,n)=>{
     if(kid){
-      if(B!=null&&kid.c<B){                       // preliminare: i due atleti in due righe vicine, con una piccola forcella
-        kid.par=n;kid.compact=true;const x=D.x[kid.i],w=winnerOf(D,kid.i),r=rows.length;
-        rows.push({e:x[5],pre:1,i:kid.i,lose:w>=0&&w!==x[5],n},{e:x[6],pre:2,i:kid.i,lose:w>=0&&w!==x[6],n});pre.add(r+.5);return r+.5}
       kid.par=n;lay(kid);return kid.yo}
+    if(B>0&&n.c===B){                             // bye nel turno preliminare: il nome si riscrive nella colonna del turno dopo
+      const v={virtual:true,pass:true,e,c:B-1,kids:[],par:n};nodes.push(v);rows.push({e,n:v});const y=rows.length-1;
+      v.inp=[{y,entry:true}];v.yo=y;return y}
     if(B!=null&&n.c>B){                           // bye: nodo virtuale fino al turno base
       const v={virtual:true,e,c:n.c-1,kids:[],par:n};nodes.push(v);
       const ya=side(e,null,v),r0=rows.length;blank(v.c,v);const yb=(r0+rows.length-1)/2;
@@ -744,13 +744,13 @@ function sheetHTML(m,L,SR0){
   const nm=e=>e>=0?`${shortNm(D.athletes[e][0])}${D.athletes[e][1]?" ("+D.athletes[e][1]+")":""}`:"—";
   let lw=0;[...L.nodes,...(L.R?L.R.nodes:[])].forEach(n=>{const es=n.virtual?[n.e]:[D.x[n.i][5],D.x[n.i][6]];es.forEach(e=>{lw=Math.max(lw,textW(nm(e),F3))})});
   const CW=Math.round(Math.min(230,Math.max(118,lw*1.08+22)));
-  const FG=26,base=L.base||0;   // tratto corto tra l'elenco e il primo turno
-  const X=c=>PL+EW+FG+(c-base)*CW,yc=r=>STOP+r*SR+SR/2,BX=PL+EW-4;
+  const FG=26;   // tratto corto tra l'elenco e il primo turno
+  const X=c=>PL+EW+FG+c*CW,yc=r=>STOP+r*SR+SR/2,BX=PL+EW-4;
   const nR=L.rows.length,mainH=STOP+nR*SR,W=X(L.ncol-1)+CW+12;
   let h="",svg="";
   // titoli: il turno base (con l'eventuale preliminare) sopra i nomi, poi ogni turno sopra i suoi partecipanti, "Winner" sopra il campione
-  h+=`<div class="sh" style="left:${PL}px;width:${EW-4}px">${esc(base?L.cname[0]+" · "+L.cname[1]:L.cname[0])}</div>`;
-  for(let c=base+1;c<L.ncol;c++)h+=`<div class="sh" style="left:${X(c-1)+4}px;width:${CW-8}px">${esc(L.cname[c])}</div>`;
+  h+=`<div class="sh" style="left:${PL}px;width:${EW-4}px">${esc(L.cname[0])}</div>`;
+  for(let c=1;c<L.ncol;c++)h+=`<div class="sh" style="left:${X(c-1)+4}px;width:${CW-8}px">${esc(L.cname[c])}</div>`;
   h+=`<div class="sh" style="left:${X(L.ncol-1)+4}px;width:${CW-8}px">Winner</div>`;
   // pool (solo judo) ed elenco atleti
   const POOLC=["#f9b4c1","#a9c6f3","#f8c39f","#a8dcc0"];
@@ -762,16 +762,13 @@ function sheetHTML(m,L,SR0){
     h+=`<div class="sbox" style="left:${PL}px;width:${EW-4}px;top:${STOP+a*SR+1}px;height:${(b-a)*SR-2}px"></div>`});
   const ent=(e,cls,top,hh)=>{const a=D.athletes[e]||["—",""];return `<div class="sent${cls}${a[1]==="ITA"?" ita":""}" style="left:${PL+2}px;width:${EW-8}px;top:${top}px;height:${hh}px">${flag(a[1])}<a class="nm" href="#${k}/a/${e}">${esc(a[0])}</a><span class="c">${esc(a[1])}</span></div>`};
   L.rows.forEach((r,j)=>{if(!r||r.blank)return;
-    if(r.e>=0)h+=ent(r.e,r.lose?" l":"",STOP+j*SR+(SR-22)/2,22);
-    if(r.pre===1){ // preliminare: piccola forcella tra le due righe, poi la linea verso il primo turno
-      const xp=BX+9,y1=yc(j),y2=yc(j+1);svg+=`<path d="M${BX} ${y1}H${xp}M${BX} ${y2}H${xp}M${xp} ${y1}V${y2}"/>`;
-      h+=`<div class="sjx" data-i="${r.i}" style="left:${BX}px;top:${y1}px;height:${y2-y1}px" title="${esc(D.x[r.i][4]+": "+(D.x[r.i][8]||""))}"></div>`}});
+    if(r.e>=0)h+=ent(r.e,"",STOP+j*SR+(SR-22)/2,22)});
   // linee e vincitori
   const draw=(T,yoff,entryX,labels)=>{
     const ycc=r=>yc(r)+yoff;
     T.nodes.forEach(n=>{if(n.compact)return;const xn=X(n.c);
       n.inp.forEach((p,j)=>{if(p.blank)return;
-        const x0=p.kid?X(p.kid.c):(T===L&&L.pre&&L.pre.has(p.y)?BX+9:entryX);svg+=`<path d="M${x0} ${ycc(p.y)}H${xn}"/>`;
+        const x0=p.kid?X(p.kid.c):entryX;svg+=`<path d="M${x0} ${ycc(p.y)}H${xn}"/>`;
         if(!p.kid&&labels&&!n.virtual){const e=j===0?D.x[n.i][5]:D.x[n.i][6];h+=`<div class="swl" style="left:${x0+2}px;top:${ycc(p.y)-15}px;width:${xn-x0-12}px;text-align:left">${esc(nm(e))}</div>`}});
       const live=n.inp.filter(p=>!p.blank);
       svg+=`<path d="M${xn} ${ycc(live.length>1?n.inp[0].y:live[0].y)}V${ycc(live.length>1?n.inp[1].y:n.yo)}"/>`;
