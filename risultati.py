@@ -59,6 +59,10 @@ SPORT = {
                          a="Ginnasta", i="ID FIG", pos="Posizione", res=("Finale punti", "Qualificazione punti"),
                          crew=dict(a="Componenti", i="ID FIG componenti"),   # squadre: una scheda per ginnasta
                          fascia="Fascia"),                            # le gare Junior restano separate
+    "rhythmic":     dict(t=R, name="Rhythmic Gymnastics", lvl="Livello", ev=["Specialità"], ph=["Fase raggiunta"],
+                         a="Ginnasta", i="ID FIG", pos="Posizione", res=("Finale punti", "Qualificazione punti"),
+                         crew=dict(a="Componenti", i="ID FIG componenti"),   # gruppi: una scheda per ginnasta
+                         fascia="Fascia"),
     "scherma":      dict(t=M, name="Fencing", lvl="Livello", ev=["Arma", "Gara"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID FIE 1", "ID FIE 2"),
                          sc=["Score"], win=None),

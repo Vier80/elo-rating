@@ -69,6 +69,11 @@ DB_ATHLETES2 = "439f48c9aad98117b41ad14f9c07765a"
 # Results: database "Agente Boxing" (l'ELO del pugilato usa boxing_incontri.csv)
 DB_AGENTE_BOXING = "42af48c9aad981339f8ff04aa41068e3"
 
+# Results: agenti letti solo per l'app Results (finché non entrano nell'ELO, cioè nel dizionario DB qui sopra)
+DB_SOLO_RESULTS = {
+    "rhythmic": "441f48c9aad9812f9fc0ddbcefdefd62",   # Agente Gym Rhythmic
+}
+
 # ---------------------------------------------------------------- Notion
 
 def notion_get(path):
@@ -1279,6 +1284,14 @@ def main():
         try:
             print("App Results…")
             risultati.aggiungi("boxing", notion_query(DB_AGENTE_BOXING))
+            for sp_, db_ in DB_SOLO_RESULTS.items():
+                if sp_ not in DB:   # se nel frattempo è entrato nell'ELO è già stato letto
+                    try:
+                        pg_ = notion_query(db_)
+                        print(f"  Results: {sp_}: {len(pg_)} righe lette")
+                        risultati.aggiungi(sp_, pg_)
+                    except BaseException as e:
+                        print(f"  Results: {sp_} non letto ({str(e)[:120]})")
             try:   # date di nascita dal db "Athletes 2" (serve la connessione "Agente ELO" collegata a quel db)
                 n = risultati.nascite(notion_query(DB_ATHLETES2, {"property": "DOB", "date": {"is_not_empty": True}}))
                 print(f"  Results: {n} date di nascita da Athletes 2")
