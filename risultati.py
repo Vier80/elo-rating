@@ -52,6 +52,13 @@ SPORT = {
                          i="ID WR", pos="Posizione", fin="Piazzamento finale", res="Tempo", st="Stato",
                          crew=True,                                   # equipaggio "COGNOME Nome / COGNOME Nome": ogni vogatore ha la sua scheda
                          duel=dict(n="Partenti", heat="Batteria", rd="Turno")),   # beach sprint: sfide a due -> tabellone
+    "diving":       dict(t=R, name="Diving", lvl="Livello", ev=["Specialità"], ph=["Fase raggiunta"], a="Atleta",
+                         pos="Posizione", res=("Finale punti", "Semifinale punti", "Preliminari punti"), st="Stato",
+                         crew=True),                                  # sincro: "COGNOME Nome / COGNOME Nome"
+    "gymnastics":   dict(t=R, name="Artistic Gymnastics", lvl="Livello", ev=["Specialità"], ph=["Fase raggiunta"],
+                         a="Ginnasta", i="ID FIG", pos="Posizione", res=("Finale punti", "Qualificazione punti"),
+                         crew=dict(a="Componenti", i="ID FIG componenti"),   # squadre: una scheda per ginnasta
+                         fascia="Fascia"),                            # le gare Junior restano separate
     "scherma":      dict(t=M, name="Fencing", lvl="Livello", ev=["Arma", "Gara"], rd="Turno",
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"), i=("ID FIE 1", "ID FIE 2"),
                          sc=["Score"], win=None),
@@ -524,6 +531,8 @@ def _elabora(sport, righe):
             tornei.append(list(tk))
         gen = _g(r, s.get("gen", "Gender"))
         ev = " ".join(TRADUZIONI_EV.get(x, x) for x in _g(r, s["ev"]).split(" ") if x) if s["ev"] else ""
+        if s.get("fascia") and _g(r, s["fascia"]) and _g(r, s["fascia"]).lower() != "senior":
+            ev = (ev + " " + _g(r, s["fascia"])).strip()
         if s["t"] == M:
             p1, p2 = _g(r, s["p"][0]), _g(r, s["p"][1])
             n1, n2 = _g(r, s["n"][0]), _g(r, s["n"][1])
@@ -553,9 +562,13 @@ def _elabora(sport, righe):
         else:
             n = _g(r, s.get("n", "NOC"))
             altri = []
-            if s.get("crew"):   # equipaggio: un'entità per vogatore (nomi separati da "/", ID separati da ",")
-                nomi = [v.strip() for v in _g(r, s["a"]).split("/") if v.strip()]
-                idv = [v.strip() for v in re.split(r"[,;]", _g(r, s.get("i"))) if v.strip()]
+            cr = s.get("crew")
+            ca, ci = (cr["a"], cr.get("i")) if isinstance(cr, dict) else (s["a"], s.get("i"))
+            if cr and isinstance(cr, dict) and not _g(r, ca):
+                cr = None   # riga individuale
+            if cr:   # equipaggio/squadra: un'entità per componente (nomi separati da "/", ID separati da ",")
+                nomi = [v.strip() for v in _g(r, ca).split("/") if v.strip()]
+                idv = [v.strip() for v in re.split(r"[,;]", _g(r, ci)) if v.strip()]
                 if len(idv) != len(nomi):
                     idv = [""] * len(nomi)
                 mem = [ent.get(a, n, b) for a, b in zip(nomi, idv)]
@@ -638,7 +651,7 @@ def _elabora(sport, righe):
     return {
         "key": sport, "name": s["name"], "kind": s["t"], "generated": "",
         "cols": cols, "rows": [o[0] for o in out], "x": [o[1] for o in out],
-        "tournaments": tornei, "athletes": tab, "res": res_col or "",
+        "tournaments": tornei, "athletes": tab, "res": (" / ".join(res_col) if isinstance(res_col, tuple) else res_col) or "",
         "garaFase": bool(s.get("gara_fase")), "heats": heats,
     }
 
