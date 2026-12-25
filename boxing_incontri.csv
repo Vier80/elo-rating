@@ -3958,3 +3958,495 @@ data;torneo;livello;gender;categoria;turno;vincitore;angolo_rosso;noc_rosso;id_r
 2026-11-24;Europei U23 2026;Campionati continentali U23;Men;Men's 75kg;Final;NICOLO VETTORE;MICHAŁ PIERZCHAŁA;POL;;NICOLO VETTORE;ITA;;WP 2:3
 2026-11-24;Europei U23 2026;Campionati continentali U23;Men;Men's 85kg;Final;WIKTOR SKIBA;WIKTOR SKIBA;POL;;MERT AYBUGA;TUR;;WP 4:1
 2026-11-24;Europei U23 2026;Campionati continentali U23;Men;Men's +90kg;Final;DILVAN YAZGAN;VINCENZO GUIDA;ITA;;DILVAN YAZGAN;GER;;RSC-I (R2 01:50)
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Preliminaries;SULEYMANOV Zalim;SULEYMANOV Zalim;AZE;;MOLDASHEV Daulet;KAZ;;WP 3:2
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Preliminaries;BANABAKOV Tinko;BANABAKOV Tinko;BUL;;WU Yunbadari;CHN;;WP 3:2
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Preliminaries;OWENS Rhys;GOMTSYAN Artyush;GEO;;OWENS Rhys;IRL;;WP 3:2
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;RUMEN RUMENOV;RUMEN RUMENOV;BUL;;LOUKA Loukas;CYP;;WP 5:0
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;LASHA GAGNIDZE;LASHA GAGNIDZE;GEO;;KIRSANIDIS Stelios;GRE;;WP 5:0
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Preliminaries;TEMIRZHANOV Serik;KHALOKOV Abdumalik;UZB;;TEMIRZHANOV Serik;KAZ;;WP
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Preliminaries;DRYDEN Jack;KHASMETOV Maksud;AZE;;DRYDEN Jack;ENG;;WP 5:0
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Preliminaries;ADAM HESSION;OLIMOV Samandar;UZB;;ADAM HESSION;IRL;;WP 5:0
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;TOLTAYEV Sanatali;TOLTAYEV Sanatali;KAZ;;MEHMED Emirdzhan;BUL;;WP 5:0
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;KAJAIA Demur;KAJAIA Demur;GEO;;LIN Yu;TPE;;WP 5:0
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;MALANGA Gianluigi;BLAGOVEST NEDELCHEV;BUL;;MALANGA Gianluigi;ITA;;WP 5:0
+2025-02-24;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;GAHRAMANOV Zaur;GAHRAMANOV Zaur;AZE;;DARREN O'connor;IRL;;WP 4:1
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Preliminaries;TURAPBAY Gulnar;TURAPBAY Gulnar;KAZ;;OAKLEY Kelsey;ENG;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Preliminaries;MOPIN Kaelya;SAYDAM Hazel;TUR;;MOPIN Kaelya;FRA;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 57kg;Preliminaries;ZABYNBEKOVA Aidana;ZABYNBEKOVA Aidana;KAZ;;CACIC Nikolina;CRO;;WP 4:1
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Preliminaries;ZHANGABAYEVA Aruzhan;ZHANGABAYEVA Aruzhan;KAZ;;CIFRA Diana;BUL;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 75kg;Quarter;GEMINI Melissa;GEMINI Melissa;ITA;;UCYILDIZ Sila;TUR;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Preliminaries;GUMUS Samet;ALIYEV Yadigar;AZE;;GUMUS Samet;TUR;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 75kg;Preliminaries;UMMATALIEV Javokhir;JOSHUA OLANIYAN;IRL;;UMMATALIEV Javokhir;UZB;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Preliminaries;STOTT Teagn;STOTT Teagn;ENG;;ALLAHVERDIYEV Murad;AZE;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Preliminaries;Nurbek Oralbay;ZHECHEV Manuel;BUL;;Nurbek Oralbay;KAZ;;RSC
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Preliminaries;NURDAULETOV Bekzad;NURDAULETOV Bekzad;KAZ;;ISROILOV Akmaljon;UZB;;RSC
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Preliminaries;ZOKIROV Jakhongir;ZOKIROV Jakhongir;UZB;;ABDULLAYEV Mahammad;AZE;;WP 4:1
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Preliminaries;THOMAS Damar;RUSTAMOV Abdurakhmon;UZB;;THOMAS Damar;ENG;;RSC
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Preliminaries;ZLATISLAVA CHUKANOVA;ZLATISLAVA CHUKANOVA;BUL;;MAYSSOUN BOUREGA;FRA;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Preliminaries;BENNAMA Rim;BENNAMA Rim;FRA;;SARACOGLU Beyza;TUR;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Preliminaries;POLAT Berfin;MEHMEDOVA Aslahan;BUL;;POLAT Berfin;TUR;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Women;Women's 75kg;Quarter;LI Qian;LI Qian;CHN;;BAYAZITOVA Anastassiya;KAZ;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Preliminaries;CUMMINGS Nikee;CUMMINGS Nikee;FRA;;ALDAMZHAROV Bekzat;KAZ;;WP 4:1
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 75kg;Preliminaries;KAZIMZADA Mirsharif;KAZIMZADA Mirsharif;AZE;;RAFFERTY Gavin;IRL;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Preliminaries;TRAORE Aboulaye;KENNEDY Brian Lee;IRL;;TRAORE Aboulaye;FRA;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Preliminaries;ZAK Yan;DEROUICHE Michael Fares;AUT;;ZAK Yan;ISR;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Preliminaries;GUTSAEV Georgii;GUTSAEV Georgii;GEO;;GORBATENKO Mikita;BUL;;WP 3:2
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Preliminaries;YORDAN MOREJON;YORDAN MOREJON;BUL;;NIKOLOZ BEGADZE;GEO;;WP 4:1
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Preliminaries;IDEMUDIA Godstime;Arman Makhanov;UZB;;IDEMUDIA Godstime;IRL;;WP 4:1
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Preliminaries;Aibek Oralbay;TAHIR Abdul Wahab;PAK;;Aibek Oralbay;KAZ;;RSC
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;Yertugan Zeinulinov;Yertugan Zeinulinov;KAZ;;LISOVIY Vladislav;BUL;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;MUKHAMMEDSABYR Bazarbay Uulu;TKEBUCHAVA Saba;GEO;;MUKHAMMEDSABYR Bazarbay Uulu;KAZ;;RSC
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;NEVIN Jason;NA Meila;CHN;;NEVIN Jason;IRL;;WP 3:2
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Preliminaries;SHITTU Oladimeji;STARHILOV Steliyan;BUL;;SHITTU Oladimeji;ENG;;WP 4:1
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Preliminaries;COMMEY Alfred Cromwell;COMMEY Alfred Cromwell;ITA;;ISMOILOV N.;UZB;;WP 3:2
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 90kg;Quarter;MARLEY Jack;MARLEY Jack;IRL;;ZHANG Jilei;CHN;;WP 3:2
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;CLANCY Dean;ILYASOV Sayat;UZB;;CLANCY Dean;IRL;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Preliminaries;MUGHALZAI Patris;MUGHALZAI Patris;ENG;;HASANOV Malik;AZE;;WP 3:2
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Preliminaries;WHELAN James;WHELAN James;IRL;;YE Erboliweishan;CHN;;WP 5:0
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Preliminaries;Yerassyl Zhakpekov;IQBAL Umais;PAK;;Yerassyl Zhakpekov;KAZ;;RSC
+2025-02-25;Strandja Sofia 2025;Strandja;Men;Men's 90kg;Quarter;KHABIBULLAEV Turabek;KHABIBULLAEV Turabek;UZB;;OKOH Isaac;ENG;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 48kg;Quarter;TOPUZ Rabia;BOLAT Akbota;KAZ;;TOPUZ Rabia;TUR;;WP 4:1
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Quarter;ROMANE MOULAI;ROMANE MOULAI;FRA;;SHANNON SWEENEY;IRL;;WP 4:1
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Quarter;TURGANOVA Yelyanur;TURGANOVA Yelyanur;KAZ;;BARUT Erivan;TUR;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 57kg;Quarter;PINAR BENEK;Ulzhan Sarsenbek;KAZ;;PINAR BENEK;TUR;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 57kg;Quarter;WU Shih Yi;WU Shih Yi;TPE;;ARIFE Yeliz Altin;TUR;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 60kg;Quarter;SADIKU Donjeta;SADIKU Donjeta;KOS;;TURSYNBEK Anar;KAZ;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Preliminaries;Shakhzod Muzafarov;JOYCE Thady Patsy;IRL;;Shakhzod Muzafarov;UZB;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's 70kg;Preliminaries;TOKHTASSUNOV Farukh;TOKHTASSUNOV Farukh;KAZ;;PATRICK HEWITT;ENG;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Quarter;BOLDIREV Semion;BOLDIREV Semion;BUL;;JAKUPI Taulant;KOS;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Quarter;Nurbek Oralbay;STOTT Teagn;ENG;;Nurbek Oralbay;KAZ;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Quarter;WANG Zhenwei;SAPARBAY Nurlan;KAZ;;WANG Zhenwei;CHN;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Quarter;ZOKIROV Jakhongir;GEORGIEV Georgi;BUL;;ZOKIROV Jakhongir;UZB;;RSC
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Quarter;FILIZ ISIK;FILIZ ISIK;TUR;;GUO Yi-xuan;TPE;;WP 4:1
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Quarter;ZLATISLAVA CHUKANOVA;TURAPBAY Gulnar;KAZ;;ZLATISLAVA CHUKANOVA;BUL;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 57kg;Quarter;EDIZ Ece Asude;EDIZ Ece Asude;TUR;;FAY Niamh;IRL;;WP 4:1
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 57kg;Quarter;ZABYNBEKOVA Aidana;TOUSSAINT Sameenah;ENG;;ZABYNBEKOVA Aidana;KAZ;;WP 3:2
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 60kg;Quarter;Rimma Volossenko;Rimma Volossenko;KAZ;;LEGAKI Sofia;GRE;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 60kg;Quarter;NICOLI Rebecca;NICOLI Rebecca;ITA;;CACA Helin;TUR;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Quarter;BERFIN KABAK;BERFIN KABAK;TUR;;TAUBAY Uldana;KAZ;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Quarter;NURDAULETOV Bekzad;NURDAULETOV Bekzad;KAZ;;TRAORE Aboulaye;FRA;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Quarter;ZAK Yan;ZAK Yan;ISR;;GUTSAEV Georgii;GEO;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Quarter;THOMAS Damar;THOMAS Damar;ENG;;YORDAN MOREJON;BUL;;WP 3:2
+2025-02-26;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Quarter;Aibek Oralbay;IDEMUDIA Godstime;IRL;;Aibek Oralbay;KAZ;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Quarter;RAKHYMBERDI Zhansaya;RAKHYMBERDI Zhansaya;KAZ;;NUR Kilicci Eda;TUR;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Quarter;POPTOLEVA Venelina;POPTOLEVA Venelina;BUL;;AYARI Lucia Elen;ITA;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 54kg;Quarter;SAKYSH Anel;SAKYSH Anel;KAZ;;MACKIE Lauren;ENG;;WP 4:1
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Quarter;Laura Yessenkeldi;Laura Yessenkeldi;KAZ;;OLGA PAVLINA PAPADATOU;GRE;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Quarter;CARINI Angela;CARINI Angela;ITA;;TATAR Gulsum;TUR;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Quarter;Zhazira Urakbayeva;Zhazira Urakbayeva;KAZ;;KHABBAS Tala;BUL;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Quarter;BENNAMA Rim;MOPIN Kaelya;FRA;;BENNAMA Rim;FRA;;WP 3:2
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 54kg;Quarter;ALIASKAR Symbat;GABRIEL Chloe;IRL;;ALIASKAR Symbat;KAZ;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 54kg;Quarter;CAM Nilay Yaren;CAM Nilay Yaren;TUR;;Elina Bazarova;KAZ;;WP 5:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Quarter;HICKEY Sacha;HICKEY Sacha;ENG;;DESMOND Linda;IRL;;WP 4:0
+2025-02-26;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Quarter;POLAT Berfin;ZHANGABAYEVA Aruzhan;KAZ;;POLAT Berfin;TUR;;WP 3:2
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Quarter;ROONEY Louis James;Sanzhar Tashkenbay;KAZ;;ROONEY Louis James;IRL;;RSC
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Quarter;KHOLDOROV Behruz;KHOLDOROV Behruz;UZB;;ALAKHVERDOVI Sakhil;GEO;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Quarter;SABIT Daniyal;SABIT Daniyal;KAZ;;JAPARIDZE Davit;GEO;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Quarter;HUSEYNOV Nijat;RICHARDS Scott;WAL;;HUSEYNOV Nijat;AZE;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Quarter;ROSENOV Radoslav;LIN Jun-you;TPE;;ROSENOV Radoslav;BUL;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Quarter;SYRYMBETOV Talgat;SYRYMBETOV Talgat;KAZ;;BANABAKOV Tinko;BUL;;RSC-I
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Quarter;ILIEV Viktorio;BURUSHYAN Sewak;AUT;;ILIEV Viktorio;BUL;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Quarter;Yertugan Zeinulinov;RUSTAMOV Ruslan;AZE;;Yertugan Zeinulinov;KAZ;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 75kg;Quarter;Sabirzhan Akkalykov;Sabirzhan Akkalykov;KAZ;;SALVATI Remo;ITA;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 75kg;Quarter;KIWAN Rami;MEINL Marcel;AUT;;KIWAN Rami;BUL;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Quarter;LUCKY AIMUFUA;BEKTAS Azamat;KAZ;;LUCKY AIMUFUA;AUT;;WP 3:2
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Quarter;Fazliddin Erkinboev;Fazliddin Erkinboev;UZB;;DIMITROV Miroslav;BUL;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Quarter;ERGYUNAL SABRI SEBAHTIN;ERGYUNAL SABRI SEBAHTIN;BUL;;DAVID ZAKHARI;ISR;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Quarter;ZHUSSUPOV Temirtas;MAMEDOV Subhan;AZE;;ZHUSSUPOV Temirtas;KAZ;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Quarter;Asilbek Jalilov;Asilbek Jalilov;UZB;;TROWBRIDGE Ellis;ENG;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Quarter;GUMUS Samet;GUMUS Samet;TUR;;CUMMINGS Nikee;FRA;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Quarter;TEMIRZHANOV Serik;OWENS Rhys;IRL;;TEMIRZHANOV Serik;KAZ;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Quarter;ADAM HESSION;DRYDEN Jack;ENG;;ADAM HESSION;IRL;;WP 3:2
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Quarter;MUKHAMMEDSABYR Bazarbay Uulu;MUKHAMMEDSABYR Bazarbay Uulu;KAZ;;NEVIN Jason;IRL;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Quarter;CLANCY Dean;CLANCY Dean;IRL;;MUGHALZAI Patris;ENG;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 75kg;Quarter;TIMUR NURSEITOV;RASIM C.;AZE;;TIMUR NURSEITOV;KAZ;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 75kg;Quarter;UMMATALIEV Javokhir;UMMATALIEV Javokhir;UZB;;KAZIMZADA Mirsharif;AZE;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Quarter;SHITTU Oladimeji;SHITTU Oladimeji;ENG;;COMMEY Alfred Cromwell;ITA;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Quarter;Yerassyl Zhakpekov;WHELAN James;IRL;;Yerassyl Zhakpekov;KAZ;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Quarter;HIPPOCRATE Christopher;DUSMATOV Hasanboy;UZB;;HIPPOCRATE Christopher;FRA;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Quarter;TIMUR KABDESHOV;MA Xinming;CHN;;TIMUR KABDESHOV;KAZ;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Quarter;Orazbek Assylkulov;Orazbek Assylkulov;KAZ;;HARRIS-ALLAN Owain;WAL;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Quarter;NORTOJIEV Khujanazar;NORTOJIEV Khujanazar;UZB;;TONIEV Dimo;BUL;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Quarter;ISGANDAROV Nabi;ISGANDAROV Nabi;AZE;;RUMEN RUMENOV;BUL;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Quarter;Torekhan Sabyrkhan;LASHA GAGNIDZE;GEO;;Torekhan Sabyrkhan;KAZ;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 70kg;Quarter;GUIDI RONTANI Gabriele;HASANOV Nijat;AZE;;GUIDI RONTANI Gabriele;ITA;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 70kg;Quarter;ZHUSSUPOV Ablaikhan;SHYRIAIEV Oleksii;BUL;;ZHUSSUPOV Ablaikhan;KAZ;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Quarter;Shakhzod Muzafarov;AMIN MAMMADZADA;AZE;;Shakhzod Muzafarov;UZB;;WP 3:2
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Quarter;GIORGI KAPANADZE;YASEN RADEV;BUL;;GIORGI KAPANADZE;GEO;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Quarter;SULEYMANOV Zalim;BALDASSI Michele;ITA;;SULEYMANOV Zalim;AZE;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Quarter;KAJAIA Demur;TOLTAYEV Sanatali;KAZ;;KAJAIA Demur;GEO;;WP 4:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Quarter;GAHRAMANOV Zaur;MALANGA Gianluigi;ITA;;GAHRAMANOV Zaur;AZE;;WP 5:0
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 70kg;Quarter;IDRIZI Loris;IDRIZI Loris;KOS;;MITEV Kristiyan;BUL;;WP 4:1
+2025-02-27;Strandja Sofia 2025;Strandja;Men;Men's 70kg;Quarter;TOKHTASSUNOV Farukh;TOKHTASSUNOV Farukh;KAZ;;ALIYEV Sarkhan;AZE;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 48kg;Semi;Aigerim Sattibayeva;WALSH Ciara;IRL;;Aigerim Sattibayeva;KAZ;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 48kg;Semi;ASENOVA SEVDA YULIYANOVA;ASENOVA SEVDA YULIYANOVA;BUL;;TOPUZ Rabia;TUR;;WP 4:1
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Semi;POPTOLEVA Venelina;RAKHYMBERDI Zhansaya;KAZ;;POPTOLEVA Venelina;BUL;;WP 3:2
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Semi;BENNAMA Rim;Zhazira Urakbayeva;KAZ;;BENNAMA Rim;FRA;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 57kg;Semi;WU Shih Yi;PINAR BENEK;TUR;;WU Shih Yi;TPE;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 57kg;Semi;ZABYNBEKOVA Aidana;EDIZ Ece Asude;TUR;;ZABYNBEKOVA Aidana;KAZ;;WP 3:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Semi;CARINI Angela;Laura Yessenkeldi;KAZ;;CARINI Angela;ITA;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Semi;HICKEY Sacha;HICKEY Sacha;ENG;;POLAT Berfin;TUR;;WP 4:1
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 70kg;Semi;ELISAVET KONSTANTINIDOU;ELISAVET KONSTANTINIDOU;GRE;;ISSINA Issina Aziza;KAZ;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 70kg;Semi;CHEN Nien-chin;CHEN Nien-chin;TPE;;KOCYIGIT Nilay;TUR;;RSC
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 80kg;Semi;BU Ridu;BU Ridu;CHN;;YUCEER Rabia;TUR;;RSC
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Semi;ROMANE MOULAI;ROMANE MOULAI;FRA;;TURGANOVA Yelyanur;KAZ;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Semi;ZLATISLAVA CHUKANOVA;FILIZ ISIK;TUR;;ZLATISLAVA CHUKANOVA;BUL;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 54kg;Semi;SAKYSH Anel;BOUNOUA Melissa;FRA;;SAKYSH Anel;KAZ;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 54kg;Semi;CAM Nilay Yaren;ALIASKAR Symbat;KAZ;;CAM Nilay Yaren;TUR;;WP 4:1
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 60kg;Semi;SADIKU Donjeta;ERGINOGUZ Evin;TUR;;SADIKU Donjeta;KOS;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 60kg;Semi;Rimma Volossenko;Rimma Volossenko;KAZ;;NICOLI Rebecca;ITA;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Semi;YANG Liu;SHAIBEKOVA Gaukhar;KAZ;;YANG Liu;CHN;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Semi;BERFIN KABAK;BURMAN Dione;ENG;;BERFIN KABAK;TUR;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 75kg;Semi;STAVRIDOU Vasiliki;NALIBAY Shugyla;KAZ;;STAVRIDOU Vasiliki;GRE;;WP 3:2
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's 75kg;Semi;LI Qian;GEMINI Melissa;ITA;;LI Qian;CHN;;WP 5:0
+2025-02-28;Strandja Sofia 2025;Strandja;Women;Women's +80kg;Semi;KUNGEIBAYEVA Lazzat;DUZTAS Seyma;TUR;;KUNGEIBAYEVA Lazzat;KAZ;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Semi;SABIT Daniyal;SABIT Daniyal;KAZ;;HUSEYNOV Nijat;AZE;;RSC-I
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Semi;GUMUS Samet;Asilbek Jalilov;UZB;;GUMUS Samet;TUR;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Semi;NORTOJIEV Khujanazar;Orazbek Assylkulov;KAZ;;NORTOJIEV Khujanazar;UZB;;WP 4:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Semi;SULEYMANOV Zalim;GIORGI KAPANADZE;GEO;;SULEYMANOV Zalim;AZE;;WP 4:1
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Semi;Yertugan Zeinulinov;ILIEV Viktorio;BUL;;Yertugan Zeinulinov;KAZ;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Semi;MUKHAMMEDSABYR Bazarbay Uulu;MUKHAMMEDSABYR Bazarbay Uulu;KAZ;;CLANCY Dean;IRL;;WP 4:1
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 70kg;Semi;ZHUSSUPOV Ablaikhan;GUIDI RONTANI Gabriele;ITA;;ZHUSSUPOV Ablaikhan;KAZ;;WP 3:2
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Semi;Fazliddin Erkinboev;LUCKY AIMUFUA;AUT;;Fazliddin Erkinboev;UZB;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Semi;Yerassyl Zhakpekov;SHITTU Oladimeji;ENG;;Yerassyl Zhakpekov;KAZ;;RSC
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 90kg;Semi;NANITZANIAN Vagkan;NANITZANIAN Vagkan;GRE;;RAKHIMBERDINOV Daniyar;KAZ;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 90kg;Semi;KHABIBULLAEV Turabek;MARLEY Jack;IRL;;KHABIBULLAEV Turabek;UZB;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Semi;KHOLDOROV Behruz;ROONEY Louis James;IRL;;KHOLDOROV Behruz;UZB;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Semi;ERGYUNAL SABRI SEBAHTIN;ERGYUNAL SABRI SEBAHTIN;BUL;;ZHUSSUPOV Temirtas;KAZ;;WP 3:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Semi;TIMUR KABDESHOV;HIPPOCRATE Christopher;FRA;;TIMUR KABDESHOV;KAZ;;WP 3:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Semi;Shakhzod Muzafarov;BAJOKU Bashkim;KOS;;Shakhzod Muzafarov;UZB;;RSC
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Semi;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;SYRYMBETOV Talgat;KAZ;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Semi;TEMIRZHANOV Serik;TEMIRZHANOV Serik;KAZ;;ADAM HESSION;IRL;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Semi;Torekhan Sabyrkhan;ISGANDAROV Nabi;AZE;;Torekhan Sabyrkhan;KAZ;;WP 3:2
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Semi;GAHRAMANOV Zaur;KAJAIA Demur;GEO;;GAHRAMANOV Zaur;AZE;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 75kg;Semi;Sabirzhan Akkalykov;Sabirzhan Akkalykov;KAZ;;KIWAN Rami;BUL;;WP 4:1
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 75kg;Semi;TIMUR NURSEITOV;TIMUR NURSEITOV;KAZ;;UMMATALIEV Javokhir;UZB;;WP 3:2
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's 85kg;Semi;NURDAULETOV Bekzad;NURDAULETOV Bekzad;KAZ;;ZAK Yan;ISR;;WP 5:0
+2025-03-01;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Semi;ZOKIROV Jakhongir;WANG Zhenwei;CHN;;ZOKIROV Jakhongir;UZB;;WP 4:1
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 90kg;Final;KHABIBULLAEV Turabek;NANITZANIAN Vagkan;GRE;;KHABIBULLAEV Turabek;UZB;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 48kg;Final;ASENOVA SEVDA YULIYANOVA;Aigerim Sattibayeva;KAZ;;ASENOVA SEVDA YULIYANOVA;BUL;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Final;ZLATISLAVA CHUKANOVA;ROMANE MOULAI;FRA;;ZLATISLAVA CHUKANOVA;BUL;;WP 4:1
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 51kg;Final;BENNAMA Rim;POPTOLEVA Venelina;BUL;;BENNAMA Rim;FRA;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 54kg;Final;CAM Nilay Yaren;SAKYSH Anel;KAZ;;CAM Nilay Yaren;TUR;;WP 4:1
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 57kg;Final;WU Shih Yi;WU Shih Yi;TPE;;ZABYNBEKOVA Aidana;KAZ;;WP 4:0
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 60kg;Final;SADIKU Donjeta;SADIKU Donjeta;KOS;;Rimma Volossenko;KAZ;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Final;HICKEY Sacha;CARINI Angela;ITA;;HICKEY Sacha;ENG;;WP 4:1
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 65kg;Final;YANG Liu;YANG Liu;CHN;;BERFIN KABAK;TUR;;WP 4:1
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 70kg;Final;CHEN Nien-chin;ELISAVET KONSTANTINIDOU;GRE;;CHEN Nien-chin;TPE;;WP 4:0
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 75kg;Final;LI Qian;STAVRIDOU Vasiliki;GRE;;LI Qian;CHN;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's 80kg;Final;BU Ridu;ZHIBEK ZHARASKYZY;KAZ;;BU Ridu;CHN;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Women;Women's +80kg;Final;KUNGEIBAYEVA Lazzat;Dina Islambekova;KAZ;;KUNGEIBAYEVA Lazzat;KAZ;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Final;ERGYUNAL SABRI SEBAHTIN;KHOLDOROV Behruz;UZB;;ERGYUNAL SABRI SEBAHTIN;BUL;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 50kg;Final;GUMUS Samet;SABIT Daniyal;KAZ;;GUMUS Samet;TUR;;WP 3:2
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Final;Shakhzod Muzafarov;TIMUR KABDESHOV;KAZ;;Shakhzod Muzafarov;UZB;;WP 3:2
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 55kg;Final;NORTOJIEV Khujanazar;NORTOJIEV Khujanazar;UZB;;SULEYMANOV Zalim;AZE;;WP 3:2
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 60kg;Final;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;TEMIRZHANOV Serik;KAZ;;WP 4:1
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Final;Yertugan Zeinulinov;Yertugan Zeinulinov;KAZ;;MUKHAMMEDSABYR Bazarbay Uulu;KAZ;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 65kg;Final;Torekhan Sabyrkhan;Torekhan Sabyrkhan;KAZ;;GAHRAMANOV Zaur;AZE;;WP 3:2
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 70kg;Final;ZHUSSUPOV Ablaikhan;ZHUSSUPOV Ablaikhan;KAZ;;TOKHTASSUNOV Farukh;KAZ;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's 80kg;Final;Fazliddin Erkinboev;Fazliddin Erkinboev;UZB;;Yerassyl Zhakpekov;KAZ;;WP 5:0
+2025-03-02;Strandja Sofia 2025;Strandja;Men;Men's +90kg;Final;ZOKIROV Jakhongir;ZOKIROV Jakhongir;UZB;;Aibek Oralbay;KAZ;;WP 3:2
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Preliminaries;Asilbek Jalilov;Asilbek Jalilov;UZB;;ALDAMZHAROV Bekzat;KAZ;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Preliminaries;GARBOYAN Rudolf;GARBOYAN Rudolf;ARM;;ARSLANOV Resul;TKM;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Preliminaries;NAZAROV Bilalhabasi;NAZAROV Bilalhabasi;AZE;;ROONEY Louis James;IRL;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Preliminaries;MUKHAMMADIIEV Siiovush;MUKHAMMADIIEV Siiovush;UKR;;KALCHEV Iliya;BUL;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Preliminaries;Battulga Aldarkhishig;Battulga Aldarkhishig;MGL;;ERGYUNAL SABRI SEBAHTIN;BUL;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;BAGLAN KENZHIBEK;HUSEYNOV Nijat;AZE;;BAGLAN KENZHIBEK;KAZ;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;GOR AYVAZYAN;SEMIH GUMUS;TUR;;GOR AYVAZYAN;GEO;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;Bilguunsaikhan Kharkhuu;CHULIACHEIEV Oleh;UKR;;Bilguunsaikhan Kharkhuu;MGL;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;LORENZO PATRICIO;LORENZO PATRICIO;USA;;TRINDADE Michael;BRA;;WP 3:2
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;TIMUR KABDESHOV;TIMUR KABDESHOV;KAZ;;JOYCE Thady Patsy;IRL;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;OLIMOV Samandar;OLIMOV Samandar;UZB;;YELMIR NABIIEV;UKR;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;ALI EL SARI;SULEYMANOV Zalim;AZE;;ALI EL SARI;GER;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;SOBIROV Samir;TASKIN Yunus Emre;TUR;;SOBIROV Samir;UZB;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;VITALIJ WALTER;PETROV Stoyan;BUL;;VITALIJ WALTER;GER;;ABD
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;RANDI BOTIKALI;BAJOKU Shpetim;KOS;;RANDI BOTIKALI;GER;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;TOKHTASSUNOV Farukh;ARSEN CHABYAN;AUT;;TOKHTASSUNOV Farukh;KAZ;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;NURMUHAMMEDOV Bayramdurdy;HEKAL Ahmed Mohamed Abdelmawgoud Ab;EGY;;NURMUHAMMEDOV Bayramdurdy;TKM;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;Mc Entee Terry;Mc Entee Terry;IRL;;PEKEL Ahmet;TUR;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;REIS Kaian;DANIEL ADRIAN GRIGORIE;ROU;;REIS Kaian;BRA;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;MAGOMED SCHACHIDOV;ZAYKOV Tihomir;BUL;;MAGOMED SCHACHIDOV;GER;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;Byamba-Erdene Otgonbaatar;SHIRYAEV Aleksey;BUL;;Byamba-Erdene Otgonbaatar;MGL;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;HARUTYUN HAKOBKOKHYAN;HARUTYUN HAKOBKOKHYAN;ARM;;SOQUESSA Kelvin;CZE;;WP 3:2
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;LAVANT BROWNLEE;NIKABADZE Luka;GEO;;LAVANT BROWNLEE;USA;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;MUKHAMMEDSABYR Bazarbay Uulu;MUKHAMMEDSABYR Bazarbay Uulu;KAZ;;JURAKULOV Abdulaziz;UZB;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;McCONNELL Jon;McCONNELL Jon;IRL;;MALANGA Gianluigi;ITA;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;ROSELIN BACHEVSKI;MANASYAN Narek;ARM;;ROSELIN BACHEVSKI;BUL;;WP 3:2
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;YUSSUPOV Nurmagamed;YUSSUPOV Nurmagamed;KAZ;;WILLIAMS Connor;WAL;;WP 4:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Preliminaries;DIMITROV Dimitar;SABUHI ALIZADA;AZE;;DIMITROV Dimitar;BUL;;RSC-I
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;ASHIRALIYEV Mahammadali;BALDASSI Michele;ITA;;ASHIRALIYEV Mahammadali;AZE;;WP 3:2
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;SALIM ELLIS BEY;KUZEUBAYEV Ruslan;KAZ;;SALIM ELLIS BEY;USA;;WP 3:2
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;BAZEYAN Artur;ADAM HESSION;IRL;;BAZEYAN Artur;ARM;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;GANTUMUR Lundaa;GANTUMUR Lundaa;MGL;;ZHEXEN Biibars;KAZ;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;OLIVEIRA Luiz;OLIVEIRA Luiz;BRA;;GASIMZADA Mahammadali;AZE;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;SELAHATTIN CINIBULAK;Abdurakhmon Makhmudjonov;UZB;;SELAHATTIN CINIBULAK;TUR;;WP 3:2
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;HEWITT William;GIORGI KAPANADZE;GEO;;HEWITT William;ENG;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;CONCEICAO Ramon Santos Da;CANONICO Giuseppe;ITA;;CONCEICAO Ramon Santos Da;BRA;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;HARRIS-ALLAN Owain;KAYA Tolga;TUR;;HARRIS-ALLAN Owain;WAL;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;ROSENOV Radoslav;NASIBOV Taghi;AZE;;ROSENOV Radoslav;BUL;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;RUSTEMOVSKI Alen;RUSTEMOVSKI Alen;MKD;;VASILE SCALCO;ROU;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;Buyandalai Bayarkhuu;GALLAGHER Jude;IRL;;Buyandalai Bayarkhuu;MGL;;WP 3:2
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;MOHAMED SIALA;MOHAMED SIALA;GER;;GERONIMO SEIDE;HAI;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Preliminaries;MARAT MIKAELYAN;MARAT MIKAELYAN;ARM;;STELIAN STRAHILOV;BUL;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Preliminaries;GUIDI RONTANI Gabriele;NATROSHVILI Giorgi;GEO;;GUIDI RONTANI Gabriele;ITA;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Preliminaries;HOLLEY-SOTOMI Orlando;ALPEREN YILMAZ;TUR;;HOLLEY-SOTOMI Orlando;WAL;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Preliminaries;Fazliddin Erkinboev;Fazliddin Erkinboev;UZB;;Dalai Ganzorig;MGL;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;SARSILLI Christian;BABISHEV Yazmyrat;TKM;;SARSILLI Christian;ITA;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;LUCKY AIMUFUA;LUCKY AIMUFUA;AUT;;PARLAK Emre;TUR;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;LUKA MATCHUTADZE;LUKA MATCHUTADZE;GEO;;AYBUGA Mert;TUR;;WP 3:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;DZHAMAL KULIIEV;DZHAMAL KULIIEV;UKR;;NASREDINOV Anvar;CAM;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;FARES ELSHARKAWI;FARES ELSHARKAWI;EGY;;MUSET Eduard Petrica;ROU;;RSC-I
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;SHITTU Oladimeji;PITT Daniel;WAL;;SHITTU Oladimeji;ENG;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;JOSHUA OLANIYAN;ALLAHVERDIYEV Murad;AZE;;JOSHUA OLANIYAN;IRL;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;GONZALES Robby;DIAS MOLZHIGITOV;KAZ;;GONZALES Robby;USA;;WP 4:1
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;PEREIRA Wanderley;PEREIRA Wanderley;BRA;;CASSIDY Kelyn;IRL;;KO
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;KAUE BELINI;KAUE BELINI;BRA;;SANZHAR-ALI BEGALIYEV;KAZ;;WP 5:0
+2026-02-23;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;UMMATALIEV Javokhir;UMMATALIEV Javokhir;UZB;;DISHKOV Nikolay;BUL;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;MAXI KLÖTZER;MAXI KLÖTZER;GER;;Gulsevar Ganieva;UZB;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;MOOREHOUSE Daina;MOOREHOUSE Daina;IRL;;Mungunsaran Balsan;MGL;;WP 3:2
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;Zhazira Urakbayeva;Zhazira Urakbayeva;KAZ;;MANSOURI Fatiha;ALG;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;KAZAKOVA Feruza;LOZANO Jennifer;USA;;KAZAKOVA Feruza;UZB;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;POPTOLEVA Venelina;POPTOLEVA Venelina;BUL;;ALY Habiba;EGY;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;OAKLEY Kelsey;KILICCI Eda Nur;TUR;;OAKLEY Kelsey;ENG;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;FRYERS Caitlin;ADISHEVA ANITA;KAZ;;FRYERS Caitlin;IRL;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Preliminaries;PERGOLITI Lekeisha;PERGOLITI Lekeisha;AUS;;Oysha Toirova;UZB;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Preliminaries;LEONIE MÜLLER;LEONIE MÜLLER;GER;;BENANE Djouher;ALG;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Preliminaries;REID Chantelle;EVELYN IGHARO;IRL;;REID Chantelle;ENG;;WP 3:2
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Preliminaries;NURSHAYEVA Madina;NURSHAYEVA Madina;KAZ;;SAK Dilara;TUR;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;ZIDAN HUNBATOV;ZIDAN HUNBATOV;AZE;;SARGSYAN Zhirayr;ARM;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;MAKSYM ZYMENKO;KELANY Amir Mohamed Farag Ahmed;EGY;;MAKSYM ZYMENKO;UKR;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;KIRKGOZLER Baran;KARCHAVA Lado;GEO;;KIRKGOZLER Baran;TUR;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;YASEN RADEV;YASEN RADEV;BUL;;MEYLIS SHADURDYYEV;TKM;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Preliminaries;SHEKERBEKOVA ZHAINA;KHABBAS Tala;BUL;;SHEKERBEKOVA ZHAINA;KAZ;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Preliminaries;PEREZ Yoseline;PEREZ Yoseline;USA;;OBERMEIER Tatjana Elena;GER;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Preliminaries;MACKIE Lauren;MACKIE Lauren;ENG;;ROUAZ Douaa;ALG;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Preliminaries;LEHANE Jennifer;JONES Helen;WAL;;LEHANE Jennifer;IRL;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Preliminaries;SAKYSH Anel;Enkhjargal Munguntsetseg;MGL;;SAKYSH Anel;KAZ;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Preliminaries;LINHARES Ana Livia Vicente;INNA STATKEVYCH;UKR;;LINHARES Ana Livia Vicente;BRA;;WP 3:2
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Preliminaries;Elina Bazarova;SURACI Monique;AUS;;Elina Bazarova;KAZ;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Preliminaries;AYŞEN TAŞKIN;AYŞEN TAŞKIN;TUR;;YUNUSOVA Uzukjamol;UZB;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;OZER Gizem;KELLIE MC LOUGHLIN;IRL;;OZER Gizem;TUR;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;REBECA SANTOS;KINGS-WHEATLEY Lucy;ENG;;REBECA SANTOS;BRA;;WP 3:2
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;NECHITA CLAUDIA;NECHITA CLAUDIA;ROU;;BETIST Josefien;SLE;;WP 3:2
+2026-02-24;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Preliminaries;CRINUTA ANDRA NICOLETA SEBE;CRINUTA ANDRA NICOLETA SEBE;ROU;;SCHUNEMANN Carlotta;GER;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;BAGLAN KENZHIBEK;ABDUNAZAROV Abdulaziz;UZB;;BAGLAN KENZHIBEK;KAZ;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;LORENZO PATRICIO;LORENZO PATRICIO;USA;;TIMUR KABDESHOV;KAZ;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Preliminaries;OLIMOV Samandar;OLIMOV Samandar;UZB;;ALI EL SARI;GER;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;MUGHALZAI Patris;KHASMETOV Maksud;AZE;;MUGHALZAI Patris;ENG;;WP 3:2
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;Abdulloh Madaminov;ABDIKARIM Abdigalym;KAZ;;Abdulloh Madaminov;UZB;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;CLANCY Dean;CLANCY Dean;IRL;;CIFTCI Enes Refik;TUR;;RSC
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;REIS Yuri;Enkhtur Tegshjargal;MGL;;REIS Yuri;BRA;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;KALININ Ilya;GAHRAMANOV Zaur;AZE;;KALININ Ilya;KAZ;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;LASHA GAGNIDZE;LASHA GAGNIDZE;GEO;;ILIEV Viktorio;BUL;;WP 4:1
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;HASANOV Malik;HASANOV Malik;AZE;;GIACOMO GIANNOTTI;ITA;;WP 4:0 R2 1:42
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;MARCUS LUTHER;US Yigit;TUR;;MARCUS LUTHER;USA;;RSC
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;Yertugan Zeinulinov;Yertugan Zeinulinov;KAZ;;NEVIN Jason;IRL;;WP 3:1
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;FILHO Isaias;FILHO Isaias;BRA;;MARLEY Jack;IRL;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;KHABIBULLAEV Turabek;KHABIBULLAEV Turabek;UZB;;STOTT Teagn;ENG;;RSC
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;TULEMISSOV Daulet;TULEMISSOV Daulet;KAZ;;BOLDIREV Semion;BUL;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;JOSEPH AWINONGYA JR;MAYETA SUAREZ;ROU;;JOSEPH AWINONGYA JR;USA;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Preliminaries;ISROILOV Akmaljon;ISROILOV Akmaljon;UZB;;OJO Nathan;IRL;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Preliminaries;AIBARULY Sultanbek;SABA KVINIKADZE;GEO;;AIBARULY Sultanbek;KAZ;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Preliminaries;ZHASAN Danylo;ZHASAN Danylo;UKR;;KOMAREK Daniel;CZE;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Preliminaries;ABDULLAEV Norbek;ABDULLAEV Norbek;UZB;;NASTASIUC Matei;ROU;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Preliminaries;DIMITROV Kristiyan;DEROUICHE Michael Fares;AUT;;DIMITROV Kristiyan;BUL;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Preliminaries;RAZHBA Matvii;RAZHBA Matvii;UKR;;ERSOY Samet;TUR;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Preliminaries;TANGATAR Bekzat;CARUSO Paolo;ITA;;TANGATAR Bekzat;KAZ;;WP 3:2
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;DEAN NWOKEDI CHIME;JAKUPI Taulant;KOS;;DEAN NWOKEDI CHIME;ITA;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;TOLMACHOV Bogdan;TOLMACHOV Bogdan;UKR;;ARBIA Mohamed Oussama;ALG;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;SOBIROV Samir;SOBIROV Samir;UZB;;VITALIJ WALTER;GER;;WP 5:0
+2026-02-24;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Preliminaries;YUSSUPOV Nurmagamed;ROSELIN BACHEVSKI;BUL;;YUSSUPOV Nurmagamed;KAZ;;DSQ
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;UNKOVSKA Alona;UNKOVSKA Alona;UKR;;TOTOVA Claudia;CZE;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;ANUSH GRIGORYAN;ANUSH GRIGORYAN;ARM;;VESCOVINI Michel Nicol;ITA;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;RADOVANOVIC Nina;SOGUKSU Gamze;TUR;;RADOVANOVIC Nina;SRB;;WP 3:2
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Preliminaries;MENDOZA Alyssa;Nomin-Erdene Tugsjargal;MGL;;MENDOZA Alyssa;USA;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Preliminaries;Ulzhan Sarsenbek;Ulzhan Sarsenbek;KAZ;;ZABYNBEKOVA Aidana;KAZ;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Preliminaries;WALSH Michaela;WALSH Michaela;IRL;;GRABUCEA Madalina;ITA;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Preliminaries;JESSICA COUTINHO;JESSICA COUTINHO;BRA;;NINOVA Hristea;BUL;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;Rimma Volossenko;Rimma Volossenko;KAZ;;ALISHA CROCKETT;USA;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;YOMNA AYYAD;SILVA Rafaela Marques;BRA;;YOMNA AYYAD;EGY;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;SADIKU Donjeta;SADIKU Donjeta;KOS;;MAXOVA Barbora;CZE;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;KORETS Veronika;HAMDA Milissa;ALG;;KORETS Veronika;UKR;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;ABDURAIMOV Aider;ABDURAIMOV Aider;UKR;;ANDREI VALENTIN GAVAE;ROU;;WP 3:2
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;ASHIRALIYEV Mahammadali;SEIFELYAZAL Hossam Hassan Mohamed;EGY;;ASHIRALIYEV Mahammadali;AZE;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;SALIM ELLIS BEY;SALIM ELLIS BEY;USA;;BAZEYAN Artur;ARM;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;OLIVEIRA Luiz;GANTUMUR Lundaa;MGL;;OLIVEIRA Luiz;BRA;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;MAXI KLÖTZER;MAXI KLÖTZER;GER;;MOOREHOUSE Daina;IRL;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;KAZAKOVA Feruza;Zhazira Urakbayeva;KAZ;;KAZAKOVA Feruza;UZB;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;POPTOLEVA Venelina;POPTOLEVA Venelina;BUL;;MARYNCHUK Yaroslava;UKR;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Preliminaries;FRYERS Caitlin;OAKLEY Kelsey;ENG;;FRYERS Caitlin;IRL;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Preliminaries;Khumorabonu Mamajonova;Khumorabonu Mamajonova;UZB;;CERQUEIRA ROMEU Jucielen;BRA;;WP 3:2
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Preliminaries;FAY Niamh;FAY Niamh;IRL;;EDIZ Ece Asude;TUR;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Preliminaries;Nigina Uktamova;Nigina Uktamova;UZB;;GLYNN Elise;ENG;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;Namuun Monkhor;ERGINOGUZ Evin;TUR;;Namuun Monkhor;MGL;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;TURDIBEKOVA Sitora;TURDIBEKOVA Sitora;UZB;;Mushtariybonu Ibrokhimjonova;UZB;;ABD
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;GRAFEYEVA Viktoriya;GRAFEYEVA Viktoriya;KAZ;;OZER Gizem;TUR;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Preliminaries;REBECA SANTOS;REBECA SANTOS;BRA;;NECHITA CLAUDIA;ROU;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;HEWITT William;SELAHATTIN CINIBULAK;TUR;;HEWITT William;ENG;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;HARRIS-ALLAN Owain;CONCEICAO Ramon Santos Da;BRA;;HARRIS-ALLAN Owain;WAL;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;RUSTEMOVSKI Alen;MKD;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Preliminaries;Buyandalai Bayarkhuu;Buyandalai Bayarkhuu;MGL;;MOHAMED SIALA;GER;;WP 3:2
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Preliminaries;HICKEY Sacha;CALISKAN Sema;TUR;;HICKEY Sacha;ENG;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Preliminaries;DERIEUW Oshin;DERIEUW Oshin;BEL;;VALERIA ANDREEVA;BUL;;ABD
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Preliminaries;BERFIN KABAK;CHAIB Ichrak;ALG;;BERFIN KABAK;TUR;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;HADJIT NOA;HADJIT NOA;BEL;;VALERIJ WALTER;GER;;WP 3:2
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;CHOLOV William;CHOLOV William;BUL;;ABDOU Mustapha;ALG;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;ILLIUSHA Pavlo;ILLIUSHA Pavlo;UKR;;SARSILLI Christian;ITA;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Preliminaries;WATTS Kelvin;WATTS Kelvin;USA;;OUCHAOU Younes;GER;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Preliminaries;YORDAN MOREJON;MAGTAA Abderrahim;ALG;;YORDAN MOREJON;BUL;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Preliminaries;ALIEV Ozodbek;YSLAMOV Dovlet;TKM;;ALIEV Ozodbek;UZB;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Preliminaries;SANTOS Haziel;ANNA JENNI;SUI;;SANTOS Haziel;BRA;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Preliminaries;WALSH Grainne Mary;ELIDA KOCHARYAN;ARM;;WALSH Grainne Mary;IRL;;WP 4:1
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Preliminaries;Laura Yessenkeldi;MARIE ROSENDO;USA;;Laura Yessenkeldi;KAZ;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Preliminaries;CRINUTA ANDRA NICOLETA SEBE;MERINOVA Nataliia;UKR;;CRINUTA ANDRA NICOLETA SEBE;ROU;;WP 3:2
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;DZHAMAL KULIIEV;DZHAMAL KULIIEV;UKR;;FARES ELSHARKAWI;EGY;;WP 3:2
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;JOSHUA OLANIYAN;SHITTU Oladimeji;ENG;;JOSHUA OLANIYAN;IRL;;RSC
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;PEREIRA Wanderley;GONZALES Robby;USA;;PEREIRA Wanderley;BRA;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Preliminaries;UMMATALIEV Javokhir;KAUE BELINI;BRA;;UMMATALIEV Javokhir;UZB;;WP 4:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Preliminaries;SILVA Joao Vitor Batista Gomes;KIRIL GEORGIEV;BUL;;SILVA Joao Vitor Batista Gomes;BRA;;DSQ
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Preliminaries;THOMAS Damar;Arman Makhanov;UZB;;THOMAS Damar;ENG;;WP 5:0
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Preliminaries;Nikita Putilov;CHALOYAN Davit;ARM;;Nikita Putilov;GER;;WP 3:1
+2026-02-25;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Preliminaries;ANDRII KHALETSKYI;ANDRII KHALETSKYI;UKR;;DIMITROV Dimitar;BUL;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 48kg;Quarter;OKHOTA Hanna;Aigerim Sattibayeva;KAZ;;OKHOTA Hanna;UKR;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 48kg;Quarter;Sabina Bobokulova;KUDAIBERGEN Anel;KAZ;;Sabina Bobokulova;UZB;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Quarter;ZLATISLAVA CHUKANOVA;ZLATISLAVA CHUKANOVA;BUL;;UNKOVSKA Alona;UKR;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Quarter;ANUSH GRIGORYAN;ANUSH GRIGORYAN;ARM;;RADOVANOVIC Nina;SRB;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Quarter;PEREZ Yoseline;SHEKERBEKOVA ZHAINA;KAZ;;PEREZ Yoseline;USA;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Quarter;MACKIE Lauren;MACKIE Lauren;ENG;;LEHANE Jennifer;IRL;;WP 3:2
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;ARUN NICU TUDOROIU;OUSAINOU HANSEN;GER;;ARUN NICU TUDOROIU;ROU;;RSC
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;ALIIEV Elvin;COLAK Mustafa;TUR;;ALIIEV Elvin;UKR;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;LEVAN DEMUROVI;RUMEN RUMENOV;BUL;;LEVAN DEMUROVI;GEO;;RSC
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;MUGHALZAI Patris;ARTUR SAHAKYAN;ARM;;MUGHALZAI Patris;ENG;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;Abdulloh Madaminov;Abdulloh Madaminov;UZB;;CLANCY Dean;IRL;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;REIS Yuri;REIS Yuri;BRA;;KALININ Ilya;KAZ;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;HASANOV Malik;LASHA GAGNIDZE;GEO;;HASANOV Malik;AZE;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Preliminaries;Yertugan Zeinulinov;MARCUS LUTHER;USA;;Yertugan Zeinulinov;KAZ;;WP 4:1
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 48kg;Quarter;FOZILOVA Farzona;NURSELEN YALGETTEKIN;TUR;;FOZILOVA Farzona;UZB;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Quarter;KAZAKOVA Feruza;MAXI KLÖTZER;GER;;KAZAKOVA Feruza;UZB;;WP 4:1
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Quarter;FRYERS Caitlin;POPTOLEVA Venelina;BUL;;FRYERS Caitlin;IRL;;WP 3:2
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Quarter;SAKYSH Anel;SAKYSH Anel;KAZ;;LINHARES Ana Livia Vicente;BRA;;WP 4:1
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Quarter;Elina Bazarova;Elina Bazarova;KAZ;;AYŞEN TAŞKIN;TUR;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;PATRICK HEWITT;PATRICK HEWITT;ENG;;EMIN YILDIZ;AUT;;WP 4:1
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;BOLTAEV Shavkatjon;THAUAN SILVA;BRA;;BOLTAEV Shavkatjon;UZB;;WP 3:2
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;RANDI BOTIKALI;MARK LOMAKIN;UKR;;RANDI BOTIKALI;GER;;WP 4:1
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;TOKHTASSUNOV Farukh;TOKHTASSUNOV Farukh;KAZ;;NURMUHAMMEDOV Bayramdurdy;TKM;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;REIS Kaian;Mc Entee Terry;IRL;;REIS Kaian;BRA;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;MAGOMED SCHACHIDOV;MAGOMED SCHACHIDOV;GER;;Byamba-Erdene Otgonbaatar;MGL;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Preliminaries;MUKHAMMEDSABYR Bazarbay Uulu;MUKHAMMEDSABYR Bazarbay Uulu;KAZ;;McCONNELL Jon;IRL;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Quarter;MENDOZA Alyssa;MENDOZA Alyssa;USA;;Ulzhan Sarsenbek;KAZ;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Quarter;WALSH Michaela;WALSH Michaela;IRL;;JESSICA COUTINHO;BRA;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Quarter;YOMNA AYYAD;Rimma Volossenko;KAZ;;YOMNA AYYAD;EGY;;WP 3:2
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Quarter;SADIKU Donjeta;SADIKU Donjeta;KOS;;KORETS Veronika;UKR;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Quarter;HICKEY Sacha;HICKEY Sacha;ENG;;DERIEUW Oshin;BEL;;WP 4:1
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Quarter;KHAMIDOVA Navbakhor;KHAMIDOVA Navbakhor;UZB;;BERFIN KABAK;TUR;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Quarter;WINKLER Isabella;WINKLER Isabella;USA;;CHERNOKOLENKO Anastasiia;UKR;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Quarter;VIVIANE PEREIRA;Bakyt Seidish;KAZ;;VIVIANE PEREIRA;BRA;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 75kg;Quarter;Valentina Khalzova;Valentina Khalzova;KAZ;;AMALIA MARIA NITA;ROU;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 75kg;Quarter;GREENTREE Emma-Sue;ASLAN Sude Nur;TUR;;GREENTREE Emma-Sue;AUS;;RSC
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's +80kg;Quarter;AXENOVA Valeriya;AXENOVA Valeriya;KAZ;;SHAKHOBIDDINOVA Sobirakhon;UZB;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's +80kg;Quarter;Dina Islambekova;HAVVANUR KETHUDA;TUR;;Dina Islambekova;KAZ;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Quarter;FAY Niamh;Khumorabonu Mamajonova;UZB;;FAY Niamh;IRL;;WP 3:2
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Quarter;Nigina Uktamova;VOVK Karina;UKR;;Nigina Uktamova;UZB;;RSC
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Quarter;Namuun Monkhor;Namuun Monkhor;MGL;;TURDIBEKOVA Sitora;UZB;;WP 3:2
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Quarter;REBECA SANTOS;GRAFEYEVA Viktoriya;KAZ;;REBECA SANTOS;BRA;;WP 3:2
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Quarter;WALSH Grainne Mary;SANTOS Haziel;BRA;;WALSH Grainne Mary;IRL;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Quarter;Laura Yessenkeldi;Laura Yessenkeldi;KAZ;;CRINUTA ANDRA NICOLETA SEBE;ROU;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Quarter;PERGOLITI Lekeisha;PERGOLITI Lekeisha;AUS;;LEONIE MÜLLER;GER;;WP 4:1
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Quarter;REID Chantelle;REID Chantelle;ENG;;NURSHAYEVA Madina;KAZ;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 75kg;Quarter;GRAHAM Naomi;SIDORENKO Mariya;KAZ;;GRAHAM Naomi;USA;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's 75kg;Quarter;Aziza Zokirova;Aziza Zokirova;UZB;;GEMINI Melissa;ITA;;WP 5:0
+2026-02-26;Strandja Sofia 2026;Strandja;Women;Women's +80kg;Quarter;Oltinoy Sotimboeva;Oltinoy Sotimboeva;UZB;;LOVCHYNSKA Mariia;UKR;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Quarter;SABIT Daniyal;SABIT Daniyal;KAZ;;YALCINKAYA Ulas;TUR;;ABD
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Quarter;Asilbek Jalilov;TOPURIA Goga;GEO;;Asilbek Jalilov;UZB;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Quarter;MAKSYM ZYMENKO;ZIDAN HUNBATOV;AZE;;MAKSYM ZYMENKO;UKR;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Quarter;YASEN RADEV;KIRKGOZLER Baran;TUR;;YASEN RADEV;BUL;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Quarter;ABDURAIMOV Aider;ABDURAIMOV Aider;UKR;;ASHIRALIYEV Mahammadali;AZE;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Quarter;OLIVEIRA Luiz;SALIM ELLIS BEY;USA;;OLIVEIRA Luiz;BRA;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Quarter;ALIIEV Elvin;ARUN NICU TUDOROIU;ROU;;ALIIEV Elvin;UKR;;RSC
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Quarter;MUGHALZAI Patris;LEVAN DEMUROVI;GEO;;MUGHALZAI Patris;ENG;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Quarter;BOLTAEV Shavkatjon;PATRICK HEWITT;ENG;;BOLTAEV Shavkatjon;UZB;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Quarter;TOKHTASSUNOV Farukh;RANDI BOTIKALI;GER;;TOKHTASSUNOV Farukh;KAZ;;WP 4:1
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Quarter;NAZAROV Bilalhabasi;GARBOYAN Rudolf;ARM;;NAZAROV Bilalhabasi;AZE;;WP 4:1
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Quarter;MUKHAMMADIIEV Siiovush;MUKHAMMADIIEV Siiovush;UKR;;Battulga Aldarkhishig;MGL;;WP 4:1
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Quarter;Bilguunsaikhan Kharkhuu;BAGLAN KENZHIBEK;KAZ;;Bilguunsaikhan Kharkhuu;MGL;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Quarter;LORENZO PATRICIO;LORENZO PATRICIO;USA;;OLIMOV Samandar;UZB;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Quarter;HEWITT William;HEWITT William;ENG;;HARRIS-ALLAN Owain;WAL;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Quarter;ROSENOV Radoslav;ROSENOV Radoslav;BUL;;Buyandalai Bayarkhuu;MGL;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Quarter;HASANOV Malik;HASANOV Malik;AZE;;Yertugan Zeinulinov;KAZ;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Quarter;REIS Kaian;REIS Kaian;BRA;;MAGOMED SCHACHIDOV;GER;;WP 3:2
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Quarter;LAVANT BROWNLEE;LAVANT BROWNLEE;USA;;MUKHAMMEDSABYR Bazarbay Uulu;KAZ;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 48kg;Semi;OKHOTA Hanna;Nomundari Enkh-Amgalan;MGL;;OKHOTA Hanna;UKR;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 48kg;Semi;Sabina Bobokulova;Sabina Bobokulova;UZB;;FOZILOVA Farzona;UZB;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Semi;MACKIE Lauren;PEREZ Yoseline;USA;;MACKIE Lauren;ENG;;WP 3:2
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Semi;Elina Bazarova;SAKYSH Anel;KAZ;;Elina Bazarova;KAZ;;WP 3:2
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Semi;SADIKU Donjeta;YOMNA AYYAD;EGY;;SADIKU Donjeta;KOS;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Semi;REBECA SANTOS;Namuun Monkhor;MGL;;REBECA SANTOS;BRA;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Semi;VIVIANE PEREIRA;WINKLER Isabella;USA;;VIVIANE PEREIRA;BRA;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Semi;REID Chantelle;PERGOLITI Lekeisha;AUS;;REID Chantelle;ENG;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 80kg;Semi;YAREN DUZTAS;YAREN DUZTAS;TUR;;Rukhshona Parpieva;UZB;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Semi;ZLATISLAVA CHUKANOVA;ZLATISLAVA CHUKANOVA;BUL;;ANUSH GRIGORYAN;ARM;;WP 3:2
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 51kg;Semi;KAZAKOVA Feruza;KAZAKOVA Feruza;UZB;;FRYERS Caitlin;IRL;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Semi;WALSH Michaela;MENDOZA Alyssa;USA;;WALSH Michaela;IRL;;WP 4:1
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Semi;Nigina Uktamova;FAY Niamh;IRL;;Nigina Uktamova;UZB;;WP 4:1
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Semi;KHAMIDOVA Navbakhor;HICKEY Sacha;ENG;;KHAMIDOVA Navbakhor;UZB;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Semi;Laura Yessenkeldi;WALSH Grainne Mary;IRL;;Laura Yessenkeldi;KAZ;;WP 4:1
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 75kg;Semi;GREENTREE Emma-Sue;Valentina Khalzova;KAZ;;GREENTREE Emma-Sue;AUS;;WP 4:1
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's 75kg;Semi;Aziza Zokirova;GRAHAM Naomi;USA;;Aziza Zokirova;UZB;;WP 4:1
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's +80kg;Semi;AXENOVA Valeriya;MEHMED Aleyna;BUL;;AXENOVA Valeriya;KAZ;;RSC
+2026-02-28;Strandja Sofia 2026;Strandja;Women;Women's +80kg;Semi;Oltinoy Sotimboeva;Dina Islambekova;KAZ;;Oltinoy Sotimboeva;UZB;;WP 3:2
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Semi;NAZAROV Bilalhabasi;NAZAROV Bilalhabasi;AZE;;MUKHAMMADIIEV Siiovush;UKR;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Semi;OLIVEIRA Luiz;ABDURAIMOV Aider;UKR;;OLIVEIRA Luiz;BRA;;WP 3:2
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Semi;ROSENOV Radoslav;HEWITT William;ENG;;ROSENOV Radoslav;BUL;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Semi;LAVANT BROWNLEE;REIS Kaian;BRA;;LAVANT BROWNLEE;USA;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Semi;ILLIUSHA Pavlo;CHOLOV William;BUL;;ILLIUSHA Pavlo;UKR;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Semi;UMMATALIEV Javokhir;DZHAMAL KULIIEV;UKR;;UMMATALIEV Javokhir;UZB;;WP 3:2
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Semi;KHABIBULLAEV Turabek;KHABIBULLAEV Turabek;UZB;;JOSEPH AWINONGYA JR;USA;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Semi;TOLMACHOV Bogdan;TOLMACHOV Bogdan;UKR;;SOBIROV Samir;UZB;;WP 4:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Semi;MAKSYM ZYMENKO;MAKSYM ZYMENKO;UKR;;YASEN RADEV;BUL;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Semi;LORENZO PATRICIO;Bilguunsaikhan Kharkhuu;MGL;;LORENZO PATRICIO;USA;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Semi;REIS Yuri;REIS Yuri;BRA;;HASANOV Malik;AZE;;WP 4:1
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Semi;KIWAN Rami;MARIAN ALEXANDRU BULEU;ROU;;KIWAN Rami;BUL;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Semi;Fazliddin Erkinboev;GUIDI RONTANI Gabriele;ITA;;Fazliddin Erkinboev;UZB;;WP 5:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Semi;ISROILOV Akmaljon;ISROILOV Akmaljon;UZB;;ZHASAN Danylo;UKR;;WP 4:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Semi;RAZHBA Matvii;ABDULLAEV Norbek;UZB;;RAZHBA Matvii;UKR;;WP 3:0
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Semi;ALIEV Ozodbek;YORDAN MOREJON;BUL;;ALIEV Ozodbek;UZB;;WP 3:2
+2026-02-28;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Semi;THOMAS Damar;THOMAS Damar;ENG;;Nikita Putilov;GER;;WP 4:1
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's 48kg;Final;Sabina Bobokulova;OKHOTA Hanna;UKR;;Sabina Bobokulova;UZB;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's 54kg;Final;Elina Bazarova;MACKIE Lauren;ENG;;Elina Bazarova;KAZ;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's 57kg;Final;Nigina Uktamova;WALSH Michaela;IRL;;Nigina Uktamova;UZB;;WP 3:2
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's 60kg;Final;SADIKU Donjeta;SADIKU Donjeta;KOS;;REBECA SANTOS;BRA;;WP 3:2
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's 65kg;Final;KHAMIDOVA Navbakhor;KHAMIDOVA Navbakhor;UZB;;Laura Yessenkeldi;KAZ;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's 70kg;Final;REID Chantelle;VIVIANE PEREIRA;BRA;;REID Chantelle;ENG;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's 75kg;Final;Aziza Zokirova;GREENTREE Emma-Sue;AUS;;Aziza Zokirova;UZB;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's 80kg;Final;Nadezhda Ryabets;Nadezhda Ryabets;KAZ;;YAREN DUZTAS;TUR;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Women;Women's +80kg;Final;AXENOVA Valeriya;AXENOVA Valeriya;KAZ;;Oltinoy Sotimboeva;UZB;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 50kg;Final;SABIT Daniyal;SABIT Daniyal;KAZ;;NAZAROV Bilalhabasi;AZE;;WP 3:2
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 60kg;Final;ROSENOV Radoslav;OLIVEIRA Luiz;BRA;;ROSENOV Radoslav;BUL;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 55kg;Final;MAKSYM ZYMENKO;MAKSYM ZYMENKO;UKR;;LORENZO PATRICIO;USA;;WP 3:2
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 65kg;Final;ALIIEV Elvin;ALIIEV Elvin;UKR;;REIS Yuri;BRA;;WP 4:1
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 70kg;Final;LAVANT BROWNLEE;TOKHTASSUNOV Farukh;KAZ;;LAVANT BROWNLEE;USA;;WP 4:1
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Final;Fazliddin Erkinboev;KIWAN Rami;BUL;;Fazliddin Erkinboev;UZB;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Final;ILLIUSHA Pavlo;ILLIUSHA Pavlo;UKR;;UMMATALIEV Javokhir;UZB;;WP 3:2
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Final;ISROILOV Akmaljon;ISROILOV Akmaljon;UZB;;RAZHBA Matvii;UKR;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Final;KHABIBULLAEV Turabek;KHABIBULLAEV Turabek;UZB;;TOLMACHOV Bogdan;UKR;;WP 5:0
+2026-03-01;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Final;THOMAS Damar;ALIEV Ozodbek;UZB;;THOMAS Damar;ENG;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Quarter;MARIAN ALEXANDRU BULEU;MARIAN ALEXANDRU BULEU;ROU;;YHLAS BAGTYYAROV;TKM;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Quarter;KIWAN Rami;KIWAN Rami;BUL;;SAMI KHALIL;BUL;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Quarter;GUIDI RONTANI Gabriele;MARAT MIKAELYAN;ARM;;GUIDI RONTANI Gabriele;ITA;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 75kg;Quarter;Fazliddin Erkinboev;HOLLEY-SOTOMI Orlando;WAL;;Fazliddin Erkinboev;UZB;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Quarter;CHOLOV William;HADJIT NOA;BEL;;CHOLOV William;BUL;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Quarter;ILLIUSHA Pavlo;ILLIUSHA Pavlo;UKR;;LUCKY AIMUFUA;AUT;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Quarter;DZHAMAL KULIIEV;DZHAMAL KULIIEV;UKR;;JOSHUA OLANIYAN;IRL;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 80kg;Quarter;UMMATALIEV Javokhir;PEREIRA Wanderley;BRA;;UMMATALIEV Javokhir;UZB;;WP 3:2
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Quarter;ISROILOV Akmaljon;ISROILOV Akmaljon;UZB;;AIBARULY Sultanbek;KAZ;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Quarter;ZHASAN Danylo;MOLLAMYRADOV Rahat;TKM;;ZHASAN Danylo;UKR;;RSC R3
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Quarter;ABDULLAEV Norbek;ABDULLAEV Norbek;UZB;;DIMITROV Kristiyan;BUL;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 85kg;Quarter;RAZHBA Matvii;RAZHBA Matvii;UKR;;TANGATAR Bekzat;KAZ;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Quarter;KHABIBULLAEV Turabek;FILHO Isaias;BRA;;KHABIBULLAEV Turabek;UZB;;WP 4:1
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Quarter;JOSEPH AWINONGYA JR;TULEMISSOV Daulet;KAZ;;JOSEPH AWINONGYA JR;USA;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Quarter;TOLMACHOV Bogdan;DEAN NWOKEDI CHIME;ITA;;TOLMACHOV Bogdan;UKR;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's 90kg;Quarter;SOBIROV Samir;SOBIROV Samir;UZB;;YUSSUPOV Nurmagamed;KAZ;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Quarter;YORDAN MOREJON;WATTS Kelvin;USA;;YORDAN MOREJON;BUL;;WP 3:2
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Quarter;ALIEV Ozodbek;SAPARBAY Nurlan;KAZ;;ALIEV Ozodbek;UZB;;WP 5:0
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Quarter;THOMAS Damar;SILVA Joao Vitor Batista Gomes;BRA;;THOMAS Damar;ENG;;RSC R1
+2026-02-27;Strandja Sofia 2026;Strandja;Men;Men's +90kg;Quarter;Nikita Putilov;ANDRII KHALETSKYI;UKR;;Nikita Putilov;GER;;RSC R2
