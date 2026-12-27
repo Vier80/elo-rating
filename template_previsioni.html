@@ -25,6 +25,7 @@ body[data-sport=surfing]{--sp:light-dark(#0b7d8c,#4fc8d6);--spl:light-dark(#d9f1
 body[data-sport=mtb]{--sp:light-dark(#5b7d1e,#a3cf5a);--spl:light-dark(#ebf2dc,#26311a)}
 body[data-sport=track]{--sp:light-dark(#c2255c,#f783ac);--spl:light-dark(#fbe3ec,#3a1424)}
 body[data-sport=triathlon]{--sp:light-dark(#1864ab,#74b6f0);--spl:light-dark(#dfeaf7,#13263a)}
+body[data-sport=skateboarding]{--sp:light-dark(#d9480f,#ffa94d);--spl:light-dark(#fff0e6,#3a2210)}
 body[data-sport=trampoline]{--sp:light-dark(#7048e8,#b197fc);--spl:light-dark(#ece6fd,#241a40)}
 body[data-sport=road]{--sp:light-dark(#d9480f,#ffa94d);--spl:light-dark(#fde8dc,#3a2010)}
 body[data-sport=rowing]{--sp:light-dark(#0c8599,#66d9e8);--spl:light-dark(#dbf3f6,#0e2f34)}
@@ -239,7 +240,7 @@ function nm(a){const A=DATA.sports[sport].athletes[a]||["?",""];return `${flag(A
 function catName(c){return esc(fullPool(sport,DATA.sports[sport].pools[c.p]))+(c.lab?" · "+esc(c.lab):"")}
 function render(){
   document.body.dataset.sport=sport;
-  const CORTO={gymnastics:"Gymnastics",road:"Road",track:"Track",beachvolley:"Beach Volley",bmx:"BMX",mtb:"MTB",canoe:"Canoe",pentathlon:"Pentathlon",climbing:"Climbing"},LS=Object.entries(SPORTS).filter(([k])=>has(k));
+  const CORTO={gymnastics:"Gymnastics",road:"Road",track:"Track",beachvolley:"Beach Volley",bmx:"BMX",mtb:"MTB",canoe:"Canoe",pentathlon:"Pentathlon",climbing:"Climbing",skateboarding:"Skate"},LS=Object.entries(SPORTS).filter(([k])=>has(k));
   $("tabs").innerHTML=LS.map(([k,v])=>`<button class="tab" role="tab" aria-selected="${k===sport}" data-s="${k}" title="${v}">${CORTO[k]||v}</button>`).join("");
   $("sportsel").innerHTML=LS.map(([k,v])=>`<option value="${k}"${k===sport?" selected":""}>${v}</option>`).join("");
   const T=prepare(sport),S=stats(T),V=EV(sport),L=T.filter(keep);

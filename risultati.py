@@ -93,6 +93,8 @@ SPORT = {
                          p=("Player 1", "Player 2"), n=("NOC 1", "NOC 2"),
                          i=(("ID ATP 1", "ID TML 1"), ("ID ATP 2", "ID TML 2")),
                          sc=[("Set", "Score"), "Esito"], win="P1"),
+    "skateboarding": dict(t=R, name="Skateboarding", lvl="Livello", ev=["Specialità"], ph=["Fase raggiunta"], a="Skater",
+                         pos="Posizione", res="Punteggio", st="Stato"),
     "trampoline":   dict(t=R, name="Trampoline", lvl="Livello", ev=[], ph=[], a="Ginnasta", i="ID FIG",
                          pos="Posizione"),
     "triathlon":    dict(t=R, name="Triathlon", lvl="Livello", ev=["Disciplina", "Distanza"], ph=[], a="Atleta",

@@ -56,6 +56,7 @@ DB = {
     "rowing":       "43df48c9aad98189b3cee5263fe4ab03",
     "diving":       "43ff48c9aad98183b720d57cd2dd73e7",
     "gymnastics":   "43ff48c9aad981fd9864eb9a9e04a221",
+    "skateboarding": "443f48c9aad981c4b54eca42a882ff01",
     "tennis_atp":   "438f48c9aad981cf96f1fa74d55b3e9a",   # ATP e WTA insieme formano lo sport "tennis"
     "tennis_wta":   "438f48c9aad9810b8740dd498722b99a",
 }
@@ -276,6 +277,9 @@ def righe_incontri(sport, pages):
         elif sport == "road":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), g("Tappa"), g("Corridore"),
                  g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
+        elif sport == "skateboarding":   # una riga per skater e per gara (Park/Street); con la posizione vale anche se poi DNS
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), "", g("Skater"),
+                 g("NOC"), "", g("Posizione"), "" if g("Posizione") else g("Stato"), "", "", ""]
         elif sport == "trampoline":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), "", "", g("Ginnasta"),
                  g("NOC"), g("ID FIG"), g("Posizione"), "", "", "", ""]
@@ -760,7 +764,7 @@ def build_classifica(sport, rows):
     for f in rows:
         st = f[10].strip().upper()
         if (not f[0] or not f[6].strip() or st in ("DNS", "DSQ")
-                or re.search(r"\b(U1\d|U2[0-3]|youth|junior)\b", f[1], re.I)
+                or (sport != "skateboarding" and re.search(r"\b(U1\d|U2[0-3]|youth|junior)\b", f[1], re.I))   # skate: Youth Olympic Games = giochi multisport
                 or (f[9] in ("", None) and st not in ("DNF", "LAP", "REL", "ABD", "OVL", "NC", "OTL"))):
             scart += 1
             continue
@@ -773,7 +777,7 @@ def build_classifica(sport, rows):
                 lvl = "Grande Giro"
         elif sport == "track":
             pool = f"{f[3]}'s {f[4]}"
-        elif sport == "diving":
+        elif sport in ("diving", "skateboarding"):
             pool = f"{f[3]}'s {f[4]}"
         elif sport == "gymnastics":
             pool = {"MAG Team": "Men's Team", "WAG Team": "Women's Team"}.get(f[4], f[4])
@@ -1264,7 +1268,7 @@ def main():
                                 else build_bmx(rows) if sport == "bmx"
                                 else build_canoe(rows) if sport == "canoe"
                                 else build_weightlifting(rows) if sport == "weightlifting"
-                                else build_classifica(sport, rows) if sport in ("mtb", "road", "track", "triathlon", "trampoline", "diving", "gymnastics")
+                                else build_classifica(sport, rows) if sport in ("mtb", "road", "track", "triathlon", "trampoline", "diving", "gymnastics", "skateboarding")
                                 else build_rowing(rows) if sport == "rowing"
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
