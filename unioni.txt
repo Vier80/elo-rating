@@ -2,8 +2,17 @@
 # Una riga per coppia, nel formato:   sport: Nome come appare = Altro nome come appare
 # Sport: archery, badminton, beachvolley, bmx, boxing, canoe, climbing, road, track, equestrian,
 #        scherma, judo, pentathlon, vela, shooting, squash, surfing, tennistavolo, taekwondo,
-#        tennis, trampoline, triathlon, mtb, weightlifting, wrestling
+#        tennis, trampoline, triathlon, mtb, weightlifting, wrestling, rowing, diving,
+#        gymnastics (artistica), rhythmic (ritmica)
+# Per unire più di due nomi scrivi una riga per ciascuno, sempre verso lo stesso nome.
+# I nomi vanno scritti come compaiono nell'app (maiuscole, accenti e ordine nome/cognome non contano).
 # Le righe che iniziano con # sono ignorate.
 
 climbing: AU Chi Fung = AU Chi-Fung
 # judo: MASHBAT Tsendbazar = MASHBAT Tsendbazar      (stesso nome ma due ID IJF diversi: unire solo se sei sicuro)
+
+# Luiz Gabriel Oliveira (BRA), pugilato
+boxing: OLIVEIRA Luiz = LUIZ GABRIEL
+boxing: OLIVEIRA Luiz = OLIVEIRA LUIZ GABRIEL NASCIMENTO
+boxing: OLIVEIRA Luiz = DE OLIVEIRA Luiz Gabriel Do N. C.
+boxing: OLIVEIRA Luiz = OLIVEIRA Luiz Gabriel
