@@ -482,7 +482,7 @@ def _piazzamenti_surf(out):
 
 
 _FASE_ROW = {"final a": 9, "final b": 8, "final c": 7.6, "final d": 7.4, "final e": 7.2, "final f": 7.1,
-             "semifinal": 7, "quarterfinal": 5, "last 16": 4, "repechage": 3, "heat": 1, "time trial": 0.5,
+             "semifinal": 7, "semifinal a": 7, "semifinal b": 6.5, "quarterfinal": 5, "last 16": 4, "repechage": 3, "heat": 1, "time trial": 0.5,
              "preliminary race": 0}
 
 
@@ -633,7 +633,7 @@ def _elabora(sport, righe):
         print(f"  Results: {sport}: {prima - len(ent.nomi)} atleti doppi uniti")
     if sport == "surfing":
         _piazzamenti_surf(out)
-    if sport == "rowing":
+    if sport in ("rowing", "canoesprint"):   # piazzamento dal turno raggiunto se manca
         _piazzamenti_rowing(out)
     # ordine: data più recente prima; nello stesso giorno e torneo dal turno più importante (finale) in giù
     if s["t"] == M:
