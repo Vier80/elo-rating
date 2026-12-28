@@ -57,6 +57,8 @@ DB = {
     "diving":       "43ff48c9aad98183b720d57cd2dd73e7",
     "gymnastics":   "43ff48c9aad981fd9864eb9a9e04a221",
     "skateboarding": "443f48c9aad981c4b54eca42a882ff01",
+    "bmxfreestyle": "444f48c9aad9813fb120dead4f60f6be",
+    "canoesprint":  "444f48c9aad9814f85a0ff3ea852dff7",
     "tennis_atp":   "438f48c9aad981cf96f1fa74d55b3e9a",   # ATP e WTA insieme formano lo sport "tennis"
     "tennis_wta":   "438f48c9aad9810b8740dd498722b99a",
 }
@@ -271,6 +273,12 @@ def righe_incontri(sport, pages):
                 continue
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), "", g("Ginnasta"),
                  g("NOC"), g("ID FIG"), g("Posizione"), "", "", "", ""]
+        elif sport == "bmxfreestyle":   # Park Elite: una riga per corridore e per gara
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), "Park", "", g("Corridore"),
+                 g("NOC"), g("ID UCI"), g("Posizione"), g("Stato"), "", "", ""]
+        elif sport == "canoesprint":    # una riga per equipaggio e per turno, come il canottaggio
+            r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), g("Equipaggio"), "",
+                 g("NOC"), g("ID ICF"), g("Piazzamento finale"), g("Stato"), g("Turno"), "", ""]
         elif sport == "rowing":
             r = [g("Data"), g("Torneo"), g("Livello"), g("Gender"), g("Specialità"), g("Equipaggio"), g("Barca"),
                  g("NOC"), g("ID WR"), g("Piazzamento finale"), g("Stato"), g("Turno"), "", ""]
@@ -800,7 +808,7 @@ def build_classifica(sport, rows):
     return _eventi(gare, sport)
 
 
-def build_rowing(rows):
+def build_rowing(rows, sport="rowing"):
     """Canottaggio e beach sprint: una gara = torneo + specialità; conta il piazzamento finale dell'equipaggio
     (una riga per equipaggio e per turno: si tiene il piazzamento finale e la data dell'ultimo turno).
     Singolo e Solo: l'atleta. Doppi e due senza: la coppia (nomi dei due). Quattro e otto: la nazione.
@@ -808,10 +816,14 @@ def build_rowing(rows):
     crew = {}
     for f in rows:
         st = f[10].strip().upper()
-        if not f[0] or not f[4] or st in ("DNS", "EXC"):
+        if not f[0] or not f[4] or st in ("DNS", "EXC", "WD"):
             continue
-        cod = re.search(r"\(([^)]+)\)", f[4])
-        cod = cod.group(1) if cod else f[4]
+        if sport == "canoesprint":                        # canoa sprint: K1/C1 l'atleta, K2/C2 la coppia, K4 la nazione
+            cod = re.search(r"\b[KC]\d\b", f[4])
+            cod = cod.group(0) if cod else f[4]
+        else:
+            cod = re.search(r"\(([^)]+)\)", f[4])
+            cod = cod.group(1) if cod else f[4]
         noc = f[7].strip()
         if re.search(r"[48]", cod):                       # quattro e otto: la nazione (seconda barca a parte)
             b = f[6].strip() or noc
@@ -819,10 +831,12 @@ def build_rowing(rows):
             k, nome = "T:" + noc + ("" if n2 in ("", "1") else n2), noc if n2 in ("", "1") else f"{noc} {n2}"
         elif re.search(r"2", cod):                        # doppio, due senza, doppio misto: la coppia
             ids = sorted(x.strip() for x in f[8].split(",") if x.strip())
+            if sport == "canoesprint":                    # ID ICF spesso incompleti: la coppia si riconosce dai nomi
+                ids = []
             cogn = [" ".join(w for w in a.split() if w.isupper() and len(w) > 1) or a.strip() for a in f[5].split("/")]
             k, nome = ("P:" + "/".join(ids)) if ids else "nm:" + _tok_nome(f[5]), " / ".join(cogn)
         else:                                             # singolo e solo
-            k, nome = (f[8].strip() or "nm:" + noc + ":" + _tok_nome(f[5])), f[5].strip()
+            k, nome = ((f[8].strip() if sport != "canoesprint" else "") or "nm:" + noc + ":" + _tok_nome(f[5])), f[5].strip()
         try:
             pf = int(float(f[9])) if f[9] not in ("", None) else None
         except ValueError:
@@ -838,7 +852,7 @@ def build_rowing(rows):
         lvl = next(iter(C.values()))["lvl"]
         for k, c in C.items():
             gare[(dt, spec, torneo, lvl, "")][k] = (c["pf"], c["nome"], c["noc"])
-    return _eventi(gare, "rowing")
+    return _eventi(gare, sport)
 
 
 # categorie IWF attualmente in uso (dai Mondiali 2026): le vecchie sono ricondotte alla più vicina
@@ -1268,8 +1282,9 @@ def main():
                                 else build_bmx(rows) if sport == "bmx"
                                 else build_canoe(rows) if sport == "canoe"
                                 else build_weightlifting(rows) if sport == "weightlifting"
-                                else build_classifica(sport, rows) if sport in ("mtb", "road", "track", "triathlon", "trampoline", "diving", "gymnastics", "skateboarding")
+                                else build_classifica(sport, rows) if sport in ("mtb", "road", "track", "triathlon", "trampoline", "diving", "gymnastics", "skateboarding", "bmxfreestyle")
                                 else build_rowing(rows) if sport == "rowing"
+                                else build_rowing(rows, "canoesprint") if sport == "canoesprint"
                                 else build_incontri(sport, rows))
     if os.path.exists("boxing_incontri.csv"):
         print("Pugilato (incontri dai PDF: boxing_incontri.csv)…")

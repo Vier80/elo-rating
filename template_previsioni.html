@@ -26,6 +26,8 @@ body[data-sport=mtb]{--sp:light-dark(#5b7d1e,#a3cf5a);--spl:light-dark(#ebf2dc,#
 body[data-sport=track]{--sp:light-dark(#c2255c,#f783ac);--spl:light-dark(#fbe3ec,#3a1424)}
 body[data-sport=triathlon]{--sp:light-dark(#1864ab,#74b6f0);--spl:light-dark(#dfeaf7,#13263a)}
 body[data-sport=skateboarding]{--sp:light-dark(#d9480f,#ffa94d);--spl:light-dark(#fff0e6,#3a2210)}
+body[data-sport=bmxfreestyle]{--sp:light-dark(#0b7285,#66d9e8);--spl:light-dark(#e3f6f8,#0f2c31)}
+body[data-sport=canoesprint]{--sp:light-dark(#1864ab,#74c0fc);--spl:light-dark(#e7f1fb,#122a40)}
 body[data-sport=trampoline]{--sp:light-dark(#7048e8,#b197fc);--spl:light-dark(#ece6fd,#241a40)}
 body[data-sport=road]{--sp:light-dark(#d9480f,#ffa94d);--spl:light-dark(#fde8dc,#3a2010)}
 body[data-sport=rowing]{--sp:light-dark(#0c8599,#66d9e8);--spl:light-dark(#dbf3f6,#0e2f34)}
@@ -56,7 +58,7 @@ header .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:spa
 h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:800;letter-spacing:.01em}
 .meta{font-size:14px;opacity:.9}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;max-width:1240px;margin:16px auto 0}
-.tab{flex:1 0 auto;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:15px;font-weight:700;padding:6px 8px;min-height:36px;border-radius:8px;cursor:pointer}
+.tab{flex:1 0 auto;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:14px;font-weight:700;padding:6px 5px;min-height:36px;border-radius:8px;cursor:pointer}
 .sportsel{display:none;width:100%;margin-top:14px;font:700 18px "Barlow Condensed",Barlow,sans-serif;background:var(--bg);color:var(--sp);border:0}
 @media(max-width:700px){.tabs{display:none}.sportsel{display:block}}
 .tab:hover{background:rgba(255,255,255,.24)}
@@ -240,7 +242,7 @@ function nm(a){const A=DATA.sports[sport].athletes[a]||["?",""];return `${flag(A
 function catName(c){return esc(fullPool(sport,DATA.sports[sport].pools[c.p]))+(c.lab?" · "+esc(c.lab):"")}
 function render(){
   document.body.dataset.sport=sport;
-  const CORTO={gymnastics:"Gymnastics",road:"Road",track:"Track",beachvolley:"Beach Volley",bmx:"BMX",mtb:"MTB",canoe:"Canoe",pentathlon:"Pentathlon",climbing:"Climbing",skateboarding:"Skate"},LS=Object.entries(SPORTS).filter(([k])=>has(k));
+  const CORTO={gymnastics:"Gymnastics",road:"Road",track:"Track",beachvolley:"Beach Volley",bmx:"BMX Race",bmxfreestyle:"BMX Freestyle",mtb:"MTB",canoe:"Canoe Slalom",canoesprint:"Canoe Sprint",pentathlon:"Pentathlon",climbing:"Climbing",skateboarding:"Skate"},LS=Object.entries(SPORTS).filter(([k])=>has(k));
   $("tabs").innerHTML=LS.map(([k,v])=>`<button class="tab" role="tab" aria-selected="${k===sport}" data-s="${k}" title="${v}">${CORTO[k]||v}</button>`).join("");
   $("sportsel").innerHTML=LS.map(([k,v])=>`<option value="${k}"${k===sport?" selected":""}>${v}</option>`).join("");
   const T=prepare(sport),S=stats(T),V=EV(sport),L=T.filter(keep);
