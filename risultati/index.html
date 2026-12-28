@@ -42,6 +42,9 @@ body[data-sport=rowing]{--sp:light-dark(#1d4ed8,#8fb0ff);--spl:light-dark(#e3eaf
 body[data-sport=diving]{--sp:light-dark(#0891b2,#67d8f0);--spl:light-dark(#dff4f9,#0e2e36)}
 body[data-sport=gymnastics]{--sp:light-dark(#be185d,#f59ac4);--spl:light-dark(#fbe5ef,#3a1427)}
 body[data-sport=rhythmic]{--sp:light-dark(#7c3aed,#c4a5ff);--spl:light-dark(#efe7fd,#261a40)}
+body[data-sport=bmxfreestyle]{--sp:light-dark(#c2410c,#ffb185);--spl:light-dark(#fdebe0,#3a1d0e)}
+body[data-sport=canoesprint]{--sp:light-dark(#047857,#6ee7b7);--spl:light-dark(#dcf5ec,#0d3026)}
+body[data-sport=skateboarding]{--sp:light-dark(#4d7c0f,#bef264);--spl:light-dark(#ecf5dc,#213010)}
 
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -297,6 +300,8 @@ const flag=noc=>String(noc||"").split("/").map(c=>ISO[c.trim()]).filter(Boolean)
 const fmtD=d=>d?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"";
 const nf=n=>Number(n).toLocaleString("it-IT");
 const COLORS={};
+// genere + disciplina senza ripetere il genere se la disciplina lo contiene già ("Men -58kg", "Men's Floor")
+function gEv(g,v,sep){g=g||"";v=v||"";if(g&&v.toLowerCase().startsWith(g.toLowerCase()))return v;return [g,v].filter(Boolean).join(sep)}
 let IDX=null;const DATA={};
 // x per incontri: [data, torneo, gender, evento, turno, e1, e2, vincitore(1/2/0), score]
 // x per classifiche: [data, torneo, gender, evento, fase, e1, e2, pos, posTesto, risultato, stato, posGara, extra, ordine]
@@ -483,7 +488,7 @@ function viewList(D,q){
 
 function rowHTML(D,i){
   const x=D.x[i],t=D.tournaments[x[1]];
-  const tc=`<td class="d">${fmtD(x[0])}</td><td class="t">${esc(t[0])}${t[1]?`<small>${esc(t[1])}</small>`:""}<small class="show-s">${fmtD(x[0])}${x[4]?" · "+esc(x[4]):""}</small></td><td class="ev">${esc(x[3]||"")}${x[2]?`<small>${esc(x[2])}</small>`:""}</td><td class="hide-s">${esc(x[4])}</td>`;
+  const tc=`<td class="d">${fmtD(x[0])}</td><td class="t">${esc(t[0])}${t[1]?`<small>${esc(t[1])}</small>`:""}<small class="show-s">${fmtD(x[0])}${x[4]?" · "+esc(x[4]):""}</small></td><td class="ev">${esc(x[3]||"")}${x[2]&&!(x[3]||"").toLowerCase().startsWith(x[2].toLowerCase())?`<small>${esc(x[2])}</small>`:""}</td><td class="hide-s">${esc(x[4])}</td>`;
   if(D.kind==="m"){
     const [a,b]=x[7]===2?[x[6],x[5]]:[x[5],x[6]];
     const sc=x[7]===2?flipScore(x[8]):x[8];
@@ -556,7 +561,7 @@ function viewAthlete(D,e){
     const byT=new Map();rows.forEach(i=>{const x=D.x[i],k=x[1]+"|"+x[2]+"|"+x[3];if(!byT.has(k))byT.set(k,[]);byT.get(k).push(i)});
     const G=[...byT.entries()].map(([k,L2])=>{const x=D.x[L2[0]];
       L2.sort((p,q)=>((D.x[p][9]??-1)-(D.x[q][9]??-1))||D.x[p][0].localeCompare(D.x[q][0]));
-      return {k,t:x[1],ev:[x[2],x[3]].filter(Boolean).join(" · "),d:L2.map(i=>D.x[i][0]).sort().pop(),rows:L2,pl:placeOf(D,L2,e)}})
+      return {k,t:x[1],ev:gEv(x[2],x[3]," · "),d:L2.map(i=>D.x[i][0]).sort().pop(),rows:L2,pl:placeOf(D,L2,e)}})
       .sort((p,q)=>q.d.localeCompare(p.d));
     const pls=G.map(g=>g.pl.p).filter(Boolean);
     stats=`<div><b class="sp">${G.length}</b>Tournaments</div><div><b>${pls.filter(p=>p===1).length}</b>Titles</div><div><b>${pls.filter(p=>p<=3).length}</b>Podiums</div><div><b>${nf(rows.length)}</b>Matches</div><div><b>${W}–${L}</b>Won–lost</div><div><b>${W+L?Math.round(W*100/(W+L)):0}%</b>Win rate</div>`;
@@ -573,7 +578,7 @@ function viewAthlete(D,e){
     body=G.map(g=>{const cls=g.fin===1?"med1":g.fin===2?"med2":g.fin===3?"med3":"";
       const det=g.rows.length>1||D.key==="surfing"?`<br><small>${g.rows.map(i=>{const x=D.x[i];return esc([x[4],x[8]&&("pos "+x[8]),x[9]].filter(Boolean).join(" "))}).join(" · ")}</small>`:(D.x[g.rows[0]][9]?`<br><small>${esc(D.x[g.rows[0]][9])}</small>`:"");
       const hd=D.heats&&D.heats.some(h=>h[1]===g.t&&h[2]===g.gen&&h[3]===g.ev)?` · <a class="nm" href="#${dHash(D.key,g.t,g.gen,g.ev)}">Draw</a>`:"";
-      return `<ul class="ml"><li class="rk" data-i="${g.rows[0]}"><span class="pl ${cls}">${g.fin??esc(D.x[g.rows[0]][10]||"–")}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([g.ev,g.gen,g.ph].filter(Boolean).join(" · "))}</small>${det}</span><small>${fmtD(g.d)}${hd}</small></li></ul>`}).join("");
+      return `<ul class="ml"><li class="rk" data-i="${g.rows[0]}"><span class="pl ${cls}">${g.fin??esc(D.x[g.rows[0]][10]||"–")}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([gEv(g.gen,g.ev," · "),g.ph].filter(Boolean).join(" · "))}</small>${det}</span><small>${fmtD(g.d)}${hd}</small></li></ul>`}).join("");
     // compagni / avversari più frequenti nelle stesse gare
     const mates=new Map();rows.forEach(i=>{const x=D.x[i];[x[5],x[6],...(x[14]||[])].forEach(o=>{if(o>=0&&o!==e)mates.set(o,(mates.get(o)||0)+1)})});
     side=(mates.size?`<div class="box"><h3>Partners</h3><table class="opp"><tbody>${[...mates.entries()].sort((p,q)=>q[1]-p[1]).slice(0,6).map(([o,n])=>`<tr><td>${athLink(D,o)}</td><td style="text-align:right">${n}</td></tr>`).join("")}</tbody></table></div>`:"")+
@@ -653,7 +658,7 @@ function bracketHTML(m,offset=0,height=null){
     <svg width="${m.W}" height="${m.H+HD}">${m.svg}</svg>${m.all.map(n=>mbox(m.D,n.i,true,n.y,n.c)).join("")}</div></div>`}
 function standHTML(m){return m.st.length?`<div class="box"><h3>Final standings</h3><div class="stand">${m.st.map(o=>`<div><span class="pl ${o.p===1?"med1":o.p===2?"med2":o.p===3?"med3":""}">${medal(o.p)||ORD(o.p)}</span>${athLink(m.D,o.e)}</div>`).join("")}</div></div>`:""}
 function extraHTML(m){const D=m.D;return m.rep.length||m.br.length?`<div class="cols2 extra">${m.rep.length?`<div class="box"><h3>${esc(D.x[m.rep[0]][4]||"Repechage")}</h3><div class="mbl">${m.rep.map(i=>mbox(D,i)).join("")}</div></div>`:""}${m.br.length?`<div class="box"><h3>${esc(D.x[m.br[0]][4]||"Bronze")}</h3><div class="mbl">${m.br.map(i=>mbox(D,i)).join("")}</div></div>`:""}</div>`:""}
-const evLabel=e=>{const [g,v]=e.split("|");return [g,v].filter(Boolean).join(" ")||"Main draw"};
+const evLabel=e=>{const [g,v]=e.split("|");return gEv(g,v," ")||"Main draw"};
 
 function viewDraw(D0,t,gen,ev){
   const D=drawSrc(D0),m=drawModel(D,t,gen,ev),k=D.key;t=m.t;
@@ -882,7 +887,7 @@ function viewH2H(D,A,B){
     const ga=new Map(gareOf(D,A).map(g=>[g.k,g]));const common=gareOf(D,B).filter(g=>ga.has(g.k)&&g.fin!=null&&ga.get(g.k).fin!=null);
     common.forEach(g=>{const fa=ga.get(g.k).fin;if(fa<g.fin)wa++;else if(g.fin<fa)wb++});
     list=common.length?`<ul class="ml">${common.map(g=>{const fa=ga.get(g.k).fin,r=fa<g.fin?"W":g.fin<fa?"L":"N";
-      return `<li data-i="${g.rows[0]}"><span class="res ${r}">${r==="N"?"=":r==="W"?"A":"B"}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([g.ev,g.gen,g.ph].filter(Boolean).join(" · "))} · ${fmtD(g.d)}</small></span><span style="font:600 15px Fredoka,ui-rounded,sans-serif;white-space:nowrap">${fa} – ${g.fin}</span></li>`}).join("")}</ul>`:'<p class="empty">No competition with both athletes placed.</p>';
+      return `<li data-i="${g.rows[0]}"><span class="res ${r}">${r==="N"?"=":r==="W"?"A":"B"}</span><span><b>${esc(D.tournaments[g.t][0])}</b><br><small>${esc([gEv(g.gen,g.ev," · "),g.ph].filter(Boolean).join(" · "))} · ${fmtD(g.d)}</small></span><span style="font:600 15px Fredoka,ui-rounded,sans-serif;white-space:nowrap">${fa} – ${g.fin}</span></li>`}).join("")}</ul>`:'<p class="empty">No competition with both athletes placed.</p>';
   }
   const tot=wa+wb;
   $("hres").innerHTML=`<div class="h2hhead"><h2>${flag(a[1])}<a class="nm" href="#${D.key}/a/${A}">${esc(a[0])}</a></h2><div class="score">${wa}–${wb}</div><h2>${flag(b[1])}<a class="nm" href="#${D.key}/a/${B}">${esc(b[0])}</a></h2></div>
