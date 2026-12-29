@@ -587,6 +587,8 @@ def _elabora(sport, righe):
                 e2 = mem[1] if len(mem) > 1 else -1
                 altri = mem[2:]
             else:
+                if re.match(r"(?i)\s*remaining starting order", _g(r, s["a"])):
+                    continue   # riga dell'ordine di partenza finita per errore nel db (non è un atleta)
                 e1 = ent.get(_g(r, s["a"]), n, _g(r, s.get("i")))
                 e2 = ent.get(_g(r, s.get("a2")), n, _g(r, s.get("i2"))) if s.get("a2") else -1
             if e1 < 0 and e2 >= 0:
@@ -720,6 +722,9 @@ def scrivi(generato):
     righe_tot = 0
     sette = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
     oggi = datetime.date.today().isoformat()
+    # le righe in Notion sono già risultati: una data "futura" di pochi giorni è la data di fine dell'evento
+    # (es. gara di dressage del 29 registrata con la chiusura del concorso, il 30) e va mostrata lo stesso
+    entro = (datetime.date.today() + datetime.timedelta(days=7)).isoformat()
     ultimi = []
     for sport in sorted(_raccolta, key=lambda k: SPORT[k]["name"]):
         try:
@@ -736,12 +741,12 @@ def scrivi(generato):
         indice["sports"].append({"key": sport, "name": d["name"], "kind": d["kind"], "rows": len(d["rows"]),
                                  "athletes": len(d["athletes"]), "tournaments": len(d["tournaments"]),
                                  "from": min(date) if date else "", "to": max(date) if date else "",
-                                 "last7": sum(1 for x in date if sette <= x <= oggi),
+                                 "last7": sum(1 for x in date if sette <= x <= entro),
                                  "draw": d["kind"] == M or bool(d.get("heats"))})
         # i risultati più recenti di ogni sport (per il riquadro "Latest" della home)
         visti = set()
         for i, x in enumerate(d["x"]):
-            if not x[0] or x[0] > oggi:
+            if not x[0] or x[0] > entro:
                 continue
             k = (x[1], x[3], x[2])
             if k in visti:
