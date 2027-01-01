@@ -16,3 +16,4 @@ boxing: OLIVEIRA Luiz = LUIZ GABRIEL
 boxing: OLIVEIRA Luiz = OLIVEIRA LUIZ GABRIEL NASCIMENTO
 boxing: OLIVEIRA Luiz = DE OLIVEIRA Luiz Gabriel Do N. C.
 boxing: OLIVEIRA Luiz = OLIVEIRA Luiz Gabriel
+vela: Niccolo RENNA = Nicolò RENNA
