@@ -469,19 +469,112 @@ def build_incontri(sport, rows):
             "athletes": ent_list, "matches": matches, "skipped": skipped}
 
 
+_VELA_TR = str.maketrans({"ø": "o", "Ø": "O", "ł": "l", "Ł": "L", "æ": "ae", "Æ": "AE", "ß": "ss", "đ": "d",
+                          "Đ": "D", "ı": "i", "œ": "oe", "Œ": "OE", "þ": "th", "ð": "d"})
+
+
+def _vela_tok(name):
+    """Nome -> insieme di parole confrontabili: senza accenti, maiuscole, ordine e trattini; ö/oe, ü/ue, ä/ae uguali.
+    I caratteri rovinati dalla codifica (ï¿½) diventano '?' (jolly)."""
+    n = name.replace("ï¿½", "?").replace("\ufffd", "?").translate(_VELA_TR)
+    n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().upper()
+    n = n.replace("OE", "O").replace("UE", "U").replace("AE", "A")
+    return tuple(sorted(t for t in re.split(r"[^A-Z?]+", n) if t and t != "DR"))
+
+
+def _vela_unioni():
+    """Righe 'vela: Nome = Altro nome' di unioni.txt (le stesse dell'app Results)."""
+    out = []
+    try:
+        for r in open("unioni.txt", encoding="utf-8"):
+            m = re.match(r"\s*vela\s*:\s*(.+?)\s*=\s*(.+?)\s*$", r, re.I)
+            if m and not r.lstrip().startswith("#"):
+                out.append((_vela_tok(m.group(1)), _vela_tok(m.group(2))))
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def _vela_unisci(nomi):
+    """nomi: {(noc, parole): {classi}} -> {(noc, parole): chiave comune}. Stessa nazione e stessa classe:
+    1) nomi uguali a meno di accenti/maiuscole/ordine; 2) caratteri rovinati (jolly) con un solo nome compatibile;
+    3) un nome contenuto in un altro più lungo (secondo nome o secondo cognome in più), se i nomi lunghi
+       candidati sono tra loro compatibili (es. 'Maxime JONKER' = 'Maxime VAN DE WERKEN - JONKER')."""
+    import difflib
+    padre = {k: k for k in nomi}
+
+    def trova(k):
+        while padre[k] != k:
+            padre[k] = padre[padre[k]]
+            k = padre[k]
+        return k
+
+    def unisci(a, b):
+        a, b = trova(a), trova(b)
+        if a != b:
+            padre[max(a, b)] = min(a, b)
+    per_noc = collections.defaultdict(list)
+    for k in nomi:
+        per_noc[k[0]].append(k)
+    for noc, ks in per_noc.items():
+        for a in ks:
+            ta = a[1]
+            if "?" in "".join(ta):                                   # jolly
+                rx = [re.compile("^" + t.replace("?", "[A-Z]{0,2}") + "$") for t in ta]
+                cand = [b for b in ks if b != a and len(b[1]) == len(ta) and "?" not in "".join(b[1])
+                        and all(any(r.match(t) for t in b[1]) for r in rx) and nomi[a] & nomi[b]]
+                if len(cand) == 1:
+                    unisci(a, cand[0])
+                continue
+            if len(ta) < 2:
+                continue
+            cand = [b for b in ks if len(b[1]) > len(ta) and set(ta) <= set(b[1]) and nomi[a] & nomi[b]
+                    and "?" not in "".join(b[1])
+                    and not (set(b[1]) - set(ta)) & {"JR", "SR", "JUNIOR", "SENIOR", "II", "III"}]   # padre e figlio
+
+            def compat(x, y):
+                dx, dy = set(x[1]) - set(y[1]), set(y[1]) - set(x[1])
+                if not dx or not dy:
+                    return True
+                return len(dx) == len(dy) == 1 and difflib.SequenceMatcher(None, dx.pop(), dy.pop()).ratio() >= .6
+            if cand and all(compat(x, y) for i, x in enumerate(cand) for y in cand[i + 1:]):
+                for b in cand:
+                    unisci(a, b)
+    for x, y in _vela_unioni():                                   # unioni a mano (unioni.txt)
+        kx = [k for k in nomi if k[1] == x]
+        ky = [k for k in nomi if k[1] == y]
+        for a in kx:
+            for b in ky:
+                unisci(a, b)
+    return {k: trova(k) for k in nomi}
+
+
 def build_vela(rows):
     pools, tourns, ents, ent_list, pool_l, tourn_l, events, skipped = {}, {}, {}, [], [], [], {}, 0
+    buone, nomi, grafie = [], collections.defaultdict(set), collections.defaultdict(collections.Counter)
     for f in rows:
         if len(f) != 14 or not f[0] or not f[10] or "mai partita" in f[13].lower():
             skipped += 1
             continue
         name = " ".join(f[4].split()) or " / ".join(x for x in (f[5].strip(), f[6].strip()) if x)
-        k = name.upper()
+        kk = (f[7].strip(), _vela_tok(name))
+        nomi[kk].add(f[3])
+        grafie[kk][name] += 1
+        buone.append((f, kk))
+    mappa = _vela_unisci(nomi)
+    tot = collections.defaultdict(collections.Counter)
+    for kk, c in grafie.items():
+        tot[mappa[kk]].update(c)
+
+    def bello(c):                                                # grafia da mostrare: niente caratteri rovinati,
+        return max(c, key=lambda n: ("ï¿½" not in n and "\ufffd" not in n, c[n],   # la più usata, con accenti
+                                     any(ord(ch) > 127 for ch in n), any(ch.islower() for ch in n)))
+    print(f"  vela: {len(grafie)} grafie di nomi -> {len(tot)} barche dopo le unioni")
+    for f, kk in buone:
+        k = mappa[kk]
         if k not in ents:
             ents[k] = len(ent_list)
-            ent_list.append([name, f[7].strip()])
-        else:
-            ent_list[ents[k]][1] = f[7].strip() or ent_list[ents[k]][1]
+            ent_list.append([bello(tot[k]), f[7].strip()])
         if f[3] not in pools:
             pools[f[3]] = len(pool_l)
             pool_l.append(f[3])
